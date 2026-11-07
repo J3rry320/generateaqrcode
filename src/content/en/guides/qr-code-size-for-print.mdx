@@ -1,0 +1,127 @@
+A QR code that scans perfectly on your screen can fail on paper. Usually the reason is size. Print it too small, put too much data in it, or squeeze it too close to other artwork, and phones struggle to read it. The good news is that getting the size right is simple once you know a few rules. This guide gives you practical sizes for common uses, explains the reasoning behind them, and shows how to check your code before you pay for a print run.
+
+## Quick size guide
+
+These are sensible starting points for a short web address. If your code holds more data, go bigger.
+
+| Use | Typical scanning distance | Recommended code width |
+|---|---|---|
+| Business card | 10 to 20 cm | 2 to 2.5 cm (about 0.8 to 1 in) |
+| Product label or sticker | 15 to 25 cm | 2 to 3 cm |
+| Flyer, leaflet or brochure | 20 to 40 cm | 3 to 4 cm |
+| Restaurant menu or table card | 30 to 40 cm | 3 to 4 cm |
+| A4 or letter poster on a wall | 1 to 1.5 m | 8 to 15 cm |
+| Shop window or standee | 1.5 to 3 m | 15 to 30 cm |
+| Banner or large signage | 3 m and more | About one tenth of the distance |
+
+The absolute minimum for a short link on a business card is about 2 cm (0.8 in). Going smaller than that is risky, especially for older phones.
+
+## The 10 to 1 distance rule
+
+A reliable rule of thumb: **the scanning distance should be no more than about 10 times the width of the code.**
+
+Turn that around, and the code should be at least one tenth of the distance people will scan from.
+
+- Scanning from 30 cm away? Make the code at least 3 cm wide.
+- Scanning from 2 metres away? Make it at least 20 cm wide.
+- A banner seen from 5 metres? Aim for 50 cm.
+
+Think honestly about where people will stand. A poster at a bus stop is often scanned from further away than you expect, sometimes across a footpath. When in doubt, go larger.
+
+## Module size: the real limit
+
+A QR code is made of tiny squares called **modules**. The phone needs to see each module clearly. If the modules are too small, the camera blurs them together.
+
+As a guide, each module should be **at least about 0.4 mm wide** when printed. Larger is safer, especially on rough paper, fabric or anything printed with low-cost methods.
+
+Here is the important part: the number of modules depends on how much data you put in the code.
+
+- A short web address might produce a code about 25 modules wide.
+- A long web address with tracking text might need 45 modules or more.
+- A full contact card with address and several phone numbers can need even more.
+
+At the same printed width, more modules means smaller modules. So a long link squeezed into 2 cm can fall below the 0.4 mm limit, while a short link at the same size is fine.
+
+### Keep your data short
+
+The easiest way to get a scannable small code is to put less in it.
+
+- Use a short, clean web address, such as yourshop.in/menu, instead of a long link with tracking codes.
+- For contact cards, include only what people really need.
+- Avoid stuffing paragraphs of text into a [text QR code](/text-qr-code-generator) meant for a small label.
+
+The error correction level also changes the module count. Higher damage resistance adds more modules. Our guide on [QR code error correction](/guides/qr-code-error-correction-explained) explains that trade-off.
+
+## Leave a quiet zone
+
+The **quiet zone** is the empty border around the code. Phones use it to find where the code starts and ends. Without it, nearby text, images or patterns can confuse the scanner.
+
+- The recommended quiet zone is **4 modules** on every side.
+- Never go below **2 modules**.
+- Keep the quiet zone the same colour as the code's background, and keep other artwork out of it.
+
+Designers sometimes trim this border to make a layout tidy. That is one of the most common reasons printed codes fail.
+
+## Contrast on paper
+
+Screens glow. Paper does not. Colours that look strong on a monitor can look weak once printed, especially on recycled or textured paper.
+
+- Dark code on a light background works best. Black on white is the most reliable.
+- Avoid light colours for the code, such as yellow, light grey or pastel shades.
+- Do not invert the colours, with a light code on a dark background. Many phones can read it, but some cannot.
+- Glossy finishes can cause glare under shop lights. Matte is safer.
+
+For more on colours, logos and styles, see [QR code design best practices](/guides/qr-code-design-best-practices).
+
+## Choosing the right file: DPI and vector formats
+
+### What DPI means
+
+**DPI** stands for dots per inch. It describes how many pixels are packed into each inch of a printed image. More dots means sharper edges.
+
+- **300 DPI** is the standard for most printing, such as flyers, cards and posters.
+- **600 DPI** gives extra-crisp edges for very small codes, such as on labels or business cards, or for high-quality printing.
+
+A PNG made for a screen is often only 72 or 96 DPI. If you stretch it to print size, the edges become fuzzy, and fuzzy modules are harder to scan.
+
+### Why printers love vector files
+
+**Vector** formats, such as SVG and PDF, describe shapes using maths instead of pixels. They stay perfectly sharp at any size, from a sticker to a building banner. If your printer or designer asks for a vector file, give them an SVG or PDF.
+
+| Format | Best for |
+|---|---|
+| SVG | Designers, signage, any size, editing in design software |
+| PDF (vector) | Sending straight to a print shop |
+| PNG at 300 DPI | Everyday printing, office printers, documents |
+| PNG at 600 DPI | Small codes on cards and labels |
+| WebP | Websites and screens, not print |
+
+## Test before you print
+
+Never send a large print order without testing. It takes two minutes.
+
+1. Export the code at its **final printed size**.
+2. Print one copy on paper similar to the final material.
+3. Scan it with two or three different phones, including an older one if you can.
+4. Scan from the real distance people will use, and in the real lighting.
+5. If it is slow or fails, make it bigger, shorten the data, increase the quiet zone or improve the contrast.
+
+See our guide on [how to scan a QR code](/guides/how-to-scan-a-qr-code) if anyone in your team needs help testing.
+
+## How our print-ready export helps
+
+The [print QR code generator](/print-qr-code-generator) on GenerateAQRCode.online is built for exactly this job:
+
+- **Set the physical size** in centimetres or inches, instead of guessing pixels.
+- **PNG at 300 or 600 DPI**, with the DPI saved inside the file so design and print software open it at the correct size.
+- **Vector PDF at the exact size**, with optional crop marks for the print shop.
+- **SVG download** for designers who need a vector file. You can also use the [SVG QR code generator](/svg-qr-code-generator).
+- **Quiet zone control** from 0 to 10 modules, with 4 as the default.
+- **Scan-health warnings** if the contrast is too low, the quiet zone is too small, a logo is too big, or the code is too dense for your chosen print size.
+- **"Verified scannable" check**, which decodes the code in your browser before you download it.
+
+Everything happens in your browser. Nothing is uploaded, and every code is static, so it never expires.
+
+## Make your code
+
+Open the [print QR code generator](/print-qr-code-generator), enter your link or details, set your print size, and download a print-ready file. Want your brand on it? Try the [QR code with logo](/qr-code-with-logo) tool, or add a call to action with the [QR code with text](/qr-code-with-text) tool.

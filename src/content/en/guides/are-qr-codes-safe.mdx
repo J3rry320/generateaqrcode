@@ -1,0 +1,62 @@
+QR codes are printed on parking meters, restaurant tables, flyers, and bank receipts. Because the black and white pixel matrix is unreadable to human eyes, you cannot tell where a code leads until your phone camera scans it.
+
+This inherent invisibility makes QR codes a target for scammers — a tactic known as "quishing" (QR phishing).
+
+Understanding how QR codes work, what risks exist, and how to verify links before tapping helps keep your personal devices and finances safe.
+
+## Can a QR code itself be malicious or contain a virus?
+
+A QR code is simply a visual font for text, numbers, or binary bytes. It cannot run code or execute a virus inside your phone just by pointing your camera at it.
+
+The danger begins after you scan:
+- **Phishing links:** The code directs your browser to a fraudulent website mimicking your bank, email provider, or tax office to steal login credentials.
+- **Malicious downloads:** The link initiates an APK or executable download prompting you to install a rogue application.
+- **Fake payment prompts:** A physical scammer pastes a replacement sticker over an authentic parking meter or store payment QR code, pocketing money intended for the merchant.
+
+## How to spot a QR code scam before tapping
+
+Protecting yourself requires only a few seconds of vigilance:
+
+### 1. Always inspect the preview URL
+
+Every modern smartphone camera displays a preview of the web domain before you open it.
+- Look at the actual domain: is it `yourbank.com` or something suspicious like `yourbank-login-secure.xyz`?
+- Be wary of short links like `bit.ly` or `tinyurl.com` on physical bills or public infrastructure. Legitimate institutions rarely use link shorteners on printed signs.
+
+### 2. Check for physical sticker tampering
+
+Before paying for parking or street parking:
+- Run your finger across the QR code on the parking meter or kiosk.
+- Is it a paper sticker pasted over the original printed aluminum plate?
+- If the sticker peels easily or overlaps surrounding text, do not scan it. Pay via the official city app or physical card terminal instead.
+
+### 3. Never enter passwords immediately after a scan
+
+Legitimate companies rarely ask you to enter account passwords immediately after scanning a paper poster. If a scan brings up a sudden login wall for Google, Apple, or your bank, pause and consider why.
+
+### 4. Beware of untrusted Wi-Fi codes
+
+Public Wi-Fi QR codes on lampposts or park benches can connect your device to an unencrypted "evil twin" hotspot operated by a nearby attacker to intercept unencrypted traffic. Only scan Wi-Fi codes provided by verified cafe or hotel staff.
+
+## Static vs dynamic QR codes: privacy risks
+
+A subtle security and privacy risk comes from **dynamic QR code services**:
+
+| QR Code Type | How it Works | Privacy & Security Implication |
+|---|---|---|
+| Dynamic QR codes | The code encodes a vendor's redirect URL (e.g. `qr-vendor.com/abc123`). Every scan hits their server first, logging your IP address, timestamp, device model, and location. | The vendor tracks every scan. If their security is compromised, they can redirect your code to a phishing site at any moment. |
+| Static QR codes | The code directly encodes the raw destination (e.g. `https://yourbrand.com`). | Zero middleman servers. Nobody can alter the destination, and scans cannot be intercepted. |
+
+## How GenerateAQRCode keeps creators safe
+
+Most free online QR generators secretly monetize your visitors by injecting redirect hops and advertisements, or holding your printed codes hostage behind subscription paywalls once you exceed 50 scans.
+
+At **GenerateAQRCode.online**:
+- **100% Client-Side:** Every QR code is generated in your browser's local memory.
+- **Zero Redirects:** Your destination URL or contact card is encoded directly into the pattern.
+- **Zero Tracking:** No intermediate tracking servers, no cookies, and no database logs.
+- **Permanent:** Static codes never expire and cannot be modified or deactivated by anyone.
+
+## Create private, safe QR codes today
+
+Generate completely transparent, verifiable QR codes with our [URL QR code generator](/url-qr-code-generator) or [vCard business card generator](/vcard-qr-code-generator).

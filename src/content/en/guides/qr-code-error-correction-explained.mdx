@@ -1,0 +1,93 @@
+Have you ever scanned a QR code that was scratched, smudged or partly covered by a logo, and it still worked? That is error correction at work. Every QR code carries some extra backup data, so a phone can rebuild missing parts of the pattern. You can choose how much backup to include. This guide explains how it works in plain terms, what the four levels mean, and how to pick the right one for your code.
+
+## What error correction does
+
+When you make a QR code, your data, such as a web address, is turned into a pattern of small squares called **modules**. Along with your data, the code also stores extra recovery information.
+
+If part of the code is damaged, dirty or hidden, the phone uses that recovery information to work out what the missing parts should have been. As long as the damage is not too large, the phone can still read the full, correct data.
+
+This is why QR codes are so tough in real life. A code on a crumpled flyer, a scuffed delivery box or a greasy café menu often still scans.
+
+## Reed-Solomon, in plain words
+
+The method QR codes use is called **Reed-Solomon error correction**. It was invented long before QR codes and is also used in CDs, DVDs and data sent from space probes.
+
+You do not need any maths to understand the idea. Imagine you send a friend a list of numbers, and you also send a few extra "check" numbers calculated from the list. If some numbers get smudged on the way, your friend can use the check numbers to work out what the smudged ones were.
+
+Reed-Solomon does the same thing with the data inside a QR code. The more check data you add, the more damage the code can survive. But check data takes up space, so the code needs more modules to hold it.
+
+## The four levels
+
+QR codes offer four error correction levels, named L, M, Q and H. On GenerateAQRCode.online they are labelled by what they do for you: **Damage resistance**.
+
+| Level | Our label | Approximate damage it can recover from | Best for |
+|---|---|---|---|
+| L | Low | About 7% | Screens, clean indoor print, lots of data in a small space |
+| M | Medium | About 15% | Most everyday uses, flyers, cards, menus |
+| Q | High | About 25% | Packaging, outdoor print, items that get handled a lot |
+| H | Maximum | About 30% | Codes with a logo, harsh environments |
+
+The percentages are approximate. They describe how much of the code's data can be lost and still be recovered. Real results also depend on where the damage is. The three large squares in the corners, called finder patterns or eyes, are especially important. If one of those is badly damaged, the code may fail even at level H.
+
+## The trade-off: protection versus density
+
+More error correction is not free. Each step up adds more recovery data, and more data means **more modules**.
+
+Here is why that matters. If you print your code at a fixed size, say 2.5 cm wide on a business card, adding more modules makes each module smaller. Smaller modules are harder for phone cameras to see, especially from a distance, in poor light or on rough paper.
+
+So there is a balance:
+
+- **Higher level**: survives more damage, but the code is denser.
+- **Lower level**: fewer, larger modules that are easier to read, but less tolerance for damage.
+
+The amount of data matters too. A short web address at level H may still be quite simple. A long address with tracking text at level H can become very dense. Keeping your data short gives you room to choose a higher level. Our guide on [QR code size for print](/guides/qr-code-size-for-print) explains module size and how to avoid codes that are too dense.
+
+## Which level should you choose?
+
+### Low (L)
+
+Choose Low when the code will be shown on a screen or printed cleanly indoors, and when you need to fit a lot of data into a small space. For example, a long [vCard contact code](/vcard-qr-code-generator) on a small label.
+
+### Medium (M)
+
+Medium is a sensible default for most people. It handles minor smudges and wear while keeping the code fairly simple. Business cards, flyers, posters and indoor signs usually do well here.
+
+### High (Q)
+
+Choose High for codes that will get rough treatment: product packaging, shipping labels, outdoor posters, table cards in a busy restaurant, or anything that may get wet, scratched or folded.
+
+### Maximum (H)
+
+Choose Maximum when you add a logo to the middle of the code, or for very harsh conditions like factory floors and outdoor equipment. Make sure the code is printed large enough, because it will be the densest option.
+
+## Logos and error correction
+
+When you place a logo in the centre of a QR code, it covers some of the modules. Those covered modules are effectively "damaged" from the phone's point of view. The code only works because error correction rebuilds what the logo hides.
+
+That is why logo codes should use level H. It gives the most room for the hidden area.
+
+A few tips for logo codes:
+
+- **Keep the logo modest.** A logo that covers a big part of the code can push it past what error correction can recover. Smaller is safer.
+- **Give it clear space.** A plain background behind the logo makes the edges cleaner, both for looks and for scanning.
+- **Never cover the corner eyes.** The three large corner squares must stay fully visible.
+- **Test at final size.** A logo code that scans on screen may struggle when printed small.
+
+The [QR code with logo](/qr-code-with-logo) tool on GenerateAQRCode.online helps with all of this. When you add a logo, damage resistance **automatically switches to Maximum (H)**. You can adjust the logo size, and a clear space is placed behind it. If the logo is too big for reliable scanning, the tool shows a warning. Your logo file stays in your browser and is never uploaded. For more ideas, read [QR code design best practices](/guides/qr-code-design-best-practices).
+
+## Other things that help a code survive
+
+Error correction is only one part of a tough QR code. For best results, also:
+
+- Use strong contrast, ideally a dark code on a light background.
+- Keep a clear quiet zone, the empty border around the code, of 4 modules where possible.
+- Print large enough for the scanning distance.
+- Laminate or use weather-resistant material for outdoor or kitchen use.
+
+## How to check your code before printing
+
+Before you download, GenerateAQRCode.online runs a **"Verified scannable"** check. It decodes your code right in your browser to confirm it reads correctly. It also shows scan-health warnings about contrast, quiet zone, logo size and density for your print size. Still, always print a test copy at final size and scan it with a couple of phones.
+
+## Make your code
+
+Try different damage resistance levels in the [custom QR code generator](/custom-qr-code-generator) and watch how the pattern changes. Adding your brand? Use the [QR code with logo](/qr-code-with-logo) tool, which picks Maximum for you. Printing? The [print QR code generator](/print-qr-code-generator) exports at exact physical sizes. Every code is static and made in your browser, so it never expires.

@@ -1,0 +1,104 @@
+Every QR code you see is one of two kinds: static or dynamic. They look the same on paper, and they scan the same way. But they behave very differently over time. One kind keeps working for as long as the print survives. The other kind depends on a company's server staying online and your subscription staying paid. This guide explains the difference in plain words, so you can pick the right one before you print a thousand menus or business cards.
+
+## What is a static QR code?
+
+A static QR code stores your information directly inside the pattern of black and white squares. If you make a static code for your website, the full web address is written into the code itself. If you make one for your Wi-Fi, the network name and password are in the pattern.
+
+When someone scans it, their phone reads the data straight from the image. No server is involved. No company sits in the middle. The phone simply decodes what is printed and acts on it.
+
+That has a few important results:
+
+- **It never expires.** The pattern is just data, like words printed on a page. There is nothing to switch off.
+- **There are no scan limits.** It can be scanned ten times or ten million times.
+- **Nobody can disable it.** Not the tool that made it, not anyone else.
+- **It is private.** Nobody is logging who scanned it, when, or where.
+
+The flip side is honest and simple: once a static code is printed, you cannot change what it contains. And because no server sees the scans, there are no scan statistics.
+
+## What is a dynamic QR code?
+
+A dynamic QR code does not store your real destination. Instead, it stores a short link that belongs to the company that made the code. Something like a short web address on their domain.
+
+When someone scans it, this happens:
+
+1. The phone opens the short link.
+2. The request goes to the company's redirect server.
+3. The server looks up where that short link should go today.
+4. The server forwards the person to your actual page.
+
+Because the destination lives on the company's server, you can log in and change it later. The printed code stays the same, but it can point somewhere new. The server can also count every scan, and often records the time, rough location and type of phone.
+
+### The catch: you are renting your code
+
+That middle step is the source of both the power and the problems.
+
+- **Subscription lock-in.** Most dynamic QR services charge monthly or yearly. Your printed codes only work while you keep paying.
+- **Codes die when subscriptions lapse.** If you cancel, forget to renew, or your card expires, the redirect can stop. Your printed flyers, packaging or shop signage then lead to an error page, or sometimes to an advert for the service.
+- **The company might close.** If the service shuts down or changes its terms, every code that depends on it can break at once.
+- **Free trials can be a trap.** Some tools let you create a "free" code that quietly turns out to be dynamic and stops working after a trial period.
+- **Privacy.** Every scan passes through a third party's server. That company can see who scanned, when and roughly from where. Your customers may not know this is happening.
+
+## Side-by-side comparison
+
+| | Static QR code | Dynamic QR code |
+|---|---|---|
+| Where the data lives | Inside the code itself | On the provider's server |
+| Expires? | Never | When the subscription or service ends |
+| Scan limits | None | Sometimes, depending on the plan |
+| Cost | Usually free | Usually a monthly or yearly fee |
+| Edit after printing | No | Yes |
+| Scan statistics | No | Yes |
+| Privacy | No tracking at all | Scans pass through a third party |
+| Works if the provider closes | Yes | No |
+| Works offline (Wi-Fi, vCard, text) | Yes | Only for web links, and needs internet |
+
+## When a dynamic code genuinely makes sense
+
+Dynamic codes are not a scam. They solve real problems for some people. Consider one if:
+
+- **You must change the destination after printing.** For example, a code printed on a product box that will sit on shelves for years, while the landing page changes each season.
+- **You need scan analytics.** A marketing team measuring which poster location gets more scans may truly need counts.
+- **You run huge print runs with changing campaigns.** A national chain printing lakhs of table tents may want to swap offers without reprinting.
+
+If none of these apply to you, a static code is simpler, cheaper and more reliable.
+
+## The best of both: a static code pointing to your own page
+
+There is a neat workaround that gives you most of the flexibility of a dynamic code without the lock-in.
+
+Make a **static** code that points to a page on **your own domain**. For example, a page like yourshop.com/menu or yourname.in/card. Then:
+
+- When your menu changes, update that page. The printed code stays correct.
+- If you want to send people somewhere else entirely, set up a redirect on your own website.
+- If you want basic visit counts, your website's own analytics can show visits to that page.
+
+You stay in control. Nobody can hold your printed codes hostage. The only thing to remember is to keep your domain renewed. Our guide on [whether QR codes expire](/guides/do-qr-codes-expire) covers this in more detail.
+
+## How to tell which kind you have
+
+Not sure what kind of code a previous designer or tool made for you? It is easy to check.
+
+1. Open your phone camera and point it at the code. See our guide on [how to scan a QR code](/guides/how-to-scan-a-qr-code) if you need help.
+2. Before tapping, look at the preview link that appears.
+3. If you see **your own website address**, it is static, or at least points somewhere you control.
+4. If you see an **unfamiliar short domain** you do not recognise, it is probably dynamic. Your scans are passing through someone else's server.
+
+For Wi-Fi, contact cards and plain text codes, the phone usually shows the details directly, such as the network name or the person's name. That means the data is stored in the code itself, so it is static.
+
+If you discover your important printed codes are dynamic, check that the subscription is active. Then plan to replace them with static codes at your next reprint.
+
+## What GenerateAQRCode.online makes
+
+Every code made on GenerateAQRCode.online is **static**. Your data is encoded directly into the pattern, in your browser. Nothing is uploaded, nothing is stored on a server, and nothing is redirected. There are no analytics and no cookies.
+
+That means:
+
+- Your codes never expire and have no scan limits.
+- We cannot switch them off, because we never had control over them in the first place.
+- There is no sign-up, no watermark, no ads, and it is free for commercial use.
+
+The honest trade-off: you cannot edit a code after printing, and you will not get scan statistics. If you need flexibility, use the own-domain workaround above. The tool is open source under the MIT licence, so anyone can check exactly how it works. You can read more on our [how it works](/how-it-works) and [privacy](/privacy) pages.
+
+## Make your code
+
+Ready to create a code that will keep working for as long as the paper lasts? Start with the [URL QR code generator](/url-qr-code-generator) for a link to your own website. If you want to add your brand, try the [QR code with logo](/qr-code-with-logo) tool. Before printing, read our guide to [QR code size for print](/guides/qr-code-size-for-print).

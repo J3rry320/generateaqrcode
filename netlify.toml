@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Security headers (CSP etc.) are generated per-route into out/_headers
+# by scripts/postbuild-headers.mjs, because static export cannot set headers itself.

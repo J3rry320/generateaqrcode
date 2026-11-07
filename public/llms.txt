@@ -1,0 +1,25 @@
+# GenerateAQRCode.online
+
+> Free, 100% client-side QR code generator with no ads, no trackers, and no paywalls. Built and maintained by CodeMediaLabs (https://codemedialabs.in). Open source on GitHub (https://github.com/J3rry320/generateaqrcode).
+
+## Core Capabilities
+- QR Code Types: URL, Plain Text, Email (mailto), Phone (tel:), SMS (SMSTO), Wi-Fi (WPA/WPA2/WPA3, WEP, Open), vCard (vCard 3.0), WhatsApp (wa.me direct links), and Calendar Events (iCalendar VEVENT).
+- Privacy Architecture: 100% client-side. The QR code matrix is computed directly in the user's browser using JavaScript. No user data, passwords, links, or contact cards are ever uploaded or transmitted to any server. Works completely offline via progressive service worker.
+- Styling Options: Custom foreground and background colors (with WCAG contrast checking), transparent backgrounds, center logo upload (PNG/JPG/SVG/WebP with automatic Reed-Solomon Error Correction Level H boost), square/rounded/dot module shapes, square/rounded corner finder eyes, and independent multi-side text frames (Top, Bottom, Left, Right).
+- Export Formats: Screen formats (PNG, WebP, SVG vector), Print formats (300 DPI and 600 DPI PNG with embedded binary pHYs physical dimension chunks), and Vector PDF with optional printer crop marks and bleed.
+- In-Browser Scan Verification: Live test using BarcodeDetector or jsQR before download.
+
+## URLs & Tools
+- Home: https://generateaqrcode.online/
+- Wi-Fi QR Code Generator: https://generateaqrcode.online/wifi-qr-code-generator
+- URL QR Code Generator: https://generateaqrcode.online/url-qr-code-generator
+- vCard QR Code Generator: https://generateaqrcode.online/vcard-qr-code-generator
+- WhatsApp QR Code Generator: https://generateaqrcode.online/whatsapp-qr-code-generator
+- QR Code with Logo: https://generateaqrcode.online/qr-code-with-logo
+- QR Code with Text Frame: https://generateaqrcode.online/qr-code-with-text
+- Custom QR Code Generator: https://generateaqrcode.online/custom-qr-code-generator
+- Print-Ready QR Code Generator: https://generateaqrcode.online/print-qr-code-generator
+- Technical Privacy Proof: https://generateaqrcode.online/how-it-works
+- Privacy Policy: https://generateaqrcode.online/privacy
+- About CodeMediaLabs: https://generateaqrcode.online/about
+- Guides Index: https://generateaqrcode.online/guides
