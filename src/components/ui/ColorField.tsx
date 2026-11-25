@@ -31,15 +31,15 @@ export const ColorField: React.FC<ColorFieldProps> = ({
   return (
     <div className="flex flex-col gap-2 w-full">
       <div className="flex items-center justify-between">
-        <label htmlFor={id} className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
+        <label htmlFor={id} className="text-sm font-medium text-fg">
           {label}
         </label>
-        <span className="text-xs font-mono text-neutral-500 uppercase">{value}</span>
+        <span className="text-xs font-mono text-muted uppercase">{value}</span>
       </div>
 
       <div className="flex items-center gap-2.5">
         {/* Color picker swatch button */}
-        <div className="relative w-10 h-10 rounded-xl border border-neutral-300 dark:border-neutral-700 overflow-hidden shrink-0 shadow-inner">
+        <div className="relative w-10 h-10 rounded-xl border border-border overflow-hidden shrink-0 shadow-inner">
           <input
             id={id}
             type="color"
@@ -61,7 +61,7 @@ export const ColorField: React.FC<ColorFieldProps> = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="#141414"
-          className="w-28 px-3 py-2 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#181818] text-sm font-mono text-[#141414] dark:text-[#f7f7f6] focus:outline-none focus:ring-1 focus:ring-[#141414] dark:focus:ring-[#f7f7f6] focus:border-[#141414] dark:focus:border-[#f7f7f6] uppercase"
+          className="w-28 px-3 py-2 rounded-xl border border-border bg-surface text-sm font-mono text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring uppercase"
         />
 
         {/* Quick swatches */}
@@ -74,8 +74,8 @@ export const ColorField: React.FC<ColorFieldProps> = ({
               style={{ backgroundColor: preset }}
               className={`w-6 h-6 rounded-lg border transition-transform hover:scale-110 cursor-pointer ${
                 value.toLowerCase() === preset.toLowerCase()
-                  ? "ring-2 ring-[#141414] dark:ring-[#f7f7f6] border-white scale-105"
-                  : "border-neutral-300 dark:border-neutral-700"
+                  ? "ring-2 ring-ring border-white dark:border-black scale-105"
+                  : "border-border"
               }`}
               title={`Select ${preset}`}
               aria-label={`Select color ${preset}`}
@@ -85,7 +85,7 @@ export const ColorField: React.FC<ColorFieldProps> = ({
       </div>
 
       {helperText && (
-        <p className="text-xs text-neutral-500 dark:text-neutral-400">{helperText}</p>
+        <p className="text-xs text-muted leading-relaxed">{helperText}</p>
       )}
     </div>
   );

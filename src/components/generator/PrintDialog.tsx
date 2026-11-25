@@ -5,6 +5,7 @@ import type { Scene } from "@/lib/qr/scene";
 import { Dialog } from "@/components/ui/Dialog";
 import { Button } from "@/components/ui/Button";
 import { Segmented } from "@/components/ui/Segmented";
+import { Checkbox } from "@/components/ui/Checkbox";
 import { renderSceneToCanvas } from "@/lib/qr/render-canvas";
 import { addDpiToBlob } from "@/lib/qr/png-phys";
 import { exportSceneToPdf } from "@/lib/qr/pdf";
@@ -29,8 +30,6 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
   const [cropMarks, setCropMarks] = useState<boolean>(true);
   const [isExporting, setIsExporting] = useState<boolean>(false);
 
-  // Calculate pixel size for PNG
-  // 1 inch = 2.54 cm. inches = sizeCm / 2.54. pixels = inches * dpi
   const inches = sizeCm / 2.54;
   const pixelDimension = Math.round(inches * dpi);
 
@@ -50,7 +49,6 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
         a.click();
         URL.revokeObjectURL(url);
       } else {
-        // High-res PNG with embedded pHYs chunk
         const { toBlob } = await renderSceneToCanvas(scene, {
           pixelSize: pixelDimension,
         });
@@ -77,12 +75,11 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
       open={open}
       onClose={onClose}
       title="Print-Ready Export"
-      description="Output pixel-precise vector PDF or high-DPI raster images matching exact physical centimetre specifications."
+      description="Output pixel-precise vector PDF or high-DPI raster images matching exact physical specifications."
     >
       <div className="flex flex-col gap-5 text-sm">
-        {/* Format toggle */}
         <Segmented<"png" | "pdf">
-          label="Output File Format"
+          label="Output Format"
           value={format}
           onChange={(f) => setFormat(f)}
           options={[
@@ -91,10 +88,9 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
           ]}
         />
 
-        {/* Physical Size Presets */}
         <div className="flex flex-col gap-1.5">
-          <label className="font-medium text-neutral-800 dark:text-neutral-200">
-            Physical Width (Centimeters)
+          <label className="font-medium text-fg">
+            Physical Width
           </label>
           <div className="grid grid-cols-2 gap-2">
             {PRESETS.map((p) => (
@@ -104,16 +100,16 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
                 onClick={() => setSizeCm(p.cm)}
                 className={`py-2 px-3 text-xs rounded-xl border transition-colors text-left cursor-pointer ${
                   sizeCm === p.cm
-                    ? "bg-[#141414] text-[#fafaf9] dark:bg-[#f7f7f6] dark:text-[#121212] border-[#141414] dark:border-[#f7f7f6] font-semibold"
-                    : "border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-[#202020]"
+                    ? "bg-primary text-primary-fg border-primary font-semibold shadow-xs"
+                    : "border-border text-fg hover:bg-surface-hover"
                 }`}
               >
                 {p.label}
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2 mt-1">
-            <span className="text-xs text-neutral-500">Custom size (cm):</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <span className="text-xs text-muted">Custom size (cm):</span>
             <input
               type="number"
               min="1.5"
@@ -121,25 +117,20 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
               step="0.5"
               value={sizeCm}
               onChange={(e) => setSizeCm(parseFloat(e.target.value) || 2.0)}
-              className="w-24 px-2.5 py-1 text-xs rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#181818] text-[#141414] dark:text-[#f7f7f6] focus:outline-none focus:ring-1 focus:ring-[#141414] dark:focus:ring-[#f7f7f6]"
+              className="w-24 px-2.5 py-1 text-xs rounded-lg border border-border bg-surface text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
-            <span className="text-xs text-neutral-400 font-mono">
+            <span className="text-xs text-muted font-mono">
               = {(sizeCm / 2.54).toFixed(2)} inches
             </span>
           </div>
         </div>
 
-        {/* PDF Specific options */}
         {format === "pdf" && (
-          <label className="flex items-center gap-2.5 text-neutral-700 dark:text-neutral-300 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={cropMarks}
-              onChange={(e) => setCropMarks(e.target.checked)}
-              className="w-4 h-4 rounded border-neutral-300 dark:border-neutral-700 accent-[#141414] dark:accent-[#f7f7f6] cursor-pointer"
-            />
-            <span>Include printer crop marks &amp; trim boundary</span>
-          </label>
+          <Checkbox
+            checked={cropMarks}
+            onChange={setCropMarks}
+            label="Include printer crop marks & trim boundary"
+          />
         )}
 
         {format === "png" && (
@@ -153,19 +144,19 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
                 { value: "600", label: "600 DPI (Ultra Sharp)" },
               ]}
             />
-            <div className="p-2.5 rounded-xl bg-neutral-100 dark:bg-[#202020] border border-neutral-200 dark:border-neutral-700 text-xs flex justify-between font-mono">
-              <span className="text-neutral-500">Output pixel dimension:</span>
-              <span className="font-semibold text-neutral-800 dark:text-neutral-200">
+            <div className="p-2.5 rounded-xl bg-surface-subtle border border-border text-xs flex justify-between font-mono">
+              <span className="text-muted">Pixel dimension:</span>
+              <span className="font-semibold text-fg">
                 {pixelDimension} × {pixelDimension} px
               </span>
             </div>
-            <p className="text-[11px] text-neutral-500">
-              Includes embedded PNG pHYs header so Canva, InDesign, and Word place this image at exactly {sizeCm} cm.
+            <p className="text-xs text-muted">
+              Includes embedded PNG pHYs header so design tools import at exactly {sizeCm} cm.
             </p>
           </div>
         )}
 
-        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border">
           <Button variant="ghost" onClick={onClose} disabled={isExporting}>
             Cancel
           </Button>

@@ -9,25 +9,25 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = "primary", size = "md", icon, children, className = "", disabled, ...props }, ref) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414] dark:focus-visible:outline-[#f7f7f6] disabled:opacity-50 disabled:pointer-events-none rounded-xl cursor-pointer select-none";
+      "inline-flex items-center justify-center font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 disabled:pointer-events-none rounded-xl cursor-pointer select-none";
 
     const variantStyles = {
       primary:
-        "bg-[#141414] text-[#fafaf9] hover:bg-[#262626] active:bg-[#000000] dark:bg-[#f7f7f6] dark:text-[#121212] dark:hover:bg-[#e5e5e3] dark:active:bg-[#ffffff] shadow-sm",
+        "bg-primary text-primary-fg hover:bg-primary-hover active:opacity-95 shadow-xs font-semibold",
       secondary:
-        "bg-neutral-100 text-[#141414] hover:bg-neutral-200 active:bg-neutral-300 dark:bg-[#202020] dark:text-[#f7f7f6] dark:hover:bg-[#2a2a2a]",
+        "bg-surface-subtle text-fg hover:bg-surface-hover active:bg-surface-hover border border-border-subtle",
       outline:
-        "border border-neutral-300 bg-transparent text-neutral-800 hover:bg-neutral-100 active:bg-neutral-200 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-[#1f1f1f]",
+        "border border-border bg-transparent text-fg hover:bg-surface-hover active:bg-surface-hover",
       ghost:
-        "bg-transparent text-neutral-700 hover:bg-neutral-100 active:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-[#1f1f1f]",
+        "bg-transparent text-muted hover:text-fg hover:bg-surface-hover active:bg-surface-hover",
       danger:
         "bg-red-600 text-white hover:bg-red-700 active:bg-red-800",
     };
 
     const sizeStyles = {
-      sm: "text-xs px-3 py-1.5 gap-1.5",
-      md: "text-sm px-4 py-2.5 gap-2",
-      lg: "text-base px-6 py-3.5 gap-2.5 font-semibold",
+      sm: "text-xs px-3 py-2 gap-1.5 min-h-[36px]",
+      md: "text-sm px-4 py-2.5 gap-2 min-h-[42px]",
+      lg: "text-base px-6 py-3.5 gap-2.5 font-semibold min-h-[48px]",
     };
 
     return (

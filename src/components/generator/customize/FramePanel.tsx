@@ -9,121 +9,142 @@ export interface FramePanelProps {
   onChange: (patch: Partial<QrStyle>) => void;
 }
 
-const COMMON_PRESETS = [
+export const FRAME_TEXT_PRESETS = [
   "SCAN ME",
   "SCAN FOR MENU",
   "CONNECT TO WI-FI",
   "SAVE CONTACT",
   "VIEW WEBSITE",
-];
+] as const;
 
 export const FramePanel: React.FC<FramePanelProps> = ({ style, onChange }) => {
   const frame = style.frame;
+  const hasAnyFrameText = Boolean(
+    frame.top || frame.bottom || frame.left || frame.right
+  );
 
   const updateFrame = (patch: Partial<typeof frame>) => {
     onChange({ frame: { ...frame, ...patch } });
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-          Quick Text Presets (Bottom Banner)
-        </span>
+    <div className="flex flex-col gap-5">
+      {/* Labels */}
+      <div className="p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-sm font-semibold text-fg">
+            <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 8h10M7 12h6m-6 4h10M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" />
+            </svg>
+            <span>Frame Labels</span>
+          </div>
+          {hasAnyFrameText && (
+            <button
+              type="button"
+              onClick={() => updateFrame({ top: "", bottom: "", left: "", right: "" })}
+              className="px-2.5 py-1 text-xs rounded-lg border border-border bg-surface text-muted hover:text-fg hover:bg-surface-hover transition-colors cursor-pointer"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
         <div className="flex flex-wrap gap-1.5">
-          {COMMON_PRESETS.map((preset) => (
+          {FRAME_TEXT_PRESETS.map((preset) => (
             <button
               key={preset}
               type="button"
               onClick={() => updateFrame({ bottom: preset })}
               className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
                 frame.bottom === preset
-                  ? "bg-[#141414] text-[#fafaf9] dark:bg-[#f7f7f6] dark:text-[#121212] border-[#141414] dark:border-[#f7f7f6] font-semibold"
-                  : "bg-neutral-100 dark:bg-[#202020] text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-[#282828]"
+                  ? "bg-primary text-primary-fg border-primary font-semibold shadow-2xs"
+                  : "bg-surface text-muted border-border hover:bg-surface-hover hover:text-fg"
               }`}
             >
               {preset}
             </button>
           ))}
-          {frame.bottom && (
-            <button
-              type="button"
-              onClick={() => updateFrame({ top: "", bottom: "", left: "", right: "" })}
-              className="px-2.5 py-1 text-xs rounded-lg border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
-            >
-              Clear Frame
-            </button>
-          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <Field
+            label="Top"
+            placeholder="e.g. SPECIAL OFFER"
+            value={frame.top}
+            onChange={(e) => updateFrame({ top: e.target.value })}
+          />
+          <Field
+            label="Bottom"
+            placeholder="e.g. SCAN ME"
+            value={frame.bottom}
+            onChange={(e) => updateFrame({ bottom: e.target.value })}
+          />
+          <Field
+            label="Left"
+            placeholder="Rotated vertically"
+            value={frame.left}
+            onChange={(e) => updateFrame({ left: e.target.value })}
+          />
+          <Field
+            label="Right"
+            placeholder="Rotated vertically"
+            value={frame.right}
+            onChange={(e) => updateFrame({ right: e.target.value })}
+          />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <Field
-          label="Top Text"
-          placeholder="e.g. SPECIAL OFFER"
-          value={frame.top}
-          onChange={(e) => updateFrame({ top: e.target.value })}
-        />
-        <Field
-          label="Bottom Text"
-          placeholder="e.g. SCAN ME"
-          value={frame.bottom}
-          onChange={(e) => updateFrame({ bottom: e.target.value })}
-        />
-      </div>
+      {/* Frame Appearance */}
+      <div className="p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
+        <div className="flex items-center gap-2 text-sm font-semibold text-fg">
+          <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4 4 4 0 014-4h1a4 4 0 014 4v1a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+          </svg>
+          <span>Frame Style</span>
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <Field
-          label="Left Side Text"
-          placeholder="Rotated vertically"
-          value={frame.left}
-          onChange={(e) => updateFrame({ left: e.target.value })}
-        />
-        <Field
-          label="Right Side Text"
-          placeholder="Rotated vertically"
-          value={frame.right}
-          onChange={(e) => updateFrame({ right: e.target.value })}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-neutral-200 dark:border-neutral-800">
-        <ColorField
-          label="Frame Band Color"
-          value={frame.bandColor}
-          onChange={(bandColor) => updateFrame({ bandColor })}
-        />
-        <ColorField
-          label="Frame Text Color"
-          value={frame.textColor}
-          onChange={(textColor) => updateFrame({ textColor })}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <Segmented<FrameFont>
-          label="Text Font"
-          value={frame.font}
-          onChange={(font) => updateFrame({ font })}
-          options={[
-            { value: "sans", label: "Clean Sans" },
-            { value: "mono", label: "Tech Mono" },
-          ]}
-        />
-        <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-neutral-800 dark:text-neutral-200 flex justify-between">
-            <span>Banner Thickness</span>
-            <span className="text-xs text-neutral-500">{frame.textScale.toFixed(1)}x</span>
-          </label>
-          <input
-            type="range"
-            min="0.7"
-            max="1.5"
-            step="0.1"
-            value={frame.textScale}
-            onChange={(e) => updateFrame({ textScale: parseFloat(e.target.value) })}
-            className="w-full accent-[#141414] dark:accent-[#f7f7f6] cursor-pointer"
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <ColorField
+            label="Band Color"
+            value={frame.bandColor}
+            onChange={(bandColor) => updateFrame({ bandColor })}
           />
+          <ColorField
+            label="Text Color"
+            value={frame.textColor}
+            onChange={(textColor) => updateFrame({ textColor })}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-border">
+          <Segmented<FrameFont>
+            label="Font"
+            value={frame.font}
+            onChange={(font) => updateFrame({ font })}
+            options={[
+              { value: "sans", label: "Sans" },
+              { value: "mono", label: "Mono" },
+            ]}
+          />
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-medium text-fg flex justify-between">
+              <span>Banner Size</span>
+              <span className="text-xs text-muted font-mono">
+                {frame.textScale.toFixed(1)}x
+              </span>
+            </label>
+            <input
+              type="range"
+              min="0.7"
+              max="1.5"
+              step="0.1"
+              value={frame.textScale}
+              onChange={(e) =>
+                updateFrame({ textScale: parseFloat(e.target.value) })
+              }
+              className="w-full accent-primary cursor-pointer mt-2"
+            />
+          </div>
         </div>
       </div>
     </div>

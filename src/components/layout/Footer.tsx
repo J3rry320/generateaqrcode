@@ -2,162 +2,195 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { landingPages } from "@/content/en/landing-pages";
-import { guides } from "@/content/en/guides";
+import { SITE } from "@/lib/site";
 
 export const Footer: React.FC = () => {
   const typePages = landingPages.filter((p) => p.kind === "type");
   const featurePages = landingPages.filter((p) => p.kind === "feature");
 
   return (
-    <footer className="w-full border-t border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#121212] pt-16 pb-12 mt-20 text-neutral-600 dark:text-neutral-400 text-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
-        {/* Subtle Agency Banner */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-[#181818] border border-neutral-200 dark:border-neutral-800 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-10 relative overflow-hidden shrink-0 flex items-center justify-center">
-              <Image
-                src="/brand/codemedialabs-logo.svg"
-                alt="CodeMediaLabs"
-                width={120}
-                height={30}
-                className="w-full h-auto object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-semibold text-[#141414] dark:text-[#f7f7f6] text-sm">
-                Crafted for the web by CodeMediaLabs
-              </span>
-              <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                A public utility built for the betterment of users: no ads, no trackers, no paywalls.
-              </span>
-            </div>
+    <footer className="w-full border-t border-border bg-surface-subtle mt-auto text-muted text-xs">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
+        {/* Studio & Sponsorship Banner */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-xs text-muted leading-relaxed">
+            Forever free and 100% client-side, built by{" "}
+            <a
+              href={SITE.creator.workUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-fg hover:underline underline-offset-2"
+            >
+              {SITE.creator.name}
+            </a>
+            . Want to build something together or showcase your brand here?
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={SITE.creator.workUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-border bg-surface-subtle hover:bg-surface-hover text-xs font-semibold text-fg transition-colors"
+            >
+              <span>View our work &amp; hire us</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={SITE.creator.sponsorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary text-primary-fg hover:bg-primary-hover text-xs font-semibold transition-colors"
+            >
+              <span>Sponsor this site</span>
+            </a>
           </div>
-          <a
-            href="https://codemedialabs.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-semibold text-[#141414] dark:text-[#f7f7f6] hover:opacity-75 flex items-center gap-1 shrink-0 group transition-opacity"
-          >
-            <span>Need custom software or product design? Explore agency work</span>
-            <span className="group-hover:translate-x-0.5 transition-transform">→</span>
-          </a>
         </div>
 
-        {/* Directory Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {/* Crawlable Minimal 4-Column Sitemap */}
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 pt-2">
+          {/* Brand Summary */}
+          <div className="col-span-2 md:col-span-4 flex flex-col gap-3">
+            <Link href="/" className="inline-flex items-center gap-2.5 w-fit">
+              <div className="w-7 h-7 rounded-lg bg-white border border-border overflow-hidden shrink-0 p-0.5 flex items-center justify-center">
+                <Image
+                  src={SITE.iconPath}
+                  alt={SITE.name}
+                  width={28}
+                  height={28}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <span className="font-bold text-sm tracking-tight text-fg">
+                {SITE.name}
+              </span>
+            </Link>
+            <p className="text-xs text-muted leading-relaxed max-w-xs">
+              Static QR codes generated right in your browser. Nothing uploaded,
+              no expiry, no scan limits, and works offline.
+            </p>
+            <span className="font-mono text-[11px] text-subtle">
+              {SITE.domain}
+            </span>
+          </div>
+
           {/* QR Types */}
-          <div className="flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#141414] dark:text-[#f7f7f6]">
-              QR Code Types
-            </span>
-            <ul className="flex flex-col gap-2 text-xs">
-              {typePages.map((p) => (
-                <li key={p.slug}>
+          <div className="col-span-1 md:col-span-3 flex flex-col gap-2.5">
+            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-fg">
+              QR Generators
+            </h2>
+            <ul className="grid grid-cols-1 gap-1.5">
+              {typePages.map((page) => (
+                <li key={page.slug}>
                   <Link
-                    href={`/${p.slug}`}
-                    className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
+                    href={`/${page.slug}`}
+                    className="hover:text-fg transition-colors"
                   >
-                    {p.h1}
+                    {page.navLabel} QR Code
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Features */}
-          <div className="flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#141414] dark:text-[#f7f7f6]">
-              Customization
-            </span>
-            <ul className="flex flex-col gap-2 text-xs">
-              {featurePages.map((p) => (
-                <li key={p.slug}>
+          {/* Design & Export */}
+          <div className="col-span-1 md:col-span-3 flex flex-col gap-2.5">
+            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-fg">
+              Design &amp; Print
+            </h2>
+            <ul className="flex flex-col gap-1.5">
+              {featurePages.map((page) => (
+                <li key={page.slug}>
                   <Link
-                    href={`/${p.slug}`}
-                    className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
+                    href={`/${page.slug}`}
+                    className="hover:text-fg transition-colors"
                   >
-                    {p.h1}
+                    {page.navLabel}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/saved" className="hover:text-fg transition-colors">
+                  Saved on this device
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Guides */}
-          <div className="flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#141414] dark:text-[#f7f7f6]">
-              Guides &amp; Advice
-            </span>
-            <ul className="flex flex-col gap-2 text-xs">
-              {guides.map((g) => (
-                <li key={g.slug}>
-                  <Link
-                    href={`/guides/${g.slug}`}
-                    className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-                  >
-                    {g.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Trust & Legal */}
-          <div className="flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#141414] dark:text-[#f7f7f6]">
-              Trust &amp; Transparency
-            </span>
-            <ul className="flex flex-col gap-2 text-xs">
+          {/* Learn & Trust */}
+          <div className="col-span-2 md:col-span-2 flex flex-col gap-2.5">
+            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-fg">
+              Learn &amp; Trust
+            </h2>
+            <ul className="flex flex-col gap-1.5">
+              <li>
+                <Link href="/guides" className="hover:text-fg transition-colors">
+                  All Guides
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guides/static-vs-dynamic-qr-codes"
+                  className="hover:text-fg transition-colors"
+                >
+                  Static vs Dynamic
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guides/qr-code-size-for-print"
+                  className="hover:text-fg transition-colors"
+                >
+                  Print Size Guide
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/how-it-works"
-                  className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
+                  className="hover:text-fg transition-colors"
                 >
-                  How it Works &amp; Privacy Proof
+                  How It Works
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/privacy"
-                  className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-                >
-                  Privacy Policy (No Logs)
+                <Link href="/about" className="hover:text-fg transition-colors">
+                  About
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/about"
-                  className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-                >
-                  About CodeMediaLabs
+                <Link href="/privacy" className="hover:text-fg transition-colors">
+                  Privacy Policy
                 </Link>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/J3rry320/generateaqrcode.git"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-                >
-                  GitHub Source Code (MIT)
-                </a>
-              </li>
-              <li>
-                <span className="text-neutral-400 dark:text-neutral-500">Contact: hello@codemedialabs.in</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom copyright & badge */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-neutral-200 dark:border-neutral-800 text-xs text-neutral-500">
-          <p>© {new Date().getFullYear()} CodeMediaLabs. MIT License. Free for personal &amp; commercial use.</p>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#141414] dark:bg-[#f7f7f6]" />
-              100% Client-Side • Zero Trackers
-            </span>
+        {/* Bottom Copyright & Proof Row */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 border-t border-border text-[11px] text-subtle">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span className="font-semibold text-fg">{SITE.name}</span>
+            <span>·</span>
+            <span>100% Client-Side</span>
+            <span>·</span>
+            <span>Zero Cookies</span>
+            <span>·</span>
+            <a
+              href={SITE.creator.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-fg transition-colors"
+            >
+              Built by {SITE.creator.name}
+            </a>
           </div>
+
+          <a
+            href="/llms.txt"
+            className="font-mono hover:text-fg transition-colors"
+          >
+            llms.txt
+          </a>
         </div>
       </div>
     </footer>

@@ -39,6 +39,12 @@ const headersContent = `/*
 /brand/*
   Cache-Control: public, max-age=86400
 
+/og/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/web-app-manifest-*
+  Cache-Control: public, max-age=604800
+
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
 `;

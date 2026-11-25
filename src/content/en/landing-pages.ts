@@ -409,7 +409,7 @@ export const landingPages: LandingPage[] = [
     title: "Free Wi-Fi QR Code Generator: Instant Network Connect",
     description: "Create a private Wi-Fi QR code for guests and customers. Connect instantly without typing passwords. 100% in-browser, no data saved or uploaded.",
     h1: "Wi-Fi QR code generator",
-    lede: "Help guests join your wireless network in seconds. Points your camera, taps 'Join', and connects. Passwords stay private in your browser.",
+    lede: "Help guests join your wireless network in seconds. Point your camera, tap 'Join', and connect. Passwords stay private in your browser.",
     keywords: ["wifi qr code generator", "qr code for wifi", "wifi password qr code", "connect to wifi qr", "guest wifi qr code"],
     steps: [
       { name: "Enter Wi-Fi details", text: "Type your Network Name (SSID), select security type (WPA/WPA2/WPA3, WEP, or Open), and enter the password." },

@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/postbuild-sw.mjs && node scripts/postbuild-headers.mjs",
+    "generate:media": "node scripts/generate-media.mjs",
+    "build": "node scripts/generate-media.mjs && next build && node scripts/postbuild-sw.mjs && node scripts/postbuild-headers.mjs",
     "test": "vitest run",
     "start": "next start",
     "lint": "eslint"

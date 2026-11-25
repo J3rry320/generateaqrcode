@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 
 export interface SegmentedOption<T extends string> {
   value: T;
@@ -21,31 +23,59 @@ export function Segmented<T extends string>({
   options,
   className = "",
 }: SegmentedProps<T>) {
+  const buttonsRef = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
+    const count = options.length;
+    let nextIndex: number | null = null;
+
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      nextIndex = (index + 1) % count;
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      nextIndex = (index - 1 + count) % count;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = count - 1;
+    }
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      buttonsRef.current[nextIndex]?.focus();
+      onChange(options[nextIndex].value);
+    }
+  };
+
   return (
     <div className={`flex flex-col gap-1.5 w-full ${className}`}>
       {label && (
-        <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
+        <span className="text-sm font-medium text-fg">
           {label}
         </span>
       )}
       <div
         role="radiogroup"
         aria-label={label}
-        className="grid grid-flow-col auto-cols-fr p-1 bg-neutral-100 dark:bg-[#1f1f1f] rounded-xl border border-neutral-200 dark:border-neutral-800"
+        className="grid grid-flow-col auto-cols-fr p-1 bg-surface-subtle rounded-xl border border-border"
       >
-        {options.map((opt) => {
+        {options.map((opt, idx) => {
           const isSelected = opt.value === value;
           return (
             <button
               key={opt.value}
+              ref={(el) => {
+                buttonsRef.current[idx] = el;
+              }}
               type="button"
               role="radio"
               aria-checked={isSelected}
+              tabIndex={isSelected ? 0 : -1}
               onClick={() => onChange(opt.value)}
-              className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer select-none ${
+              onKeyDown={(e) => handleKeyDown(e, idx)}
+              className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-ring ${
                 isSelected
-                  ? "bg-white dark:bg-[#121212] text-[#141414] dark:text-[#f7f7f6] shadow-sm border border-neutral-200/80 dark:border-neutral-700 font-semibold"
-                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200"
+                  ? "bg-surface text-fg shadow-xs border border-border font-semibold"
+                  : "text-muted hover:text-fg"
               }`}
             >
               {opt.icon && <span className="shrink-0">{opt.icon}</span>}

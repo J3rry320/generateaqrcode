@@ -10,16 +10,14 @@ export interface TextFormProps {
 
 export const TextForm: React.FC<TextFormProps> = ({ data, onChange, errors }) => {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       <TextAreaField
-        label="Plain Text Content"
-        required
-        rows={4}
-        placeholder="Enter your message, product code, notes or serial numbers..."
+        label="Text"
+        rows={3}
+        placeholder="Enter plain text, notes, or serial code..."
         value={data.text}
         onChange={(e) => onChange({ ...data, text: e.target.value })}
         errorText={errors?.text}
-        helperText={`Character count: ${data.text.length}. Phones can read plain text completely offline without internet.`}
       />
     </div>
   );

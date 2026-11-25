@@ -10,21 +10,19 @@ export interface SmsFormProps {
 
 export const SmsForm: React.FC<SmsFormProps> = ({ data, onChange, errors }) => {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3.5">
       <Field
-        label="Recipient Phone Number"
+        label="Phone Number"
         type="tel"
-        required
-        placeholder="+91 98765 43210"
+        placeholder="+1 555 123 4567"
         value={data.phone}
         onChange={(e) => onChange({ ...data, phone: e.target.value })}
         errorText={errors?.phone}
-        helperText="Include international country code so the message sends from anywhere."
       />
       <TextAreaField
-        label="Pre-filled SMS Message (Optional)"
-        rows={3}
-        placeholder="e.g. SUBSCRIBE or FEEDBACK: Great service today!"
+        label="Message (Optional)"
+        rows={2}
+        placeholder="SMS message..."
         value={data.message}
         onChange={(e) => onChange({ ...data, message: e.target.value })}
         errorText={errors?.message}

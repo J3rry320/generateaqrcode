@@ -10,16 +10,14 @@ export interface PhoneFormProps {
 
 export const PhoneForm: React.FC<PhoneFormProps> = ({ data, onChange, errors }) => {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       <Field
         label="Phone Number"
         type="tel"
-        required
-        placeholder="+91 98765 43210"
+        placeholder="+1 555 123 4567"
         value={data.phone}
         onChange={(e) => onChange({ ...data, phone: e.target.value })}
         errorText={errors?.phone}
-        helperText="Always include the '+' and country code (e.g. +91 for India, +1 for US) so it works worldwide."
       />
     </div>
   );

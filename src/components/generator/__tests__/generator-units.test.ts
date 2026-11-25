@@ -1,0 +1,173 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import { ALL_TYPES, PRIMARY_TYPES, SECONDARY_TYPES } from "../types-meta";
+import { PRESETS } from "../StylePresets";
+import { GENERATOR_LEVELS, normalizeGeneratorLevel } from "../ModeSwitch";
+import { COLOR_PAIR_PRESETS } from "../CustomizeWorkspace";
+import { SITE } from "@/lib/site";
+import {
+  SAMPLE_DATA,
+  getSamplePayload,
+  deriveQrName,
+  saveQrCode,
+  getSavedQrCodes,
+  deleteSavedQrCode,
+  renameSavedQrCode,
+  toggleBookmarkQrCode,
+  clearSavedQrCodes,
+  loadSavedItemIntoDraft,
+  loadDraftState,
+} from "@/lib/qr/saved-codes";
+import { DEFAULT_STYLE } from "@/lib/qr/types";
+import { buildPayload } from "@/lib/qr/payloads";
+
+// Simple in-memory Storage mock for Node environment
+function createMemoryStorage(): Storage {
+  const store = new Map<string, string>();
+  return {
+    get length() {
+      return store.size;
+    },
+    clear() {
+      store.clear();
+    },
+    getItem(key: string) {
+      return store.has(key) ? store.get(key)! : null;
+    },
+    key(index: number) {
+      return Array.from(store.keys())[index] ?? null;
+    },
+    removeItem(key: string) {
+      store.delete(key);
+    },
+    setItem(key: string, value: string) {
+      store.set(key, String(value));
+    },
+  };
+}
+
+describe("generator-units", () => {
+  beforeEach(() => {
+    if (typeof window === "undefined") {
+      const win = globalThis as unknown as Record<string, unknown>;
+      win.window = globalThis;
+      win.localStorage = createMemoryStorage();
+      win.sessionStorage = createMemoryStorage();
+      if (!win.dispatchEvent) {
+        win.dispatchEvent = () => true;
+      }
+    } else {
+      window.localStorage.clear();
+      window.sessionStorage.clear();
+    }
+  });
+
+  it("includes all 9 QR types with primary and secondary separation", () => {
+    expect(ALL_TYPES.length).toBe(9);
+    expect(PRIMARY_TYPES.length).toBe(5);
+    expect(SECONDARY_TYPES.length).toBe(4);
+    expect([...PRIMARY_TYPES, ...SECONDARY_TYPES].sort()).toEqual(
+      ALL_TYPES.map((t) => t.type).sort()
+    );
+  });
+
+  it("provides 4 distinct style presets", () => {
+    expect(PRESETS.length).toBe(4);
+    const ids = PRESETS.map((p) => p.id);
+    expect(ids).toEqual(["classic", "rounded", "dots", "soft"]);
+  });
+
+  it("produces valid non-empty sample payloads for all 9 QR types", () => {
+    for (const meta of ALL_TYPES) {
+      const sampleData = SAMPLE_DATA[meta.type];
+      const result = buildPayload(meta.type, sampleData as never);
+      expect(result.payload).toBeTruthy();
+      expect(Object.keys(result.errors).length).toBe(0);
+      expect(getSamplePayload(meta.type)).toBe(result.payload);
+    }
+  });
+
+  it("saves, deduplicates, renames, bookmarks, and deletes QR codes in localStorage", () => {
+    clearSavedQrCodes();
+    expect(getSavedQrCodes()).toEqual([]);
+
+    const item1 = saveQrCode({
+      type: "url",
+      data: { url: "https://example.com/menu" },
+      payload: "https://example.com/menu",
+      style: DEFAULT_STYLE,
+      saved: false,
+    });
+
+    expect(item1.name).toBe("example.com/menu");
+    expect(item1.saved).toBe(false);
+    expect(getSavedQrCodes().length).toBe(1);
+
+    // Saving identical payload + type updates existing entry rather than duplicating
+    const item1Updated = saveQrCode({
+      type: "url",
+      data: { url: "https://example.com/menu" },
+      payload: "https://example.com/menu",
+      style: { ...DEFAULT_STYLE, fg: "#112233" },
+      saved: true,
+    });
+    expect(item1Updated.id).toBe(item1.id);
+    expect(item1Updated.saved).toBe(true);
+    expect(item1Updated.style.fg).toBe("#112233");
+    expect(getSavedQrCodes().length).toBe(1);
+
+    // Rename
+    renameSavedQrCode(item1.id, "Cafe Menu QR");
+    expect(getSavedQrCodes()[0].name).toBe("Cafe Menu QR");
+
+    // Toggle bookmark
+    toggleBookmarkQrCode(item1.id);
+    expect(getSavedQrCodes()[0].saved).toBe(false);
+
+    // Load into draft
+    loadSavedItemIntoDraft(getSavedQrCodes()[0]);
+    const draft = loadDraftState();
+    expect(draft?.type).toBe("url");
+    expect(draft?.formData.url.url).toBe("https://example.com/menu");
+    expect(draft?.style?.fg).toBe("#112233");
+
+    // Delete
+    deleteSavedQrCode(item1.id);
+    expect(getSavedQrCodes().length).toBe(0);
+  });
+
+  it("derives readable default names per QR type", () => {
+    expect(
+      deriveQrName("wifi", SAMPLE_DATA.wifi, getSamplePayload("wifi"))
+    ).toBe("Wi-Fi: GuestWiFi");
+    expect(
+      deriveQrName("vcard", SAMPLE_DATA.vcard, getSamplePayload("vcard"))
+    ).toBe("Alex Morgan");
+  });
+
+  it("defines 3 progressive generation levels and normalizes legacy aliases", () => {
+    expect(GENERATOR_LEVELS.map((l) => l.value)).toEqual([
+      "simple",
+      "customize",
+      "studio",
+    ]);
+    expect(normalizeGeneratorLevel("quick")).toBe("simple");
+    expect(normalizeGeneratorLevel("simple")).toBe("simple");
+    expect(normalizeGeneratorLevel("customize")).toBe("customize");
+    expect(normalizeGeneratorLevel("editor")).toBe("studio");
+    expect(normalizeGeneratorLevel("studio")).toBe("studio");
+    expect(normalizeGeneratorLevel("unknown", "customize")).toBe("customize");
+    expect(normalizeGeneratorLevel(null, "simple")).toBe("simple");
+  });
+
+  it("provides valid color pair presets and centralized studio/sponsor URLs", () => {
+    expect(COLOR_PAIR_PRESETS.length).toBeGreaterThanOrEqual(4);
+    for (const pair of COLOR_PAIR_PRESETS) {
+      expect(pair.fg).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(pair.bg).toMatch(/^#[0-9a-f]{6}$/i);
+    }
+    expect(SITE.creator.workUrl).toBe("https://codemedialabs.in");
+    expect(SITE.creator.sponsorUrl).toBe(
+      "https://codemedialabs.in/contact?type=sponsor"
+    );
+  });
+});

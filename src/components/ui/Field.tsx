@@ -17,28 +17,23 @@ export const Field = React.forwardRef<HTMLInputElement, FieldProps>(
       <div className="flex flex-col gap-1.5 w-full">
         <label
           htmlFor={inputId}
-          className="text-sm font-medium text-neutral-800 dark:text-neutral-200 flex items-center justify-between"
+          className="text-xs font-semibold text-fg flex items-center justify-between"
         >
-          <span>
-            {label}
-            {required && <span className="text-red-500 ml-1" aria-hidden="true">*</span>}
-          </span>
+          <span>{label}</span>
         </label>
         <input
           ref={ref}
           id={inputId}
-          required={required}
+          aria-required={required || undefined}
           aria-invalid={!!errorText}
           aria-describedby={errorText ? errorId : helperText ? helperId : undefined}
           className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-colors
-            bg-white dark:bg-[#181818]
-            text-[#141414] dark:text-[#f7f7f6]
-            placeholder:text-neutral-400 dark:placeholder:text-neutral-500
-            focus:outline-none focus:ring-1 focus:ring-[#141414] dark:focus:ring-[#f7f7f6] focus:border-[#141414] dark:focus:border-[#f7f7f6]
+            bg-surface text-fg placeholder:text-muted/60
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring
             ${
               errorText
-                ? "border-red-500 focus:ring-red-500"
-                : "border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600"
+                ? "border-red-500 focus-visible:ring-red-500"
+                : "border-border hover:border-muted/50"
             }
             ${className}`}
           {...props}
@@ -49,7 +44,7 @@ export const Field = React.forwardRef<HTMLInputElement, FieldProps>(
           </p>
         )}
         {!errorText && helperText && (
-          <p id={helperId} className="text-xs text-neutral-500 dark:text-neutral-400">
+          <p id={helperId} className="text-xs text-muted leading-relaxed">
             {helperText}
           </p>
         )}
@@ -77,27 +72,24 @@ export const TextAreaField = React.forwardRef<HTMLTextAreaElement, TextAreaField
       <div className="flex flex-col gap-1.5 w-full">
         <label
           htmlFor={inputId}
-          className="text-sm font-medium text-neutral-800 dark:text-neutral-200"
+          className="text-xs font-semibold text-fg flex items-center justify-between"
         >
-          {label}
-          {required && <span className="text-red-500 ml-1" aria-hidden="true">*</span>}
+          <span>{label}</span>
         </label>
         <textarea
           ref={ref}
           id={inputId}
           rows={rows}
-          required={required}
+          aria-required={required || undefined}
           aria-invalid={!!errorText}
           aria-describedby={errorText ? errorId : helperText ? helperId : undefined}
           className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-colors resize-y
-            bg-white dark:bg-[#181818]
-            text-[#141414] dark:text-[#f7f7f6]
-            placeholder:text-neutral-400 dark:placeholder:text-neutral-500
-            focus:outline-none focus:ring-1 focus:ring-[#141414] dark:focus:ring-[#f7f7f6] focus:border-[#141414] dark:focus:border-[#f7f7f6]
+            bg-surface text-fg placeholder:text-muted/60
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring
             ${
               errorText
-                ? "border-red-500 focus:ring-red-500"
-                : "border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600"
+                ? "border-red-500 focus-visible:ring-red-500"
+                : "border-border hover:border-muted/50"
             }
             ${className}`}
           {...props}
@@ -108,7 +100,7 @@ export const TextAreaField = React.forwardRef<HTMLTextAreaElement, TextAreaField
           </p>
         )}
         {!errorText && helperText && (
-          <p id={helperId} className="text-xs text-neutral-500 dark:text-neutral-400">
+          <p id={helperId} className="text-xs text-muted leading-relaxed">
             {helperText}
           </p>
         )}

@@ -1,10 +1,16 @@
-import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { ThemeProvider, ThemeScript } from "@/components/theme";
+import {
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+} from "@/lib/seo";
+import { SITE } from "@/lib/site";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -20,14 +26,18 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const DEFAULT_TITLE =
+  "Free QR Code Generator: No Ads, No Sign-up, 100% Private";
+const DEFAULT_DESCRIPTION =
+  "Generate permanent static QR codes in your browser. URL, Wi-Fi, vCard, WhatsApp, Email, and SMS. 100% client-side: nothing uploaded, stored, or tracked.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://generateaqrcode.online"),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Free QR Code Generator: No Ads, No Sign-up, 100% Private",
-    template: "%s | GenerateAQRCode.online",
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE.domain}`,
   },
-  description:
-    "Generate custom QR codes in your browser. URL, Wi-Fi, vCard, WhatsApp, Email, and SMS. 100% client-side: nothing uploaded, stored or tracked. Free, static, permanent.",
+  description: DEFAULT_DESCRIPTION,
   keywords: [
     "free qr code generator",
     "qr code generator no sign up",
@@ -38,27 +48,40 @@ export const metadata: Metadata = {
     "whatsapp qr code",
     "client-side qr code",
     "static qr code generator",
+    "print ready qr code",
   ],
-  authors: [{ name: "CodeMediaLabs", url: "https://codemedialabs.in" }],
-  creator: "CodeMediaLabs",
-  publisher: "CodeMediaLabs",
+  authors: [{ name: SITE.creator.name, url: SITE.creator.url }],
+  creator: SITE.creator.name,
+  publisher: SITE.creator.name,
   alternates: {
-    canonical: "https://generateaqrcode.online",
+    canonical: SITE.url,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://generateaqrcode.online",
-    siteName: "GenerateAQRCode",
-    title: "Free QR Code Generator: No Ads, No Sign-up, 100% Private",
-    description:
-      "100% client-side QR code generator. URL, Wi-Fi, vCard, WhatsApp. Nothing uploaded, stored or tracked. By CodeMediaLabs.",
+    url: SITE.url,
+    siteName: SITE.name,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: `${SITE.url}${SITE.ogDefaultPath}`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE.name} — Free 100% Client-Side QR Code Generator`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free QR Code Generator: No Ads, No Sign-up, 100% Private",
-    description:
-      "100% client-side QR code generator. URL, Wi-Fi, vCard, WhatsApp. Nothing uploaded, stored or tracked.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: `${SITE.url}${SITE.ogDefaultPath}`,
+        alt: `${SITE.name} — Free 100% Client-Side QR Code Generator`,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -87,28 +110,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "CodeMediaLabs",
-    url: "https://codemedialabs.in",
-    logo: "https://generateaqrcode.online/brand/codemedialabs-logo.svg",
-    sameAs: ["https://github.com/J3rry320/generateaqrcode.git"],
-  };
-
-  const webSiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "GenerateAQRCode",
-    url: "https://generateaqrcode.online",
-    description:
-      "Free client-side QR code generator with no ads, no trackers, and no paywalls. Built by CodeMediaLabs.",
-    publisher: {
-      "@type": "Organization",
-      name: "CodeMediaLabs",
-    },
-  };
-
   return (
     <html
       lang="en"
@@ -116,24 +117,17 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
+        <meta name="apple-mobile-web-app-title" content="QR Code" />
         <ThemeScript />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(webSiteJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={buildOrganizationJsonLd()} />
+        <JsonLd data={buildWebSiteJsonLd()} />
       </head>
-      <body className="min-h-full flex flex-col bg-[#fafaf9] dark:bg-[#121212] text-[#141414] dark:text-[#f7f7f6] font-sans selection:bg-[#141414] selection:text-[#fafaf9] dark:selection:bg-[#f7f7f6] dark:selection:text-[#121212]">
+      <body className="min-h-full flex flex-col bg-bg text-fg font-sans selection:bg-fg selection:text-bg overflow-x-hidden">
         <ThemeProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1 focus:outline-none">
+            {children}
+          </main>
           <Footer />
           <ServiceWorkerRegister />
         </ThemeProvider>

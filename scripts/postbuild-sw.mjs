@@ -19,9 +19,15 @@ function getFiles(dir, base = "") {
     if (stat && stat.isDirectory()) {
       results = results.concat(getFiles(filePath, relPath));
     } else {
-      // Precache HTML, CSS, JS, SVG, WebP, JSON
-      if (/\.(html|js|css|svg|png|webp|json|txt)$/.test(file) && !file.endsWith("sw.js")) {
-        results.push("/" + relPath.replace(/\\/g, "/"));
+      // Precache HTML, CSS, JS, SVG, WebP, JSON — exclude social OG cards & crawler files
+      const normalized = relPath.replace(/\\/g, "/");
+      const isExcluded =
+        normalized.startsWith("og/") ||
+        normalized === "sitemap.xml" ||
+        normalized === "robots.txt" ||
+        file.endsWith("sw.js");
+      if (!isExcluded && /\.(html|js|css|svg|png|webp|json|txt)$/.test(file)) {
+        results.push("/" + normalized);
       }
     }
   }

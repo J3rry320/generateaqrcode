@@ -1,42 +1,45 @@
 import type { MetadataRoute } from "next";
 import { landingPages } from "@/content/en/landing-pages";
 import { guides } from "@/content/en/guides";
+import { SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+const SITE_UPDATED = new Date("2026-11-21");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://generateaqrcode.online";
+  const baseUrl = SITE.url;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date("2026-10-05"),
+      lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/guides`,
-      lastModified: new Date("2026-10-05"),
+      lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/how-it-works`,
-      lastModified: new Date("2026-10-05"),
+      lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date("2026-10-05"),
-      changeFrequency: "monthly",
-      priority: 0.5,
+      priority: 0.75,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date("2026-10-05"),
+      lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
-      priority: 0.6,
+      priority: 0.65,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.55,
     },
   ];
 

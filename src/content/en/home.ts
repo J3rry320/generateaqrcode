@@ -1,30 +1,4 @@
-import type { Faq, ContentSection } from "../types";
-
-export const homeSections: ContentSection[] = [
-  {
-    heading: "Static vs dynamic: why our codes never expire",
-    body: [
-      "Many QR code websites make **dynamic** codes. The code holds a short link to their server, and their server forwards each scan to your real address. That lets them count scans, but it also means your printed code only works while their server, and often your paid plan, keeps running. When the plan ends, the code can stop working.",
-      "Every code made here is **static**. Your link, Wi-Fi details or contact card is written straight into the pattern itself. There is no middleman, so there is nothing to switch off. A static code never expires, has no scan limit and works for as long as the thing it points to exists.",
-      "The honest trade-off: a static code can't be edited after you print it, and it can't give you scan statistics. If your link might change, point the code at a page on your own website that you can update. Read more in our guide to [static vs dynamic QR codes](/guides/static-vs-dynamic-qr-codes).",
-    ],
-  },
-  {
-    heading: "Designed for print and screens",
-    body: [
-      "A QR code that looks fine on your screen can fail on a printed card. So the generator checks your design as you go. It warns you about weak contrast, a missing quiet zone (the blank border around the code), a logo that is too large, or a code too dense for the size you plan to print.",
-      "Before you download, a **Verified scannable** check reads the code in your browser, the same way a phone would. For the web, download PNG or WebP. For print, choose SVG or a vector PDF, or set an exact physical size in centimetres or inches and export a 300 or 600 DPI PNG. The PDF can include crop marks for your printer. See our [print size guide](/guides/qr-code-size-for-print) for recommended sizes.",
-    ],
-  },
-  {
-    heading: "Built by CodeMediaLabs, for everyone",
-    body: [
-      "GenerateAQRCode.online is made by [CodeMediaLabs](https://codemedialabs.in), a small digital agency. We built it for the betterment of users: a simple thing done simply, without ads or paywalls.",
-      "Everything happens in your browser. Nothing you type is uploaded, there are no analytics scripts and no cookies. If you choose, your style preferences can be saved in your own browser, but never the content of your codes. After your first visit the site works offline, and you can install it like an app.",
-      "The full source code is public and MIT licensed on [GitHub](https://github.com/J3rry320/generateaqrcode), so anyone can check exactly how it works. Questions or ideas? Write to us at hello@codemedialabs.in.",
-    ],
-  },
-];
+import type { Faq } from "../types";
 
 export const homeFaqs: Faq[] = [
   {
@@ -57,6 +31,6 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Who made GenerateAQRCode.online?",
-    a: "It was built by [CodeMediaLabs](https://codemedialabs.in), a digital agency, as a free tool for everyone. The source code is open and MIT licensed on [GitHub](https://github.com/J3rry320/generateaqrcode). You can reach us at hello@codemedialabs.in.",
+    a: "It was built by [CodeMediaLabs](https://codemedialabs.in), a digital product studio, as a forever-free client-side tool for everyone. You can view our work or inquire about sponsoring the site on [codemedialabs.in](https://codemedialabs.in/contact?type=sponsor).",
   },
 ];

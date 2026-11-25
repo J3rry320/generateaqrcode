@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import type { Scene } from "@/lib/qr/scene";
 import { Button } from "@/components/ui/Button";
+import { Menu } from "@/components/ui/Menu";
 import { renderSvg } from "@/lib/qr/render-svg";
 import { renderSceneToCanvas } from "@/lib/qr/render-canvas";
 import { exportSceneToPdf } from "@/lib/qr/pdf";
@@ -11,20 +12,27 @@ import { PrintDialog } from "./PrintDialog";
 export interface DownloadPanelProps {
   scene: Scene | null;
   filenamePrefix?: string;
+  variant?: "compact" | "full";
+  onSave?: () => void;
+  onAutoSave?: () => void;
+  className?: string;
 }
 
 export const DownloadPanel: React.FC<DownloadPanelProps> = ({
   scene,
   filenamePrefix = "qrcode",
+  variant = "compact",
+  onSave,
+  onAutoSave,
+  className = "",
 }) => {
   const [printDialog, setPrintDialog] = useState(false);
   const [downloading, setDownloading] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [savedFeedback, setSavedFeedback] = useState(false);
   const [pixelSize, setPixelSize] = useState<number>(1024);
 
-  if (!scene) {
-    return null;
-  }
+  const isDisabled = !scene || !!downloading;
 
   const downloadBlob = (blob: Blob, filename: string) => {
     const url = URL.createObjectURL(blob);
@@ -37,62 +45,74 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
     URL.revokeObjectURL(url);
   };
 
+  const handleSaveClick = () => {
+    if (!scene) return;
+    onSave?.();
+    setSavedFeedback(true);
+    setTimeout(() => setSavedFeedback(false), 2000);
+  };
+
   const handleDownloadPng = async () => {
+    if (!scene) return;
     setDownloading("png");
     try {
       const { toBlob } = await renderSceneToCanvas(scene, { pixelSize });
       const blob = await toBlob("image/png");
       downloadBlob(blob, `${filenamePrefix}-${pixelSize}px.png`);
+      onAutoSave?.();
     } catch (err) {
       console.error(err);
-      alert("PNG generation failed.");
     } finally {
       setDownloading(null);
     }
   };
 
   const handleDownloadSvg = () => {
+    if (!scene) return;
     setDownloading("svg");
     try {
       const svgStr = renderSvg(scene, { xmlDeclaration: true });
       const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
       downloadBlob(blob, `${filenamePrefix}-vector.svg`);
+      onAutoSave?.();
     } catch (err) {
       console.error(err);
-      alert("SVG generation failed.");
     } finally {
       setDownloading(null);
     }
   };
 
   const handleDownloadWebp = async () => {
+    if (!scene) return;
     setDownloading("webp");
     try {
       const { toBlob } = await renderSceneToCanvas(scene, { pixelSize });
       const blob = await toBlob("image/webp", 0.95);
       downloadBlob(blob, `${filenamePrefix}-${pixelSize}px.webp`);
+      onAutoSave?.();
     } catch (err) {
       console.error(err);
-      alert("WebP generation failed.");
     } finally {
       setDownloading(null);
     }
   };
 
   const handleDownloadPdf = async () => {
+    if (!scene) return;
     setDownloading("pdf");
     try {
       const blob = await exportSceneToPdf(scene, { sizeMm: 50, cropMarks: false });
       downloadBlob(blob, `${filenamePrefix}-vector.pdf`);
+      onAutoSave?.();
     } catch (err) {
       console.error(err);
-      alert("PDF generation failed.");
     } finally {
       setDownloading(null);
     }
   };
 
   const handleCopyClipboard = async () => {
+    if (!scene) return;
     try {
       const { toBlob } = await renderSceneToCanvas(scene, { pixelSize: 1024 });
       const blob = await toBlob("image/png");
@@ -101,105 +121,195 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
           new ClipboardItem({ "image/png": blob }),
         ]);
         setCopied(true);
+        onAutoSave?.();
         setTimeout(() => setCopied(false), 2500);
-      } else {
-        alert("Clipboard image copying is not supported on this browser.");
       }
     } catch (err) {
       console.error(err);
-      alert("Could not copy image to clipboard.");
     }
   };
 
-  return (
-    <div className="flex flex-col gap-3.5 w-full">
-      {/* Primary Action Button */}
-      <Button
-        variant="primary"
-        size="lg"
-        onClick={handleDownloadPng}
-        disabled={!!downloading}
-        className="w-full text-base py-3.5 cursor-pointer"
-        icon={
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-        }
-      >
-        {downloading === "png" ? "Preparing PNG..." : `Download PNG (${pixelSize}px)`}
-      </Button>
+  const moreMenuItems = [
+    {
+      id: "pdf",
+      label: "Vector PDF",
+      onClick: handleDownloadPdf,
+    },
+    {
+      id: "webp",
+      label: "WebP Image",
+      onClick: handleDownloadWebp,
+    },
+    {
+      id: "copy",
+      label: copied ? "✓ Copied to clipboard" : "Copy to clipboard",
+      onClick: handleCopyClipboard,
+    },
+    {
+      id: "print",
+      label: "Print-ready (cm / DPI)...",
+      onClick: () => setPrintDialog(true),
+    },
+  ];
 
-      {/* Secondary format actions */}
+  if (variant === "compact") {
+    return (
+      <div className={`flex flex-col gap-2 w-full ${className}`}>
+        <div className="flex items-center gap-1.5">
+          <Button
+            variant="primary"
+            size="md"
+            onClick={handleDownloadPng}
+            disabled={isDisabled}
+            className="flex-1 whitespace-nowrap px-3 sm:px-4 text-xs sm:text-sm"
+          >
+            {downloading === "png" ? "Exporting…" : "Download PNG"}
+          </Button>
+
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={handleDownloadSvg}
+            disabled={isDisabled}
+            className="whitespace-nowrap px-3 text-xs sm:text-sm"
+          >
+            SVG
+          </Button>
+
+          {onSave && (
+            <Button
+              variant="outline"
+              size="md"
+              onClick={handleSaveClick}
+              disabled={!scene}
+              title="Save QR code to browser storage"
+              className="whitespace-nowrap px-3 text-xs sm:text-sm"
+            >
+              {savedFeedback ? "Saved" : "Save"}
+            </Button>
+          )}
+
+          <Menu
+            align="right"
+            trigger={({ isOpen, toggle }) => (
+              <Button
+                variant="outline"
+                size="md"
+                onClick={toggle}
+                disabled={!scene}
+                aria-expanded={isOpen}
+                aria-label="More download formats"
+                className="px-2.5 shrink-0"
+              >
+                ▾
+              </Button>
+            )}
+            items={moreMenuItems}
+          />
+        </div>
+
+        {scene && (
+          <PrintDialog
+            open={printDialog}
+            onClose={() => setPrintDialog(false)}
+            scene={scene}
+          />
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className={`flex flex-col gap-3 w-full ${className}`}>
+      <div className="flex items-center gap-2">
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={handleDownloadPng}
+          disabled={isDisabled}
+          className="flex-1"
+        >
+          {downloading === "png" ? "Exporting…" : `Download PNG (${pixelSize}px)`}
+        </Button>
+
+        {onSave && (
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={handleSaveClick}
+            disabled={!scene}
+          >
+            {savedFeedback ? "Saved" : "Save"}
+          </Button>
+        )}
+      </div>
+
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <Button
           variant="secondary"
           size="sm"
           onClick={handleDownloadSvg}
-          disabled={!!downloading}
-          className="text-xs"
+          disabled={isDisabled}
         >
-          {downloading === "svg" ? "Exporting..." : "Vector SVG"}
+          {downloading === "svg" ? "Exporting…" : "Vector SVG"}
         </Button>
         <Button
           variant="secondary"
           size="sm"
           onClick={handleDownloadWebp}
-          disabled={!!downloading}
-          className="text-xs"
+          disabled={isDisabled}
         >
-          {downloading === "webp" ? "Exporting..." : "WebP"}
+          {downloading === "webp" ? "Exporting…" : "WebP"}
         </Button>
         <Button
           variant="secondary"
           size="sm"
           onClick={handleDownloadPdf}
-          disabled={!!downloading}
-          className="text-xs"
+          disabled={isDisabled}
         >
-          {downloading === "pdf" ? "Exporting..." : "Vector PDF"}
+          {downloading === "pdf" ? "Exporting…" : "Vector PDF"}
         </Button>
         <Button
           variant="outline"
           size="sm"
           onClick={handleCopyClipboard}
-          className="text-xs"
+          disabled={isDisabled}
         >
-          {copied ? "✓ Copied!" : "Copy Image"}
+          {copied ? "Copied!" : "Copy"}
         </Button>
       </div>
 
-      {/* Print Shop & Resolution toolbar */}
-      <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-100 dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-800 text-xs">
+      <div className="flex items-center justify-between p-2.5 rounded-xl bg-surface-subtle border border-border text-xs">
         <div className="flex items-center gap-2">
-          <span className="text-neutral-500 dark:text-neutral-400 font-medium">Resolution:</span>
+          <span className="text-muted font-medium">Size:</span>
           <select
             value={pixelSize}
             onChange={(e) => setPixelSize(parseInt(e.target.value, 10))}
-            className="px-2 py-1 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#141414] text-[#141414] dark:text-[#f7f7f6] text-xs font-medium cursor-pointer focus:outline-none"
+            className="px-2 py-1 rounded-lg border border-border bg-surface text-fg text-xs font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <option value={512}>512 px (Small)</option>
-            <option value={1024}>1024 px (Standard)</option>
-            <option value={2048}>2048 px (High-Res)</option>
+            <option value={512}>512 px</option>
+            <option value={1024}>1024 px</option>
+            <option value={2048}>2048 px</option>
           </select>
         </div>
 
         <button
           type="button"
           onClick={() => setPrintDialog(true)}
-          className="inline-flex items-center gap-1.5 font-semibold text-[#141414] dark:text-[#f7f7f6] hover:opacity-75 underline underline-offset-2 cursor-pointer"
+          disabled={!scene}
+          className="inline-flex items-center gap-1 font-semibold text-fg hover:opacity-75 underline underline-offset-2 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
         >
-          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-          </svg>
-          Print-Ready (cm / DPI)...
+          Print specs (cm / DPI)…
         </button>
       </div>
 
-      <PrintDialog
-        open={printDialog}
-        onClose={() => setPrintDialog(false)}
-        scene={scene}
-      />
+      {scene && (
+        <PrintDialog
+          open={printDialog}
+          onClose={() => setPrintDialog(false)}
+          scene={scene}
+        />
+      )}
     </div>
   );
 };

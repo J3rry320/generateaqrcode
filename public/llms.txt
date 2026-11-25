@@ -1,25 +1,43 @@
 # GenerateAQRCode.online
 
-> Free, 100% client-side QR code generator with no ads, no trackers, and no paywalls. Built and maintained by CodeMediaLabs (https://codemedialabs.in). Open source on GitHub (https://github.com/J3rry320/generateaqrcode).
+> Forever-free, 100% client-side QR code generator with no ads, no trackers, no expiry, and no paywalls. Built and maintained by CodeMediaLabs (https://codemedialabs.in).
 
-## Core Capabilities
-- QR Code Types: URL, Plain Text, Email (mailto), Phone (tel:), SMS (SMSTO), Wi-Fi (WPA/WPA2/WPA3, WEP, Open), vCard (vCard 3.0), WhatsApp (wa.me direct links), and Calendar Events (iCalendar VEVENT).
-- Privacy Architecture: 100% client-side. The QR code matrix is computed directly in the user's browser using JavaScript. No user data, passwords, links, or contact cards are ever uploaded or transmitted to any server. Works completely offline via progressive service worker.
-- Styling Options: Custom foreground and background colors (with WCAG contrast checking), transparent backgrounds, center logo upload (PNG/JPG/SVG/WebP with automatic Reed-Solomon Error Correction Level H boost), square/rounded/dot module shapes, square/rounded corner finder eyes, and independent multi-side text frames (Top, Bottom, Left, Right).
-- Export Formats: Screen formats (PNG, WebP, SVG vector), Print formats (300 DPI and 600 DPI PNG with embedded binary pHYs physical dimension chunks), and Vector PDF with optional printer crop marks and bleed.
-- In-Browser Scan Verification: Live test using BarcodeDetector or jsQR before download.
+## Why GenerateAQRCode Exists
+- **Static & permanent**: Every QR code stores your actual URL, Wi-Fi credentials, contact card, or message directly inside the pattern. There is no redirect server, no 14-day trial, and no scan limit.
+- **100% client-side privacy**: All matrix encoding, styling, contrast checks, scannability verification, and file exports run locally in your browser. Zero payloads or logos are uploaded. Works offline after your first visit.
+- **Print & screen ready**: Export SVG vector, 300/600 DPI PNG with physical size metadata (pHYs), WebP, and vector PDF with optional printer crop marks — all free with zero watermarks.
 
-## URLs & Tools
-- Home: https://generateaqrcode.online/
-- Wi-Fi QR Code Generator: https://generateaqrcode.online/wifi-qr-code-generator
+## QR Type Generators
+- Home (All-in-One Generator): https://generateaqrcode.online/
 - URL QR Code Generator: https://generateaqrcode.online/url-qr-code-generator
-- vCard QR Code Generator: https://generateaqrcode.online/vcard-qr-code-generator
+- Wi-Fi QR Code Generator: https://generateaqrcode.online/wifi-qr-code-generator
+- vCard Contact QR Code Generator: https://generateaqrcode.online/vcard-qr-code-generator
 - WhatsApp QR Code Generator: https://generateaqrcode.online/whatsapp-qr-code-generator
-- QR Code with Logo: https://generateaqrcode.online/qr-code-with-logo
-- QR Code with Text Frame: https://generateaqrcode.online/qr-code-with-text
-- Custom QR Code Generator: https://generateaqrcode.online/custom-qr-code-generator
-- Print-Ready QR Code Generator: https://generateaqrcode.online/print-qr-code-generator
-- Technical Privacy Proof: https://generateaqrcode.online/how-it-works
-- Privacy Policy: https://generateaqrcode.online/privacy
-- About CodeMediaLabs: https://generateaqrcode.online/about
+- Plain Text QR Code Generator: https://generateaqrcode.online/text-qr-code-generator
+- Email (mailto) QR Code Generator: https://generateaqrcode.online/email-qr-code-generator
+- Phone Number QR Code Generator: https://generateaqrcode.online/phone-qr-code-generator
+- SMS QR Code Generator: https://generateaqrcode.online/sms-qr-code-generator
+- Calendar Event (iCal) QR Code Generator: https://generateaqrcode.online/calendar-event-qr-code-generator
+
+## Design & Print Tools
+- QR Code with Logo (ECC Level H): https://generateaqrcode.online/qr-code-with-logo
+- QR Code with Text & Frame: https://generateaqrcode.online/qr-code-with-text
+- Custom QR Code Designer: https://generateaqrcode.online/custom-qr-code-generator
+- SVG Vector QR Code Generator: https://generateaqrcode.online/svg-qr-code-generator
+- Print-Ready QR Code Generator (300/600 DPI & PDF): https://generateaqrcode.online/print-qr-code-generator
+
+## Guides & Best Practices
 - Guides Index: https://generateaqrcode.online/guides
+- Static vs Dynamic QR Codes: https://generateaqrcode.online/guides/static-vs-dynamic-qr-codes
+- Do QR Codes Expire?: https://generateaqrcode.online/guides/do-qr-codes-expire
+- QR Code Size for Print: https://generateaqrcode.online/guides/qr-code-size-for-print
+- QR Code Error Correction (L, M, Q, H): https://generateaqrcode.online/guides/qr-code-error-correction-explained
+- How to Share Wi-Fi With a QR Code: https://generateaqrcode.online/guides/how-to-share-wifi-with-a-qr-code
+- How to Scan a QR Code on Any Device: https://generateaqrcode.online/guides/how-to-scan-a-qr-code
+- Are QR Codes Safe? (Spotting QR Scams): https://generateaqrcode.online/guides/are-qr-codes-safe
+- QR Code Design Best Practices: https://generateaqrcode.online/guides/qr-code-design-best-practices
+
+## Trust & Company
+- Technical Privacy Proof (DevTools & Offline Tests): https://generateaqrcode.online/how-it-works
+- Privacy Policy (Zero Tracking): https://generateaqrcode.online/privacy
+- About CodeMediaLabs: https://generateaqrcode.online/about

@@ -1,106 +1,292 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "@/components/theme";
+import { Menu } from "@/components/ui/Menu";
+import { landingPages } from "@/content/en/landing-pages";
+import { getSavedQrCodes, SAVED_CODES_EVENT } from "@/lib/qr/saved-codes";
+import { SITE } from "@/lib/site";
 
 export const Header: React.FC = () => {
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [savedCount, setSavedCount] = useState(0);
+
+  const typePages = landingPages.filter((p) => p.kind === "type");
+  const featurePages = landingPages.filter((p) => p.kind === "feature");
+
+  useEffect(() => {
+    const updateCount = () => {
+      setSavedCount(getSavedQrCodes().length);
+    };
+    updateCount();
+    window.addEventListener(SAVED_CODES_EVENT, updateCount);
+    window.addEventListener("storage", updateCount);
+    return () => {
+      window.removeEventListener(SAVED_CODES_EVENT, updateCount);
+      window.removeEventListener("storage", updateCount);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const qrTypeMenuItems = [
+    ...typePages.map((p) => ({
+      id: p.slug,
+      label: p.navLabel,
+      href: `/${p.slug}`,
+      section: "QR Types",
+    })),
+    ...featurePages.map((p) => ({
+      id: p.slug,
+      label: p.navLabel,
+      href: `/${p.slug}`,
+      section: "Design & Print",
+    })),
+  ];
+
+  const isFormatRoute = landingPages.some((p) => pathname === `/${p.slug}`);
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-neutral-200/80 dark:border-neutral-800/80 bg-[#fafaf9]/90 dark:bg-[#121212]/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand */}
-        <div className="flex items-center gap-2.5">
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 z-50 px-4 py-2 bg-primary text-primary-fg rounded-xl shadow-lg text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        Skip to main content
+      </a>
+
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-bg/90 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+          {/* Brand */}
           <Link
             href="/"
-            className="w-9 h-9 rounded-xl overflow-hidden shrink-0 shadow-sm flex items-center justify-center group"
-            aria-label="GenerateAQRCode Home"
+            className="flex items-center gap-2.5 group"
+            aria-label={`${SITE.name} Home`}
           >
-            <Image
-              src="/brand/logo.svg"
-              alt="GenerateAQRCode Icon"
-              width={36}
-              height={36}
-              className="w-full h-full object-contain transition-transform group-hover:scale-105"
-              priority
-            />
+            <div className="w-7 h-7 rounded-lg bg-white border border-border overflow-hidden shrink-0 shadow-xs flex items-center justify-center p-0.5">
+              <Image
+                src={SITE.iconPath}
+                alt={`${SITE.name} Logo`}
+                width={28}
+                height={28}
+                className="w-full h-full object-contain transition-transform group-hover:scale-105"
+                priority
+              />
+            </div>
+            <span className="font-bold text-sm sm:text-base tracking-tight text-fg">
+              {SITE.name}
+            </span>
           </Link>
-          <div className="flex flex-col">
+
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-1 text-xs sm:text-sm font-medium"
+          >
             <Link
               href="/"
-              className="font-bold text-base tracking-tight text-[#141414] dark:text-[#f7f7f6] transition-colors hover:opacity-80"
+              className={`px-3 py-1.5 rounded-xl transition-colors ${
+                pathname === "/"
+                  ? "bg-surface-subtle text-fg font-semibold"
+                  : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+              }`}
             >
-              GenerateAQRCode
+              Generator
             </Link>
-            <span className="text-[11px] text-neutral-400 dark:text-neutral-500 font-medium -mt-1">
-              by{" "}
-              <a
-                href="https://codemedialabs.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors"
-              >
-                CodeMediaLabs
-              </a>
-            </span>
+
+            <Menu
+              align="left"
+              trigger={({ isOpen, toggle }) => (
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-expanded={isOpen}
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl transition-colors cursor-pointer select-none ${
+                    isFormatRoute
+                      ? "bg-surface-subtle text-fg font-semibold"
+                      : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+                  }`}
+                >
+                  <span>Formats</span>
+                  <svg
+                    className={`w-3.5 h-3.5 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              )}
+              items={qrTypeMenuItems}
+            />
+
+            <Link
+              href="/guides"
+              className={`px-3 py-1.5 rounded-xl transition-colors ${
+                pathname?.startsWith("/guides")
+                  ? "bg-surface-subtle text-fg font-semibold"
+                  : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+              }`}
+            >
+              Guides
+            </Link>
+
+            <Link
+              href="/how-it-works"
+              className={`px-3 py-1.5 rounded-xl transition-colors ${
+                pathname === "/how-it-works"
+                  ? "bg-surface-subtle text-fg font-semibold"
+                  : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+              }`}
+            >
+              How It Works
+            </Link>
+
+            <Link
+              href="/saved"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-colors ${
+                pathname === "/saved"
+                  ? "bg-surface-subtle text-fg font-semibold"
+                  : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+              }`}
+            >
+              <span>Saved</span>
+              {savedCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-primary text-primary-fg leading-tight">
+                  {savedCount}
+                </span>
+              )}
+            </Link>
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-2">
+            <ThemeSwitch />
+
+            {/* Mobile menu toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden p-2 rounded-xl border border-border text-fg hover:bg-surface-hover transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
 
-        {/* Navigation */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-600 dark:text-neutral-400">
-          <Link
-            href="/wifi-qr-code-generator"
-            className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-          >
-            Wi-Fi
-          </Link>
-          <Link
-            href="/vcard-qr-code-generator"
-            className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-          >
-            vCard
-          </Link>
-          <Link
-            href="/qr-code-with-logo"
-            className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-          >
-            With Logo
-          </Link>
-          <Link
-            href="/qr-code-with-text"
-            className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-          >
-            With Text Frame
-          </Link>
-          <Link
-            href="/guides"
-            className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-          >
-            Guides
-          </Link>
-          <Link
-            href="/how-it-works"
-            className="hover:text-[#141414] dark:hover:text-[#f7f7f6] transition-colors"
-          >
-            Privacy Proof
-          </Link>
-        </nav>
+        {/* Mobile Navigation Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-border bg-surface px-4 py-4 shadow-xl flex flex-col gap-4 max-h-[80vh] overflow-y-auto">
+            <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2.5 rounded-xl bg-surface-subtle text-center text-fg"
+              >
+                Generator
+              </Link>
+              <Link
+                href="/saved"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2.5 rounded-xl bg-surface-subtle text-center text-fg"
+              >
+                Saved ({savedCount})
+              </Link>
+            </div>
 
-        {/* Actions (Theme Switch + GitHub) */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeSwitch />
-          <a
-            href="https://github.com/J3rry320/generateaqrcode.git"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-[#1f1f1f] transition-colors"
-            title="Inspect source code on GitHub"
-          >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
-            <span className="hidden sm:inline">Open Source</span>
-          </a>
-        </div>
-      </div>
-    </header>
+            <div className="flex flex-col gap-1.5 pt-2 border-t border-border-subtle">
+              <span className="px-2 text-[10px] font-semibold uppercase tracking-wider text-subtle">
+                QR Types
+              </span>
+              <div className="grid grid-cols-3 gap-1.5 text-xs">
+                {typePages.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/${p.slug}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg font-medium"
+                  >
+                    {p.navLabel}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5 pt-2 border-t border-border-subtle">
+              <span className="px-2 text-[10px] font-semibold uppercase tracking-wider text-subtle">
+                Design &amp; Print
+              </span>
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
+                {featurePages.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/${p.slug}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg font-medium"
+                  >
+                    {p.navLabel}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-border-subtle text-xs font-medium">
+              <Link
+                href="/guides"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg"
+              >
+                Guides
+              </Link>
+              <Link
+                href="/how-it-works"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg"
+              >
+                How It Works
+              </Link>
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg"
+              >
+                About
+              </Link>
+              <Link
+                href="/privacy"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg"
+              >
+                Privacy
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
+    </>
   );
 };

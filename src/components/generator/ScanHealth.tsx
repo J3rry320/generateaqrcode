@@ -3,66 +3,75 @@ import type { ScanHealthReport } from "@/lib/qr/health";
 
 export interface ScanHealthProps {
   report: ScanHealthReport;
+  matrixSize?: number;
+  className?: string;
 }
 
-export const ScanHealth: React.FC<ScanHealthProps> = ({ report }) => {
+export const ScanHealth: React.FC<ScanHealthProps> = ({
+  report,
+  matrixSize,
+  className = "",
+}) => {
   return (
-    <div className="flex flex-col gap-2.5 p-3.5 rounded-2xl bg-neutral-50 dark:bg-[#181818] border border-neutral-200 dark:border-neutral-800 text-xs">
-      <div className="flex items-center justify-between">
-        <span className="font-semibold text-[#141414] dark:text-[#f7f7f6] flex items-center gap-1.5">
-          <span>Scan Health &amp; Sizing</span>
-          {report.isScannable ? (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-200/80 text-[#141414] dark:bg-[#282828] dark:text-[#f7f7f6] border border-neutral-300 dark:border-neutral-700">
-              Optimal
-            </span>
-          ) : (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900">
-              Caution
-            </span>
-          )}
-        </span>
-        <span className="text-neutral-500 dark:text-neutral-400 font-mono text-[11px]">
-          Contrast: {report.contrastRatio}:1
+    <div className={`w-full flex flex-col gap-3 p-3.5 rounded-2xl bg-surface-subtle border border-border text-xs ${className}`}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 font-semibold text-fg">
+          <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Scan Health</span>
+        </div>
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-surface text-fg border border-border">
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              report.isScannable ? "bg-emerald-500" : "bg-amber-500"
+            }`}
+          />
+          {report.isScannable ? "Optimal" : "Check issues"}
         </span>
       </div>
 
+      <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border">
+        <div className="flex flex-col gap-0.5">
+          <span className="text-[11px] text-muted">Contrast</span>
+          <span className="font-mono font-semibold text-fg">
+            {report.contrastRatio}:1
+          </span>
+        </div>
+        <div className="flex flex-col gap-0.5">
+          <span className="text-[11px] text-muted">Min Print</span>
+          <span className="font-mono font-semibold text-fg">
+            {report.minPrintSizeCm} cm
+          </span>
+        </div>
+        <div className="flex flex-col gap-0.5">
+          <span className="text-[11px] text-muted">
+            {matrixSize ? "Grid" : "Distance"}
+          </span>
+          <span className="font-mono font-semibold text-fg">
+            {matrixSize ? `${matrixSize}×${matrixSize}` : `${report.recommendedDistanceCm} cm`}
+          </span>
+        </div>
+      </div>
+
       {report.issues.length > 0 && (
-        <div className="flex flex-col gap-1.5 pt-1">
+        <div className="flex flex-col gap-1.5 pt-2 border-t border-border">
           {report.issues.map((issue, idx) => (
             <div
               key={idx}
-              className={`p-2 rounded-xl flex items-start gap-2 text-[11px] ${
-                issue.severity === "error"
-                  ? "bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900"
-                  : "bg-neutral-100 dark:bg-[#202020] text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700"
-              }`}
+              className="p-2 rounded-xl flex items-start gap-2 text-xs leading-normal bg-surface text-fg border border-border"
             >
-              <span className="shrink-0 font-bold">
-                {issue.severity === "error" ? "✕" : "!"}
-              </span>
+              <svg className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
               <div className="flex flex-col">
                 <span className="font-semibold">{issue.title}</span>
-                <span>{issue.description}</span>
+                <span className="text-muted">{issue.description}</span>
               </div>
             </div>
           ))}
         </div>
       )}
-
-      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-800 text-[11px]">
-        <div>
-          <span className="block text-neutral-500 dark:text-neutral-400">Min Print Size</span>
-          <span className="font-semibold text-[#141414] dark:text-[#f7f7f6]">
-            {report.minPrintSizeCm} cm ({(report.minPrintSizeCm / 2.54).toFixed(1)} in)
-          </span>
-        </div>
-        <div>
-          <span className="block text-neutral-500 dark:text-neutral-400">Scan Distance</span>
-          <span className="font-semibold text-[#141414] dark:text-[#f7f7f6]">
-            Up to ~{report.recommendedDistanceCm} cm
-          </span>
-        </div>
-      </div>
     </div>
   );
 };
