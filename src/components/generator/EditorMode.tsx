@@ -126,16 +126,16 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
             />
 
             <details className="group rounded-2xl border border-border bg-surface-subtle/40 px-4 py-3">
-              <summary className="list-none cursor-pointer flex items-center justify-between gap-3 text-xs font-semibold text-fg select-none">
+              <summary className="list-none cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-fg select-none">
                 <span className="flex items-center gap-2">
                   <span
-                    className={`w-2 h-2 rounded-full ${
+                    className={`w-2 h-2 rounded-full shrink-0 ${
                       scanHealthReport.isScannable ? "bg-emerald-500" : "bg-amber-500"
                     }`}
                   />
                   <span>Print quality &amp; reliability</span>
                 </span>
-                <span className="text-muted font-normal flex items-center gap-2">
+                <span className="text-muted font-normal flex items-center gap-2 whitespace-nowrap">
                   <span>
                     {scanHealthReport.contrastRatio}:1 contrast · Min {scanHealthReport.minPrintSizeCm} cm
                   </span>

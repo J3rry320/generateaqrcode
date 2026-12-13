@@ -29,7 +29,7 @@ export const ColorField: React.FC<ColorFieldProps> = ({
         <span className="text-xs font-mono text-muted uppercase">{value}</span>
       </div>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5">
         {/* Color picker swatch button */}
         <div className="relative w-10 h-10 rounded-xl border border-border overflow-hidden shrink-0 shadow-inner">
           <input
@@ -57,7 +57,7 @@ export const ColorField: React.FC<ColorFieldProps> = ({
         />
 
         {/* Quick swatches */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap basis-full sm:basis-auto">
           {presets.slice(0, 5).map((preset) => (
             <button
               key={preset}

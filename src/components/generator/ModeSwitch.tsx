@@ -104,7 +104,7 @@ export const LevelSwitch: React.FC<LevelSwitchProps> = ({
     <div
       role="radiogroup"
       aria-label="Customization level"
-      className={`grid grid-cols-3 sm:inline-flex items-center p-1 bg-surface border border-border rounded-full w-full sm:w-auto ${className}`}
+      className={`flex flex-wrap sm:inline-flex items-center gap-1 sm:gap-0 p-1 bg-surface border border-border rounded-2xl sm:rounded-full w-full sm:w-auto ${className}`}
     >
       {GENERATOR_LEVELS.map((opt, idx) => {
         const isSelected = level === opt.value;
@@ -120,7 +120,7 @@ export const LevelSwitch: React.FC<LevelSwitchProps> = ({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => handleSelect(opt.value)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring ${
+            className={`flex-1 sm:flex-initial min-w-fit inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring ${
               isSelected
                 ? "bg-primary text-primary-fg font-semibold shadow-2xs"
                 : "text-muted hover:text-fg"

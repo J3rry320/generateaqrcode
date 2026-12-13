@@ -11,6 +11,6 @@ export const SITE = {
     url: "https://codemedialabs.in",
     workUrl: "https://codemedialabs.in",
     sponsorUrl: "https://codemedialabs.in/contact?type=sponsor",
-    logoPath: "/web-app-manifest-512x512.png",
+    logoPath: "/brand/CML.png",
   },
 } as const;

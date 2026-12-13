@@ -56,7 +56,7 @@ export function Segmented<T extends string>({
       <div
         role="radiogroup"
         aria-label={label}
-        className="grid grid-flow-col auto-cols-fr p-1 bg-surface-subtle rounded-xl border border-border"
+        className="flex flex-wrap sm:grid sm:grid-flow-col sm:auto-cols-fr gap-1 sm:gap-0 p-1 bg-surface-subtle rounded-xl border border-border"
       >
         {options.map((opt, idx) => {
           const isSelected = opt.value === value;
@@ -72,7 +72,7 @@ export function Segmented<T extends string>({
               tabIndex={isSelected ? 0 : -1}
               onClick={() => onChange(opt.value)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
-              className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-ring ${
+              className={`flex-1 min-w-fit flex items-center justify-center gap-1.5 py-1.5 px-2.5 sm:px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer select-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring ${
                 isSelected
                   ? "bg-surface text-fg shadow-xs border border-border font-semibold"
                   : "text-muted hover:text-fg"

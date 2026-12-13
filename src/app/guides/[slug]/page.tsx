@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { createElement } from "react";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { guides } from "@/content/en/guides";
+import { SITE } from "@/lib/site";
 import { landingPages } from "@/content/en/landing-pages";
 import { ALL_TYPES } from "@/components/generator/types-meta";
 import { getLandingAccent } from "@/lib/accents";
@@ -331,6 +333,31 @@ export default async function GuideDetailPage({
                   Or explore all 9 QR formats →
                 </Link>
               </div>
+
+              <a
+                href={SITE.creator.workUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 rounded-2xl bg-surface-subtle border border-border hover:border-border-strong transition-colors flex items-center gap-3.5"
+              >
+                <div className="w-11 h-11 rounded-xl bg-[#FCFBF7] border border-border overflow-hidden shrink-0 p-1 flex items-center justify-center">
+                  <Image
+                    src={SITE.creator.logoPath}
+                    alt={`${SITE.creator.name} logo`}
+                    width={44}
+                    height={44}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-xs font-semibold text-fg">
+                    Published by {SITE.creator.name}
+                  </span>
+                  <span className="text-[11px] text-muted truncate">
+                    Forever-free, client-side tools
+                  </span>
+                </div>
+              </a>
             </aside>
           )}
         </div>

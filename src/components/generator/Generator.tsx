@@ -178,7 +178,7 @@ const GeneratorInner: React.FC<GeneratorProps> = ({
           <div className="lg:col-span-7 min-w-0">
             <div className="rounded-3xl bg-surface border border-border shadow-sm overflow-hidden">
               {/* Integrated 3-Way Switcher Header */}
-              <div className="px-5 sm:px-7 py-3.5 border-b border-border-subtle bg-surface-subtle/45 flex items-center justify-between gap-3">
+              <div className="px-4 sm:px-7 py-3.5 border-b border-border-subtle bg-surface-subtle/45 flex items-center justify-between gap-3">
                 <LevelSwitch
                   level={level}
                   onChange={(next) => handleLevelChange(next)}
@@ -186,7 +186,7 @@ const GeneratorInner: React.FC<GeneratorProps> = ({
                 />
               </div>
 
-              <div className="p-5 sm:p-7">
+              <div className="p-4 sm:p-7">
                 <div key={level} className="animate-panel-in">
                   {level === "simple" && (
                     <SimpleWorkspace
@@ -244,7 +244,7 @@ const GeneratorInner: React.FC<GeneratorProps> = ({
 
           {/* Right Column: Stationary Live Preview & Export Dock positioned comfortably below top bar */}
           <div className="lg:col-span-5 flex flex-col gap-4 lg:mt-8 lg:sticky lg:top-28 min-w-0">
-            <div className="p-6 rounded-3xl bg-surface border border-border shadow-sm flex flex-col gap-5 items-center">
+            <div className="p-4 sm:p-6 rounded-3xl bg-surface border border-border shadow-sm flex flex-col gap-5 items-center">
               <Preview
                 scene={scene}
                 payload={effectivePayload}

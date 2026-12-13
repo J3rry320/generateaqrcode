@@ -228,7 +228,7 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({
                   {sizeCm} cm ({(sizeCm / 2.54).toFixed(2)} in)
                 </span>
               </div>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {PRINT_PRESETS.map((p) => {
                   const active = sizeCm === p.cm;
                   return (

@@ -39,9 +39,20 @@ export default function AboutPage() {
         <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
           <Prose>
             <article className="flex flex-col gap-3">
-              <h2 className="text-2xl font-bold tracking-tight text-fg">
-                Why we built GenerateAQRCode
-              </h2>
+              <div className="flex items-center gap-4 mb-1">
+                <div className="w-14 h-14 rounded-2xl bg-white border border-border overflow-hidden shrink-0 p-1 shadow-xs flex items-center justify-center">
+                  <Image
+                    src={SITE.logoPath}
+                    alt={`${SITE.name} logo`}
+                    width={56}
+                    height={56}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <h2 className="text-2xl font-bold tracking-tight text-fg">
+                  Why we built GenerateAQRCode
+                </h2>
+              </div>
               <p className="text-muted leading-relaxed">
                 Searching for a free QR code generator today too often leads to
                 banner ads, forced sign-ups, and &ldquo;dynamic&rdquo; redirect
@@ -75,12 +86,12 @@ export default function AboutPage() {
             {/* Studio Spotlight */}
             <section className="p-6 sm:p-7 rounded-2xl bg-surface border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 my-2">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-white border border-border overflow-hidden shrink-0 flex items-center justify-center p-1">
+                <div className="w-16 h-16 rounded-2xl bg-[#FCFBF7] border border-border overflow-hidden shrink-0 flex items-center justify-center p-1 shadow-xs">
                   <Image
-                    src={SITE.iconPath}
-                    alt={`${SITE.name} by ${SITE.creator.name}`}
-                    width={48}
-                    height={48}
+                    src={SITE.creator.logoPath}
+                    alt={`${SITE.creator.name} logo`}
+                    width={64}
+                    height={64}
                     className="w-full h-full object-contain"
                   />
                 </div>

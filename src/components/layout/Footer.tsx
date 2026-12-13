@@ -13,21 +13,38 @@ export const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-10">
         {/* Studio & Sponsorship Banner */}
         <div className="p-5 sm:p-6 rounded-3xl bg-surface border border-border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <p className="text-sm font-semibold text-fg">
-              Free for everyone, built by{" "}
-              <a
-                href={SITE.creator.workUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-border hover:decoration-fg underline-offset-4"
-              >
-                {SITE.creator.name}
-              </a>
-            </p>
-            <p className="text-xs text-muted leading-relaxed">
-              No ads, no accounts, and nothing uploaded. Want to build a product together or support this tool?
-            </p>
+          <div className="flex items-center gap-4">
+            <a
+              href={SITE.creator.workUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-14 h-14 rounded-2xl bg-[#FCFBF7] border border-border overflow-hidden shrink-0 shadow-xs p-1 flex items-center justify-center"
+              aria-label={SITE.creator.name}
+            >
+              <Image
+                src={SITE.creator.logoPath}
+                alt={`${SITE.creator.name} logo`}
+                width={56}
+                height={56}
+                className="w-full h-full object-contain"
+              />
+            </a>
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-semibold text-fg">
+                Free for everyone, built by{" "}
+                <a
+                  href={SITE.creator.workUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-border hover:decoration-fg underline-offset-4"
+                >
+                  {SITE.creator.name}
+                </a>
+              </p>
+              <p className="text-xs text-muted leading-relaxed">
+                No ads, no accounts, and nothing uploaded. Want to build a product together or support this tool?
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -55,13 +72,13 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8 pt-2">
           {/* Brand Summary */}
           <div className="col-span-2 md:col-span-4 flex flex-col gap-3">
-            <Link href="/" className="inline-flex items-center gap-2.5 w-fit">
-              <div className="w-7 h-7 rounded-lg bg-white border border-border overflow-hidden shrink-0 p-0.5 flex items-center justify-center">
+            <Link href="/" className="inline-flex items-center gap-3 w-fit">
+              <div className="w-12 h-12 rounded-2xl bg-white border border-border overflow-hidden shrink-0 p-1 shadow-xs flex items-center justify-center">
                 <Image
-                  src={SITE.iconPath}
+                  src={SITE.logoPath}
                   alt={SITE.name}
-                  width={28}
-                  height={28}
+                  width={48}
+                  height={48}
                   className="w-full h-full object-contain"
                 />
               </div>

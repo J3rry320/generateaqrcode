@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { Prose } from "@/components/content/Prose";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy: Zero Tracking, Zero Stored Data",
@@ -110,13 +112,30 @@ export default function PrivacyPage() {
             </article>
 
             <div className="p-6 rounded-2xl bg-surface-subtle border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <span className="font-semibold text-fg text-sm">
-                  Want to verify this technically?
-                </span>
-                <span className="text-xs text-muted">
-                  Run our step-by-step browser network and offline tests.
-                </span>
+              <div className="flex items-center gap-4">
+                <a
+                  href={SITE.creator.workUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-14 h-14 rounded-2xl bg-[#FCFBF7] border border-border overflow-hidden shrink-0 p-1 shadow-xs flex items-center justify-center"
+                  aria-label={SITE.creator.name}
+                >
+                  <Image
+                    src={SITE.creator.logoPath}
+                    alt={`${SITE.creator.name} logo`}
+                    width={56}
+                    height={56}
+                    className="w-full h-full object-contain"
+                  />
+                </a>
+                <div className="flex flex-col gap-1">
+                  <span className="font-semibold text-fg text-sm">
+                    Want to verify this technically?
+                  </span>
+                  <span className="text-xs text-muted">
+                    Published by {SITE.creator.name}. Run our step-by-step browser network and offline tests.
+                  </span>
+                </div>
               </div>
               <Link
                 href="/how-it-works"

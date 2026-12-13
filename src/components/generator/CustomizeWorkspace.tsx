@@ -161,7 +161,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
     <div className="flex flex-col gap-5">
       {/* Compact / Collapsible Content Strip so styling is always front-and-center */}
       <div className="p-4 rounded-2xl bg-surface-subtle/60 border border-border-subtle flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             {typeMeta && (
               <span
@@ -170,11 +170,11 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
                 <typeMeta.icon className="w-3.5 h-3.5" />
               </span>
             )}
-            <span className="text-xs font-semibold text-fg truncate">
+            <span className="text-xs font-semibold text-fg">
               {typeMeta?.label || "QR Content"}
             </span>
             {hasContent && !contentExpanded && (
-              <span className="text-xs text-muted truncate">
+              <span className="text-xs text-muted whitespace-nowrap">
                 · Ready
               </span>
             )}
