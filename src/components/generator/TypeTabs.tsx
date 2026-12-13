@@ -56,7 +56,7 @@ export const TypeTabs: React.FC<TypeTabsProps> = ({
               type="button"
               aria-selected={isSelected}
               onClick={() => onChange(meta.type)}
-              className={`inline-flex items-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium transition-colors cursor-pointer select-none whitespace-nowrap border focus-visible:outline-2 focus-visible:outline-ring ${
+              className={`inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap border focus-visible:outline-2 focus-visible:outline-ring ${
                 isSelected
                   ? "bg-primary text-primary-fg border-primary font-semibold shadow-2xs"
                   : "bg-surface-subtle text-muted border-border hover:text-fg hover:bg-surface-hover"
@@ -77,7 +77,7 @@ export const TypeTabs: React.FC<TypeTabsProps> = ({
                 onClick={toggle}
                 aria-expanded={isOpen}
                 aria-label="More QR code types"
-                className={`inline-flex items-center gap-1 py-2 px-3 rounded-xl text-xs font-medium transition-colors cursor-pointer select-none whitespace-nowrap border focus-visible:outline-2 focus-visible:outline-ring ${
+                className={`inline-flex items-center gap-1 py-1.5 px-3 rounded-full text-xs font-medium transition-colors cursor-pointer select-none whitespace-nowrap border focus-visible:outline-2 focus-visible:outline-ring ${
                   isSecondaryActive
                     ? "bg-surface text-fg border-border hover:bg-surface-hover"
                     : "bg-surface text-muted border-border hover:text-fg hover:bg-surface-hover"

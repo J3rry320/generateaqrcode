@@ -3,11 +3,12 @@ import type { QrType } from "@/content/types";
 export type { QrType };
 
 export type Ecc = "L" | "M" | "Q" | "H";
-export type ModuleShape = "square" | "rounded" | "dots";
-export type EyeShape = "square" | "rounded";
+export type ModuleShape = "square" | "rounded" | "dots" | "diamond" | "leaf";
+export type EyeShape = "square" | "rounded" | "circle" | "leaf";
 export type FrameSide = "top" | "bottom" | "left" | "right";
 export type FrameFont = "sans" | "mono";
 export type LogoShape = "square" | "rounded" | "circle";
+export type LogoPadding = "compact" | "balanced" | "generous";
 
 export interface FrameStyle {
   top: string;
@@ -33,11 +34,17 @@ export interface LogoStyle {
   shape: LogoShape;
   /** Clear modules behind the logo. */
   excavate: boolean;
+  /** Spacing around the logo in module grid. */
+  padding?: LogoPadding;
+  /** Optional solid backing plate behind the logo. */
+  plate?: boolean;
 }
 
 export interface QrStyle {
   fg: string;
   bg: string;
+  /** Optional custom color for the 3 corner finder eyes; falls back to fg when omitted. */
+  eyeColor?: string;
   transparentBg: boolean;
   moduleShape: ModuleShape;
   eyeShape: EyeShape;

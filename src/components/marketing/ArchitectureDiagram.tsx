@@ -1,36 +1,79 @@
 import React from "react";
 import Link from "next/link";
+import { QR_COLOR_CONFIG } from "@/lib/accents";
+
+const GUARANTEES = [
+  {
+    title: "No vendor lock-in",
+    description:
+      "Your link, Wi-Fi, or contact card lives inside the pattern itself with no redirect middleman.",
+    iconClass: QR_COLOR_CONFIG.url.iconBg,
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+      </svg>
+    ),
+  },
+  {
+    title: "Never expires, zero limits",
+    description:
+      "No 14-day trials, no scan caps, and no paywalls that break printed flyers after you hand them out.",
+    iconClass: QR_COLOR_CONFIG.wifi.iconBg,
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    ),
+  },
+  {
+    title: "Private on your device",
+    description:
+      "Generated right in your browser. Passwords, links, and logos never leave your phone or laptop.",
+    iconClass: QR_COLOR_CONFIG.vcard.iconBg,
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+    ),
+  },
+  {
+    title: "All formats free forever",
+    description:
+      "Download crisp vector SVG, 300/600 DPI PNG, WebP, and print-ready PDF with crop marks.",
+    iconClass: QR_COLOR_CONFIG.whatsapp.iconBg,
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+      </svg>
+    ),
+  },
+];
 
 const COMPARISON_ROWS = [
   {
     feature: "Code expiry",
-    here: "Never — data lives directly in the QR",
-    typical: "Breaks when 14-day trial or plan ends",
+    here: "Never — your data lives directly inside the QR",
+    typical: "Stops working when a 14-day trial ends",
   },
   {
-    feature: "Account & ads",
-    here: "No sign-up, no email gate, no ads",
-    typical: "Forced login before download",
+    feature: "Sign-up & ads",
+    here: "No account, no email gate, no ads",
+    typical: "Requires sign-up right before downloading",
   },
   {
-    feature: "Data privacy",
-    here: "100% in-browser — zero server uploads",
-    typical: "Payloads & every scan logged on their server",
+    feature: "Your privacy",
+    here: "Made on your device — nothing uploaded",
+    typical: "Links and every scan logged on their server",
   },
   {
-    feature: "Print formats",
-    here: "Free SVG, 300/600 DPI PNG, PDF + crop marks",
-    typical: "Vector & high-res locked behind paywall",
+    feature: "Print quality",
+    here: "Free SVG, 600 DPI PNG, and PDF with crop marks",
+    typical: "Vector and high-res exports locked behind paywalls",
   },
   {
     feature: "Scan limits",
     here: "Unlimited scans forever",
-    typical: "Capped on free tiers",
-  },
-  {
-    feature: "Offline & verification",
-    here: "Works offline + built-in scan health check",
-    typical: "Requires cloud server connection",
+    typical: "Capped on free plans",
   },
 ];
 
@@ -38,208 +81,203 @@ export const ArchitectureDiagram: React.FC = () => {
   return (
     <section
       aria-labelledby="static-vs-dynamic-heading"
-      className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-border flex flex-col gap-8"
+      className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border flex flex-col gap-8"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-subtle">
-            Static vs. Dynamic
-          </span>
+        <div className="flex flex-col gap-1.5">
           <h2
             id="static-vs-dynamic-heading"
-            className="text-xl sm:text-2xl font-bold tracking-tight text-fg"
+            className="text-2xl sm:text-3xl font-bold tracking-tight text-fg"
           >
-            Why codes made here never expire
+            Why codes made here never stop working
           </h2>
-          <p className="text-sm text-muted max-w-2xl">
-            Many &ldquo;free&rdquo; QR sites wrap your link in their own
-            redirect URL so they can gate scans later. Every code generated here
-            is static—encoded locally in your browser with no middleman.
+          <p className="text-sm sm:text-base text-muted max-w-2xl">
+            Many &ldquo;free&rdquo; QR sites wrap your link in a hidden redirect so
+            they can charge you after two weeks. Every code here is direct and
+            stays yours forever.
           </p>
         </div>
 
         <Link
           href="/how-it-works"
-          className="text-xs font-semibold text-fg hover:underline underline-offset-2 shrink-0"
+          className="text-xs sm:text-sm font-semibold text-fg hover:underline underline-offset-4 shrink-0"
         >
-          Verify with DevTools test →
+          See how it works →
         </Link>
       </div>
 
-      {/* Minimal Architectural Flow Comparison */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* GenerateAQRCode Flow */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-surface border border-fg/25 flex flex-col gap-4">
+      {/* Visual Story Comparison */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* Direct Static Path */}
+        <div className="p-6 rounded-3xl bg-surface border border-emerald-400 dark:border-emerald-700 shadow-xs flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-bold text-fg">
-              GenerateAQRCode (Static &amp; Local)
+            <span className="text-base font-bold text-fg">
+              GenerateAQRCode
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-primary text-primary-fg text-[10px] font-semibold">
-              Direct path
+            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              Direct &amp; Permanent
             </span>
           </div>
 
-          <div className="grid grid-cols-3 items-center gap-2 py-3 px-2 rounded-xl bg-surface-subtle border border-border-subtle text-center">
-            <div className="flex flex-col items-center gap-1">
-              <span className="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center text-fg">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <div className="grid grid-cols-3 items-center gap-2 py-4 px-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-center">
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
                 </svg>
               </span>
-              <span className="text-[11px] font-semibold text-fg">
-                Static QR
-              </span>
-              <span className="text-[10px] text-muted">
-                Holds real data
-              </span>
+              <span className="text-xs font-semibold text-fg">Your Flyer</span>
+              <span className="text-[11px] text-muted">Holds your link</span>
             </div>
 
             <div className="flex flex-col items-center gap-1">
-              <div className="w-full flex items-center justify-center gap-1 text-fg">
-                <span className="h-px flex-1 bg-border" />
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface border border-border text-fg">
-                  0 hops
+              <div className="w-full flex items-center justify-center gap-1 text-emerald-700 dark:text-emerald-300">
+                <span className="h-0.5 flex-1 bg-emerald-300 dark:bg-emerald-700 rounded-full" />
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-surface border border-emerald-200 dark:border-emerald-800">
+                  Direct
                 </span>
-                <span className="h-px flex-1 bg-border" />
+                <span className="h-0.5 flex-1 bg-emerald-300 dark:bg-emerald-700 rounded-full" />
               </div>
-              <span className="text-[10px] text-muted">
-                No server in between
-              </span>
+              <span className="text-[11px] text-muted">No middleman</span>
             </div>
 
-            <div className="flex flex-col items-center gap-1">
-              <span className="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center text-fg">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </span>
-              <span className="text-[11px] font-semibold text-fg">
-                Your Destination
-              </span>
-              <span className="text-[10px] text-muted">
-                Works forever
-              </span>
+              <span className="text-xs font-semibold text-fg">Opens Instantly</span>
+              <span className="text-[11px] text-muted">Works forever</span>
             </div>
           </div>
 
-          <p className="text-xs text-muted leading-relaxed">
-            Phones decode your exact URL, Wi-Fi password, or vCard directly from
-            the squares. Even if our website went offline tomorrow, your printed
-            codes keep working.
+          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+            Phones read your website, Wi-Fi password, or contact card straight
+            from the pattern. Even if our site disappeared tomorrow, every code
+            you printed keeps working.
           </p>
         </div>
 
-        {/* Typical Dynamic Generator Flow */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-surface border border-border flex flex-col gap-4">
+        {/* Typical Dynamic Trap */}
+        <div className="p-6 rounded-3xl bg-surface border border-border flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-muted">
-              Typical &ldquo;Free&rdquo; QR Sites (Dynamic)
+            <span className="text-base font-semibold text-muted">
+              Typical &ldquo;Free&rdquo; QR Sites
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-surface-subtle border border-border text-[10px] font-medium text-muted">
-              Vendor middleman
+            <span className="text-xs font-medium text-rose-700 dark:text-rose-300">
+              14-Day Trial Trap
             </span>
           </div>
 
-          <div className="grid grid-cols-3 items-center gap-2 py-3 px-2 rounded-xl bg-surface-subtle border border-border-subtle text-center opacity-85">
-            <div className="flex flex-col items-center gap-1">
-              <span className="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center text-muted">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <div className="grid grid-cols-3 items-center gap-2 py-4 px-3 rounded-2xl bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-center">
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-border flex items-center justify-center text-muted">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
                 </svg>
               </span>
-              <span className="text-[11px] font-medium text-muted">
-                Short Link QR
-              </span>
-              <span className="text-[10px] text-subtle">
-                Not your URL
-              </span>
+              <span className="text-xs font-medium text-fg">Short Link</span>
+              <span className="text-[11px] text-muted">Not your URL</span>
             </div>
 
-            <div className="flex flex-col items-center gap-1">
-              <span className="w-8 h-8 rounded-lg bg-surface border border-dashed border-border flex items-center justify-center text-muted">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-dashed border-rose-300 dark:border-rose-700 flex items-center justify-center text-rose-600 dark:text-rose-400">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
               </span>
-              <span className="text-[11px] font-medium text-muted">
-                Their Server
-              </span>
-              <span className="text-[10px] text-subtle">
-                Paywall / tracks
-              </span>
+              <span className="text-xs font-medium text-fg">Their Server</span>
+              <span className="text-[11px] text-muted">Tracks &amp; gates</span>
             </div>
 
-            <div className="flex flex-col items-center gap-1">
-              <span className="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center text-muted">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-border flex items-center justify-center text-rose-600 dark:text-rose-400">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
                 </svg>
               </span>
-              <span className="text-[11px] font-medium text-muted">
-                Broken Print
-              </span>
-              <span className="text-[10px] text-subtle">
-                When trial ends
-              </span>
+              <span className="text-xs font-medium text-fg">Paywall Screen</span>
+              <span className="text-[11px] text-muted">When trial ends</span>
             </div>
           </div>
 
-          <p className="text-xs text-muted leading-relaxed">
-            Dynamic codes route every scan through a third-party server. If a
-            trial expires or you cancel a subscription, printed menus and
+          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+            Dynamic codes send every scan through a third-party server. Once a
+            free trial expires or you cancel a plan, your printed menus and
             business cards stop working.
           </p>
         </div>
       </div>
 
-      {/* Minimal Side-by-Side Comparison Table */}
-      <div className="rounded-2xl border border-border bg-surface overflow-hidden">
+      {/* Unified 4 Humane Guarantees */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {GUARANTEES.map((item) => (
+          <div
+            key={item.title}
+            className="p-5 rounded-3xl bg-surface border border-border flex flex-col gap-3"
+          >
+            <div
+              className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 ${item.iconClass}`}
+            >
+              {item.icon}
+            </div>
+            <h3 className="text-sm font-bold text-fg">{item.title}</h3>
+            <p className="text-xs text-muted leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Clean Side-by-Side Comparison */}
+      <div className="rounded-3xl border border-border bg-surface overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse">
             <thead>
               <tr className="bg-surface-subtle border-b border-border text-fg">
-                <th className="py-3 px-4 font-semibold w-1/4">What matters</th>
-                <th className="py-3 px-4 font-bold w-[37.5%]">
+                <th className="py-3.5 px-5 font-semibold w-1/4">What matters</th>
+                <th className="py-3.5 px-5 font-bold w-[37.5%]">
                   GenerateAQRCode
                 </th>
-                <th className="py-3 px-4 font-semibold text-muted w-[37.5%]">
-                  Typical &ldquo;free&rdquo; QR generators
+                <th className="py-3.5 px-5 font-semibold text-muted w-[37.5%]">
+                  Typical &ldquo;free&rdquo; generators
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border-subtle">
               {COMPARISON_ROWS.map((row) => (
                 <tr key={row.feature}>
-                  <td className="py-3 px-4 font-medium text-fg">
+                  <td className="py-3.5 px-5 font-medium text-fg">
                     {row.feature}
                   </td>
-                  <td className="py-3 px-4 text-fg font-medium">
+                  <td className="py-3.5 px-5 text-fg font-medium">
                     <span className="inline-flex items-start gap-2">
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 text-fg font-bold"
+                        className="mt-0.5 text-emerald-600 dark:text-emerald-400 font-bold"
                       >
                         ✓
                       </span>
                       <span>{row.here}</span>
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-muted">{row.typical}</td>
+                  <td className="py-3.5 px-5 text-muted">{row.typical}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <div className="px-4 py-3 bg-surface-subtle border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
+        <div className="px-5 py-3.5 bg-surface-subtle border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
           <span>
-            <strong className="text-fg">Honest trade-off:</strong> Static codes
-            can&apos;t be edited after printing. Need flexibility? Point the
-            code to a page on your own website you control.
+            <strong className="text-fg">Helpful tip:</strong> Static QR codes
+            can&apos;t change after printing. If you might update the destination later,
+            point the code to a page on your own website you control.
           </span>
           <Link
             href="/guides/static-vs-dynamic-qr-codes"
-            className="font-semibold text-fg hover:underline underline-offset-2 shrink-0"
+            className="font-semibold text-fg hover:underline underline-offset-4 shrink-0"
           >
             Read full guide →
           </Link>

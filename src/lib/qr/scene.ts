@@ -1,10 +1,19 @@
-import type { QrStyle, EyeShape, LogoStyle } from "./types";
+import type { QrStyle, EyeShape, LogoStyle, LogoShape } from "./types";
 
 export interface BoundingBox {
   x: number;
   y: number;
   w: number;
   h: number;
+}
+
+export interface LogoPlate {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  shape: LogoShape;
+  fill: string;
 }
 
 export interface FrameBand {
@@ -49,6 +58,8 @@ export interface Scene {
   margin: number;
   fg: string;
   bg: string;
+  /** Corner eye fill color (defaults to fg when custom eyeColor is unset) */
+  eyeColor: string;
   transparentBg: boolean;
   /** SVG path "d" for all data modules combined */
   modulesPath: string;
@@ -59,6 +70,8 @@ export interface Scene {
   frameOuterRadius: number;
   /** Center logo info if configured */
   logo: LogoPlacement | null;
+  /** Optional solid backing plate behind the logo */
+  logoPlate: LogoPlate | null;
   /** Excavated area where data modules were removed */
   excavatedBox: BoundingBox | null;
 }
@@ -104,25 +117,57 @@ export function circlePath(cx: number, cy: number, r: number): string {
     `a${r},${r} 0 1 0 ${-2 * r},0z`;
 }
 
+/** Generate SVG path for a jewel/diamond module inside a 1x1 cell with high scan contrast */
+export function diamondPath(x: number, y: number): string {
+  const c = 0.36;
+  return (
+    `M${x + c},${y}` +
+    `L${x + 1 - c},${y}` +
+    `L${x + 1},${y + c}` +
+    `L${x + 1},${y + 1 - c}` +
+    `L${x + 1 - c},${y + 1}` +
+    `L${x + c},${y + 1}` +
+    `L${x},${y + 1 - c}` +
+    `L${x},${y + c}z`
+  );
+}
+
+/** Generate SVG path for a leaf/petal rectangle (top-left & bottom-right rounded) */
+export function leafRectPath(x: number, y: number, w: number, h: number, r: number): string {
+  const rad = Math.min(r, w / 2, h / 2);
+  return (
+    `M${x + rad},${y}` +
+    `L${x + w},${y}` +
+    `L${x + w},${y + h - rad}` +
+    `a${rad},${rad} 0 0 1 ${-rad},${rad}` +
+    `L${x},${y + h}` +
+    `L${x},${y + rad}` +
+    `a${rad},${rad} 0 0 1 ${rad},${-rad}z`
+  );
+}
+
 /** Build path for an eye / finder pattern (7x7 outer ring + 3x3 inner dot) */
 function buildEyePath(originX: number, originY: number, shape: EyeShape): string {
   const parts: string[] = [];
-  if (shape === "rounded") {
-    // Outer rounded ring: 7x7 outer rounded rect with 5x5 rounded cutout
-    // We can draw outer rounded rect (clockwise), then inner cutout (counter-clockwise)
+  if (shape === "circle") {
+    const cx = originX + 3.5;
+    const cy = originY + 3.5;
+    parts.push(circlePath(cx, cy, 3.5));
+    parts.push(circlePath(cx, cy, 2.5));
+    parts.push(circlePath(cx, cy, 1.5));
+  } else if (shape === "leaf") {
+    parts.push(leafRectPath(originX, originY, 7, 7, 2.2));
+    parts.push(leafRectPath(originX + 1, originY + 1, 5, 5, 1.4));
+    parts.push(leafRectPath(originX + 2, originY + 2, 3, 3, 0.9));
+  } else if (shape === "rounded") {
     const outerR = 1.8;
     const innerR = 1.0;
-    // Outer 7x7 rect
     parts.push(roundedRectPath(originX, originY, 7, 7, outerR));
-    // Cutout 5x5 (from x+1, y+1) - by using fill-rule: evenodd, drawing both creates the ring!
     parts.push(roundedRectPath(originX + 1, originY + 1, 5, 5, innerR));
-    // Inner center dot: 3x3 rounded rect (from x+2, y+2)
     parts.push(roundedRectPath(originX + 2, originY + 2, 3, 3, 1.0));
   } else {
-    // Square outer ring
     parts.push(`M${originX},${originY}h7v7h-7z`);
     parts.push(`M${originX + 1},${originY + 1}h5v5h-5z`);
-    // Center dot: 3x3
     parts.push(`M${originX + 2},${originY + 2}h3v3h-3z`);
   }
   return parts.join(" ");
@@ -166,13 +211,25 @@ export function calculateLogoPlacement(
 
   let excavatedBox: BoundingBox | null = null;
   if (logo.excavate) {
-    // Excavate in matrix coordinate space with 0.5 module padding
-    const pad = 0.5;
-    const exW = Math.ceil(w + pad * 2);
-    const exH = Math.ceil(h + pad * 2);
-    const exX = Math.floor(cx - exW / 2);
-    const exY = Math.floor(cy - exH / 2);
-    excavatedBox = { x: exX, y: exY, w: exW, h: exH };
+    // Excavate symmetrically in matrix coordinate space with configurable breathing room,
+    // especially vertical padding so QR modules don't crowd the top/bottom of the logo.
+    const paddingMode = logo.padding || "balanced";
+    const [padX, padY] =
+      paddingMode === "compact"
+        ? [0.55, 0.75]
+        : paddingMode === "generous"
+          ? [1.15, 1.55]
+          : [0.85, 1.25];
+    const minCol = Math.max(0, Math.floor(cx - w / 2 - padX));
+    const maxCol = Math.min(matrixSize, Math.ceil(cx + w / 2 + padX));
+    const minRow = Math.max(0, Math.floor(cy - h / 2 - padY));
+    const maxRow = Math.min(matrixSize, Math.ceil(cy + h / 2 + padY));
+    excavatedBox = {
+      x: minCol,
+      y: minRow,
+      w: maxCol - minCol,
+      h: maxRow - minRow,
+    };
   }
 
   return {
@@ -195,10 +252,22 @@ export function buildScene(
 ): Scene {
   const matrixSize = matrix.length;
   const margin = Math.max(0, Math.min(10, style.margin));
-  const { fg, bg, transparentBg, moduleShape, eyeShape, frame } = style;
+  const { fg, bg, eyeColor, transparentBg, moduleShape, eyeShape, frame } = style;
 
   // 1. Logo & Excavation
   const { logo, excavatedBox } = calculateLogoPlacement(matrixSize, margin, style.logo);
+  const resolvedEyeColor = eyeColor?.trim() ? eyeColor : fg;
+  const logoPlate: LogoPlate | null =
+    logo && style.logo?.plate
+      ? {
+          x: logo.x - 0.35,
+          y: logo.y - 0.35,
+          w: logo.w + 0.7,
+          h: logo.h + 0.7,
+          shape: logo.shape,
+          fill: transparentBg ? "#ffffff" : bg,
+        }
+      : null;
 
   // 2. Finder Pattern Paths
   // Top-left: (margin, margin)
@@ -232,6 +301,10 @@ export function buildScene(
         moduleParts.push(circlePath(modX + 0.5, modY + 0.5, 0.42));
       } else if (moduleShape === "rounded") {
         moduleParts.push(roundedRectPath(modX, modY, 1, 1, radius));
+      } else if (moduleShape === "diamond") {
+        moduleParts.push(diamondPath(modX, modY));
+      } else if (moduleShape === "leaf") {
+        moduleParts.push(leafRectPath(modX, modY, 1, 1, 0.45));
       } else {
         // Standard square module
         moduleParts.push(`M${modX},${modY}h1v1h-1z`);
@@ -361,12 +434,14 @@ export function buildScene(
     margin,
     fg,
     bg,
+    eyeColor: resolvedEyeColor,
     transparentBg,
     modulesPath,
     eyesPath,
     frameBands,
     frameOuterRadius,
     logo,
+    logoPlate,
     excavatedBox,
   };
 }

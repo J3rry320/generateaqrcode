@@ -20,11 +20,11 @@
 - Calendar Event (iCal) QR Code Generator: https://generateaqrcode.online/calendar-event-qr-code-generator
 
 ## Design & Print Tools
-- QR Code with Logo (ECC Level H): https://generateaqrcode.online/qr-code-with-logo
+- QR Code with Logo (ECC Level H, custom spacing & backing plate): https://generateaqrcode.online/qr-code-with-logo
 - QR Code with Text & Frame: https://generateaqrcode.online/qr-code-with-text
-- Custom QR Code Designer: https://generateaqrcode.online/custom-qr-code-generator
+- Custom QR Code Designer (Square, Rounded, Dots, Diamond & Leaf modules, custom corner eye shapes & colors, Starter looks): https://generateaqrcode.online/custom-qr-code-generator
 - SVG Vector QR Code Generator: https://generateaqrcode.online/svg-qr-code-generator
-- Print-Ready QR Code Generator (300/600 DPI & PDF): https://generateaqrcode.online/print-qr-code-generator
+- Print-Ready QR Code Generator (Unified Export Builder with PNG, SVG, WebP, 300/600 DPI & Vector PDF): https://generateaqrcode.online/print-qr-code-generator
 
 ## Guides & Best Practices
 - Guides Index: https://generateaqrcode.online/guides
@@ -36,6 +36,18 @@
 - How to Scan a QR Code on Any Device: https://generateaqrcode.online/guides/how-to-scan-a-qr-code
 - Are QR Codes Safe? (Spotting QR Scams): https://generateaqrcode.online/guides/are-qr-codes-safe
 - QR Code Design Best Practices: https://generateaqrcode.online/guides/qr-code-design-best-practices
+- How to Create a vCard QR Code for Business Cards: https://generateaqrcode.online/guides/how-to-create-a-vcard-qr-code
+- QR Codes for Restaurant Menus: https://generateaqrcode.online/guides/qr-code-for-restaurant-menus
+- How to Create a WhatsApp QR Code for Business: https://generateaqrcode.online/guides/whatsapp-qr-code-for-business
+- SVG vs PNG for QR Codes: https://generateaqrcode.online/guides/svg-vs-png-for-qr-codes
+- Private Client-Side QR Generation: https://generateaqrcode.online/guides/client-side-qr-code-privacy
+- QR Code Color Contrast & Scannability: https://generateaqrcode.online/guides/qr-code-contrast-and-scannability
+- Calendar Event QR Codes: https://generateaqrcode.online/guides/qr-code-for-calendar-events
+- QR Code with Logo Best Practices: https://generateaqrcode.online/guides/qr-code-with-logo-best-practices
+- QR Code Call-to-Action Frames: https://generateaqrcode.online/guides/qr-code-call-to-action-frames
+- Email, SMS & Phone QR Codes: https://generateaqrcode.online/guides/email-sms-and-phone-qr-codes
+- Custom QR Shapes, Dots & Corner Eyes: https://generateaqrcode.online/guides/qr-code-shapes-dots-and-corner-eyes
+- Print-Ready QR Codes, DPI & PDF Crop Marks: https://generateaqrcode.online/guides/print-ready-qr-code-pdf-crop-marks
 
 ## Trust & Company
 - Technical Privacy Proof (DevTools & Offline Tests): https://generateaqrcode.online/how-it-works

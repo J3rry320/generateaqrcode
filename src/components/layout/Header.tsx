@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "@/components/theme";
 import { Menu } from "@/components/ui/Menu";
 import { landingPages } from "@/content/en/landing-pages";
+import { getLandingAccent } from "@/lib/accents";
 import { getSavedQrCodes, SAVED_CODES_EVENT } from "@/lib/qr/saved-codes";
 import { SITE } from "@/lib/site";
 
@@ -42,18 +43,26 @@ export const Header: React.FC = () => {
   }, []);
 
   const qrTypeMenuItems = [
-    ...typePages.map((p) => ({
-      id: p.slug,
-      label: p.navLabel,
-      href: `/${p.slug}`,
-      section: "QR Types",
-    })),
-    ...featurePages.map((p) => ({
-      id: p.slug,
-      label: p.navLabel,
-      href: `/${p.slug}`,
-      section: "Design & Print",
-    })),
+    ...typePages.map((p) => {
+      const accent = getLandingAccent(p.kind, p.type);
+      return {
+        id: p.slug,
+        label: p.navLabel,
+        icon: <span className={`w-2 h-2 rounded-full ${accent.dotBg}`} aria-hidden="true" />,
+        href: `/${p.slug}`,
+        section: "QR Types",
+      };
+    }),
+    ...featurePages.map((p) => {
+      const accent = getLandingAccent(p.kind, p.type);
+      return {
+        id: p.slug,
+        label: p.navLabel,
+        icon: <span className={`w-2 h-2 rounded-full ${accent.dotBg}`} aria-hidden="true" />,
+        href: `/${p.slug}`,
+        section: "Design & Print",
+      };
+    }),
   ];
 
   const isFormatRoute = landingPages.some((p) => pathname === `/${p.slug}`);
@@ -62,20 +71,20 @@ export const Header: React.FC = () => {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 z-50 px-4 py-2 bg-primary text-primary-fg rounded-xl shadow-lg text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 z-50 px-4 py-2 bg-primary text-primary-fg rounded-full shadow-lg text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring"
       >
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-bg/90 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-bg/85 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Brand */}
           <Link
             href="/"
             className="flex items-center gap-2.5 group"
             aria-label={`${SITE.name} Home`}
           >
-            <div className="w-7 h-7 rounded-lg bg-white border border-border overflow-hidden shrink-0 shadow-xs flex items-center justify-center p-0.5">
+            <div className="w-8 h-8 rounded-xl bg-white border border-border overflow-hidden shrink-0 shadow-xs flex items-center justify-center p-0.5">
               <Image
                 src={SITE.iconPath}
                 alt={`${SITE.name} Logo`}
@@ -93,17 +102,17 @@ export const Header: React.FC = () => {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-1 text-xs sm:text-sm font-medium"
+            className="hidden md:flex items-center gap-1 text-sm font-medium"
           >
             <Link
               href="/"
-              className={`px-3 py-1.5 rounded-xl transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full transition-colors ${
                 pathname === "/"
-                  ? "bg-surface-subtle text-fg font-semibold"
-                  : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+                  ? "bg-surface text-fg font-semibold border border-border shadow-2xs"
+                  : "text-muted hover:text-fg hover:bg-surface-subtle"
               }`}
             >
-              Generator
+              Create
             </Link>
 
             <Menu
@@ -113,13 +122,13 @@ export const Header: React.FC = () => {
                   type="button"
                   onClick={toggle}
                   aria-expanded={isOpen}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl transition-colors cursor-pointer select-none ${
+                  className={`inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer select-none ${
                     isFormatRoute
-                      ? "bg-surface-subtle text-fg font-semibold"
-                      : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+                      ? "bg-surface text-fg font-semibold border border-border shadow-2xs"
+                      : "text-muted hover:text-fg hover:bg-surface-subtle"
                   }`}
                 >
-                  <span>Formats</span>
+                  <span>QR Types</span>
                   <svg
                     className={`w-3.5 h-3.5 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
                     fill="none"
@@ -136,10 +145,10 @@ export const Header: React.FC = () => {
 
             <Link
               href="/guides"
-              className={`px-3 py-1.5 rounded-xl transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full transition-colors ${
                 pathname?.startsWith("/guides")
-                  ? "bg-surface-subtle text-fg font-semibold"
-                  : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+                  ? "bg-surface text-fg font-semibold border border-border shadow-2xs"
+                  : "text-muted hover:text-fg hover:bg-surface-subtle"
               }`}
             >
               Guides
@@ -147,10 +156,10 @@ export const Header: React.FC = () => {
 
             <Link
               href="/how-it-works"
-              className={`px-3 py-1.5 rounded-xl transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full transition-colors ${
                 pathname === "/how-it-works"
-                  ? "bg-surface-subtle text-fg font-semibold"
-                  : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+                  ? "bg-surface text-fg font-semibold border border-border shadow-2xs"
+                  : "text-muted hover:text-fg hover:bg-surface-subtle"
               }`}
             >
               How It Works
@@ -158,15 +167,15 @@ export const Header: React.FC = () => {
 
             <Link
               href="/saved"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-colors ${
                 pathname === "/saved"
-                  ? "bg-surface-subtle text-fg font-semibold"
-                  : "text-muted hover:text-fg hover:bg-surface-subtle/60"
+                  ? "bg-surface text-fg font-semibold border border-border shadow-2xs"
+                  : "text-muted hover:text-fg hover:bg-surface-subtle"
               }`}
             >
               <span>Saved</span>
               {savedCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-primary text-primary-fg leading-tight">
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-accent text-accent-fg leading-tight">
                   {savedCount}
                 </span>
               )}
@@ -183,7 +192,7 @@ export const Header: React.FC = () => {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="md:hidden p-2 rounded-xl border border-border text-fg hover:bg-surface-hover transition-colors cursor-pointer"
+              className="md:hidden p-2 rounded-xl border border-border bg-surface text-fg hover:bg-surface-hover transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -207,7 +216,7 @@ export const Header: React.FC = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2.5 rounded-xl bg-surface-subtle text-center text-fg"
               >
-                Generator
+                Create QR
               </Link>
               <Link
                 href="/saved"
@@ -219,25 +228,29 @@ export const Header: React.FC = () => {
             </div>
 
             <div className="flex flex-col gap-1.5 pt-2 border-t border-border-subtle">
-              <span className="px-2 text-[10px] font-semibold uppercase tracking-wider text-subtle">
+              <span className="px-2 text-[11px] font-semibold text-subtle">
                 QR Types
               </span>
               <div className="grid grid-cols-3 gap-1.5 text-xs">
-                {typePages.map((p) => (
-                  <Link
-                    key={p.slug}
-                    href={`/${p.slug}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg font-medium"
-                  >
-                    {p.navLabel}
-                  </Link>
-                ))}
+                {typePages.map((p) => {
+                  const accent = getLandingAccent(p.kind, p.type);
+                  return (
+                    <Link
+                      key={p.slug}
+                      href={`/${p.slug}`}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg font-medium flex items-center gap-1.5"
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${accent.dotBg}`} aria-hidden="true" />
+                      <span>{p.navLabel}</span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5 pt-2 border-t border-border-subtle">
-              <span className="px-2 text-[10px] font-semibold uppercase tracking-wider text-subtle">
+              <span className="px-2 text-[11px] font-semibold text-subtle">
                 Design &amp; Print
               </span>
               <div className="grid grid-cols-2 gap-1.5 text-xs">
@@ -246,7 +259,7 @@ export const Header: React.FC = () => {
                     key={p.slug}
                     href={`/${p.slug}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg font-medium"
+                    className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg font-medium"
                   >
                     {p.navLabel}
                   </Link>
@@ -258,28 +271,28 @@ export const Header: React.FC = () => {
               <Link
                 href="/guides"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg"
+                className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg"
               >
                 Guides
               </Link>
               <Link
                 href="/how-it-works"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg"
+                className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg"
               >
                 How It Works
               </Link>
               <Link
                 href="/about"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg"
+                className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg"
               >
                 About
               </Link>
               <Link
                 href="/privacy"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-surface-subtle text-muted hover:text-fg"
+                className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg"
               >
                 Privacy
               </Link>

@@ -3,6 +3,8 @@ import type { QrStyle, FrameFont } from "@/lib/qr/types";
 import { Field } from "@/components/ui/Field";
 import { ColorField } from "@/components/ui/ColorField";
 import { Segmented } from "@/components/ui/Segmented";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { QR_FOREGROUND_SWATCHES } from "@/lib/accents";
 
 export interface FramePanelProps {
   style: QrStyle;
@@ -96,11 +98,20 @@ export const FramePanel: React.FC<FramePanelProps> = ({ style, onChange }) => {
 
       {/* Frame Appearance */}
       <div className="p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
-        <div className="flex items-center gap-2 text-sm font-semibold text-fg">
-          <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4 4 4 0 014-4h1a4 4 0 014 4v1a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-          </svg>
-          <span>Frame Style</span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-sm font-semibold text-fg">
+            <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4 4 4 0 014-4h1a4 4 0 014 4v1a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+            <span>Frame Style</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => updateFrame({ bandColor: style.fg })}
+            className="text-xs font-medium text-fg hover:underline underline-offset-4 cursor-pointer"
+          >
+            Match QR color
+          </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -108,6 +119,7 @@ export const FramePanel: React.FC<FramePanelProps> = ({ style, onChange }) => {
             label="Band Color"
             value={frame.bandColor}
             onChange={(bandColor) => updateFrame({ bandColor })}
+            presets={[...QR_FOREGROUND_SWATCHES]}
           />
           <ColorField
             label="Text Color"
@@ -115,6 +127,12 @@ export const FramePanel: React.FC<FramePanelProps> = ({ style, onChange }) => {
             onChange={(textColor) => updateFrame({ textColor })}
           />
         </div>
+
+        <Checkbox
+          checked={frame.rounded}
+          onChange={(rounded) => updateFrame({ rounded })}
+          label="Rounded outer corners"
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-border">
           <Segmented<FrameFont>

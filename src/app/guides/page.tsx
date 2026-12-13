@@ -39,7 +39,7 @@ export default function GuidesIndexPage() {
           lede="Everything you need to know about designing, sizing, and printing QR codes that scan reliably on every device."
         />
 
-        <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex flex-col gap-10">
+        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex flex-col gap-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {guides.map((guide) => (
               <Link

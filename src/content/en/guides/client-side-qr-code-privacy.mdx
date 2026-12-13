@@ -1,0 +1,26 @@
+Most online QR generators send every URL, Wi-Fi password, or contact card you type to a remote server before returning an image. That means sensitive internal links, guest network credentials, and employee contact details pass through third-party logs.
+
+## What client-side QR generation means
+
+In a 100% client-side generator, the entire Reed-Solomon matrix calculation, styling, logo compositing, and file export happen inside your browser's memory using JavaScript and Canvas/SVG APIs.
+
+- **Zero network uploads**: Your text, URLs, Wi-Fi passwords, and vCard details never leave your device.
+- **Works offline**: Once loaded, our service worker caches the generator so you can create PNG, SVG, WebP, and PDF codes even on an airplane or an air-gapped workstation.
+- **No tracking wrappers**: Because there is no server middleman, your QR code encodes your real destination directly instead of a third-party redirect link.
+
+## When privacy matters most
+
+Client-side generation is especially important for:
+
+1. **Guest and office Wi-Fi**: Sharing a [Wi-Fi QR code](/wifi-qr-code-generator) shouldn't expose your router SSID and WPA2/WPA3 passphrase to an analytics database.
+2. **Employee vCards**: Creating [digital business card QR codes](/vcard-qr-code-generator) keeps staff phone numbers and email addresses off external marketing servers.
+3. **Internal URLs and staging links**: Generating [URL QR codes](/url-qr-code-generator) for intranet portals, Notion docs, or beta builds stays strictly local.
+
+## How to verify zero uploads yourself
+
+You can confirm this in 10 seconds in any desktop browser:
+
+1. Open Developer Tools (`F12` or `Cmd+Option+I`) and switch to the **Network** tab.
+2. Clear the log, then type into any QR form or upload a center logo.
+3. You will see **zero outgoing requests** while the QR code renders and exports.
+4. When you click **Save** in the export bar, your code is stored only in your browser's local storage under [Saved Codes](/saved)—never in an external account.

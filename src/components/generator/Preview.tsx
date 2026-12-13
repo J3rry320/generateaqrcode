@@ -8,7 +8,6 @@ import { verifyCanvasScannability, type VerificationResult } from "@/lib/qr/veri
 import { evaluateScanHealth, type ScanHealthReport } from "@/lib/qr/health";
 import type { QrStyle } from "@/lib/qr/types";
 import type { GeneratorLevel } from "./ModeSwitch";
-import { ScanHealth } from "./ScanHealth";
 
 export interface PreviewProps {
   scene: Scene | null;
@@ -51,7 +50,7 @@ const QrSkeleton: React.FC<{ style: QrStyle }> = ({ style }) => {
   return (
     <svg
       viewBox="0 0 21 21"
-      className="w-full h-full text-fg/15 animate-pulse"
+      className="w-full h-full text-fg/15"
       role="img"
       aria-label="QR code placeholder"
     >
@@ -134,15 +133,15 @@ export const Preview: React.FC<PreviewProps> = ({
   if (!scene || !payload) {
     return (
       <div className={`flex flex-col gap-3.5 w-full ${className}`}>
-        <div className="relative w-full max-w-[260px] sm:max-w-[280px] mx-auto aspect-square rounded-2xl border border-dashed border-border bg-surface-subtle/60 p-5 flex items-center justify-center overflow-hidden">
+        <div className="relative w-full max-w-[260px] sm:max-w-[280px] mx-auto aspect-square rounded-2xl border border-dashed border-border bg-surface-subtle/75 p-5 flex items-center justify-center overflow-hidden">
           <QrSkeleton style={style} />
         </div>
 
         <div className="flex items-center justify-between px-1 text-xs text-muted w-full">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-border" />
-            <span className="text-[11px] text-muted">
-              Enter content to generate
+            <span className="text-xs text-muted">
+              Your QR code appears here as you type
             </span>
           </div>
         </div>
@@ -167,56 +166,50 @@ export const Preview: React.FC<PreviewProps> = ({
         />
       </div>
 
-      {/* Level-adapted status readout */}
-      {level === "studio" ? (
-        <ScanHealth report={scanHealthReport} matrixSize={matrixSize} />
-      ) : (
-        <>
-          <div className="flex items-center justify-between px-1 text-xs text-muted w-full">
-            <div className="flex items-center gap-1.5">
-              {isVerifying ? (
-                <>
-                  <span className="w-2 h-2 rounded-full bg-muted animate-pulse" />
-                  <span className="text-[11px]">Verifying…</span>
-                </>
-              ) : isHealthy ? (
-                <>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span className="font-medium text-fg text-[11px]">
-                    Scannable
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
-                  <span className="font-medium text-fg text-[11px]">
-                    Check contrast
-                  </span>
-                </>
-              )}
-            </div>
-
-            {level === "customize" && (
-              <span className="font-mono text-[11px] text-muted">
-                {scanHealthReport.contrastRatio}:1 contrast
+      {/* Consistent status readout across all 3 modes (zero layout shift) */}
+      <div className="flex items-center justify-between px-1 text-xs text-muted w-full">
+        <div className="flex items-center gap-2">
+          {isVerifying ? (
+            <>
+              <span className="w-2 h-2 rounded-full bg-muted/70" />
+              <span className="text-xs">Checking scannability…</span>
+            </>
+          ) : isHealthy ? (
+            <>
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="font-semibold text-fg text-xs">
+                Ready to scan
               </span>
-            )}
-          </div>
-
-          {scanHealthReport.issues.length > 0 && (
-            <div className="p-2.5 rounded-xl bg-surface-subtle border border-border text-xs text-fg flex flex-col gap-1">
-              {scanHealthReport.issues.map((issue, idx) => (
-                <p key={idx} className="leading-snug flex items-start gap-1.5">
-                  <span className="text-amber-500 shrink-0 font-bold">!</span>
-                  <span>
-                    <strong className="font-semibold">{issue.title}:</strong>{" "}
-                    <span className="text-muted">{issue.description}</span>
-                  </span>
-                </p>
-              ))}
-            </div>
+            </>
+          ) : (
+            <>
+              <span className="w-2 h-2 rounded-full bg-amber-500" />
+              <span className="font-semibold text-fg text-xs">
+                Check contrast for easy scanning
+              </span>
+            </>
           )}
-        </>
+        </div>
+
+        {(level === "customize" || level === "studio") && (
+          <span className="font-mono text-[11px] text-muted">
+            {scanHealthReport.contrastRatio}:1 contrast
+          </span>
+        )}
+      </div>
+
+      {scanHealthReport.issues.length > 0 && (
+        <div className="p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-fg flex flex-col gap-1">
+          {scanHealthReport.issues.map((issue, idx) => (
+            <p key={idx} className="leading-snug flex items-start gap-2">
+              <span className="text-amber-600 dark:text-amber-400 shrink-0 font-bold">!</span>
+              <span>
+                <strong className="font-semibold">{issue.title}:</strong>{" "}
+                <span className="text-muted">{issue.description}</span>
+              </span>
+            </p>
+          ))}
+        </div>
       )}
     </div>
   );

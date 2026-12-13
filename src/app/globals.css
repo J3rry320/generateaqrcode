@@ -3,37 +3,218 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fafaf9;
+  --bg: #fdfbf7;
   --surface: #ffffff;
-  --surface-hover: #f5f5f4;
-  --surface-subtle: #f4f4f3;
-  --fg: #141414;
-  --muted: #525252;
-  --subtle: #737373;
-  --border: #e5e5e5;
-  --border-subtle: #f0f0ee;
-  --ring: #141414;
-  --primary: #141414;
-  --primary-fg: #fafaf9;
-  --primary-hover: #262626;
+  --surface-hover: #f6f1e7;
+  --surface-subtle: #f7f3ea;
+  --fg: #1c1917;
+  --muted: #57534e;
+  --subtle: #78716c;
+  --border: #e7e1d5;
+  --border-subtle: #f1ece1;
+  --ring: #4f46e5;
+  --primary: #4f46e5;
+  --primary-fg: #ffffff;
+  --primary-hover: #4338ca;
+  --type-soft: #eef2ff;
+  --type-soft-border: #c7d2fe;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef2ff;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #121212;
-  --surface: #181818;
-  --surface-hover: #202020;
-  --surface-subtle: #1e1e1e;
-  --fg: #f7f7f6;
-  --muted: #a3a3a3;
-  --subtle: #888888;
-  --border: #2a2a2a;
-  --border-subtle: #222222;
-  --ring: #f7f7f6;
-  --primary: #f7f7f6;
-  --primary-fg: #121212;
-  --primary-hover: #e5e5e4;
+  --bg: #141312;
+  --surface: #1d1b19;
+  --surface-hover: #272421;
+  --surface-subtle: #23201d;
+  --fg: #faf8f5;
+  --muted: #a8a29e;
+  --subtle: #8c857f;
+  --border: #312d29;
+  --border-subtle: #272420;
+  --ring: #818cf8;
+  --primary: #818cf8;
+  --primary-fg: #0f172a;
+  --primary-hover: #a5b4fc;
+  --type-soft: #1e1b4b;
+  --type-soft-border: #3730a3;
+  --accent: #818cf8;
+  --accent-fg: #0f172a;
+  --accent-soft: #1e1b4b;
   color-scheme: dark;
+}
+
+/* Solid Light & Dark Unique Color Tokens per QR Type */
+[data-qr-theme="url"] {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-fg: #ffffff;
+  --ring: #2563eb;
+  --type-soft: #eff6ff;
+  --type-soft-border: #bfdbfe;
+}
+.dark [data-qr-theme="url"] {
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-fg: #0f172a;
+  --ring: #60a5fa;
+  --type-soft: #172554;
+  --type-soft-border: #1e40af;
+}
+
+[data-qr-theme="text"] {
+  --primary: #b45309;
+  --primary-hover: #92400e;
+  --primary-fg: #ffffff;
+  --ring: #b45309;
+  --type-soft: #fffbeb;
+  --type-soft-border: #fde68a;
+}
+.dark [data-qr-theme="text"] {
+  --primary: #fbbf24;
+  --primary-hover: #fcd34d;
+  --primary-fg: #1c1917;
+  --ring: #fbbf24;
+  --type-soft: #451a03;
+  --type-soft-border: #92400e;
+}
+
+[data-qr-theme="wifi"] {
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-fg: #ffffff;
+  --ring: #0f766e;
+  --type-soft: #f0fdfa;
+  --type-soft-border: #99f6e4;
+}
+.dark [data-qr-theme="wifi"] {
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-fg: #042f2e;
+  --ring: #2dd4bf;
+  --type-soft: #134e4a;
+  --type-soft-border: #0f766e;
+}
+
+[data-qr-theme="vcard"] {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-fg: #ffffff;
+  --ring: #4f46e5;
+  --type-soft: #eef2ff;
+  --type-soft-border: #c7d2fe;
+}
+.dark [data-qr-theme="vcard"] {
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --primary-fg: #0f172a;
+  --ring: #818cf8;
+  --type-soft: #1e1b4b;
+  --type-soft-border: #3730a3;
+}
+
+[data-qr-theme="whatsapp"] {
+  --primary: #047857;
+  --primary-hover: #065f46;
+  --primary-fg: #ffffff;
+  --ring: #047857;
+  --type-soft: #ecfdf5;
+  --type-soft-border: #a7f3d0;
+}
+.dark [data-qr-theme="whatsapp"] {
+  --primary: #34d399;
+  --primary-hover: #6ee7b7;
+  --primary-fg: #022c22;
+  --ring: #34d399;
+  --type-soft: #064e3b;
+  --type-soft-border: #047857;
+}
+
+[data-qr-theme="email"] {
+  --primary: #e11d48;
+  --primary-hover: #be123c;
+  --primary-fg: #ffffff;
+  --ring: #e11d48;
+  --type-soft: #fff1f2;
+  --type-soft-border: #fecdd3;
+}
+.dark [data-qr-theme="email"] {
+  --primary: #fb7185;
+  --primary-hover: #fda4af;
+  --primary-fg: #1c1917;
+  --ring: #fb7185;
+  --type-soft: #4c0519;
+  --type-soft-border: #9f1239;
+}
+
+[data-qr-theme="phone"] {
+  --primary: #0369a1;
+  --primary-hover: #075985;
+  --primary-fg: #ffffff;
+  --ring: #0369a1;
+  --type-soft: #f0f9ff;
+  --type-soft-border: #bae6fd;
+}
+.dark [data-qr-theme="phone"] {
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --primary-fg: #082f49;
+  --ring: #38bdf8;
+  --type-soft: #0c4a6e;
+  --type-soft-border: #0369a1;
+}
+
+[data-qr-theme="sms"] {
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-fg: #ffffff;
+  --ring: #7c3aed;
+  --type-soft: #f5f3ff;
+  --type-soft-border: #ddd6fe;
+}
+.dark [data-qr-theme="sms"] {
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-fg: #0f172a;
+  --ring: #a78bfa;
+  --type-soft: #2e1065;
+  --type-soft-border: #5b21b6;
+}
+
+[data-qr-theme="event"] {
+  --primary: #c2410c;
+  --primary-hover: #9a3412;
+  --primary-fg: #ffffff;
+  --ring: #c2410c;
+  --type-soft: #fff7ed;
+  --type-soft-border: #fed7aa;
+}
+.dark [data-qr-theme="event"] {
+  --primary: #fb923c;
+  --primary-hover: #fdba74;
+  --primary-fg: #1c1917;
+  --ring: #fb923c;
+  --type-soft: #431407;
+  --type-soft-border: #9a3412;
+}
+
+[data-qr-theme="feature"] {
+  --primary: #a21caf;
+  --primary-hover: #86198f;
+  --primary-fg: #ffffff;
+  --ring: #a21caf;
+  --type-soft: #fdf4ff;
+  --type-soft-border: #f5d0fe;
+}
+.dark [data-qr-theme="feature"] {
+  --primary: #e879f9;
+  --primary-hover: #f0abfc;
+  --primary-fg: #1c1917;
+  --ring: #e879f9;
+  --type-soft: #4a044e;
+  --type-soft-border: #86198f;
 }
 
 @theme inline {
@@ -50,6 +231,11 @@
   --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
   --color-primary-hover: var(--primary-hover);
+  --color-type-soft: var(--type-soft);
+  --color-type-soft-border: var(--type-soft-border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
@@ -65,6 +251,21 @@ body {
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: panelFadeIn 160ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

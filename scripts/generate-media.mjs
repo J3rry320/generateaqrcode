@@ -338,7 +338,7 @@ const staticCards = [
     subtitle:
       "Plain-English guides on print sizing, error correction, static vs dynamic codes, and QR security.",
     qrPayload: "https://generateaqrcode.online/guides",
-    qrCaption: "8 PRACTICAL GUIDES · NO FLUFF",
+    qrCaption: `${guides.length} PRACTICAL GUIDES · NO FLUFF`,
     variant: "default",
   },
   {

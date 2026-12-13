@@ -116,8 +116,8 @@ export const SectionNav: React.FC<SectionNavProps> = ({
     <div
       ref={containerRef}
       role="tablist"
-      aria-label="Pro Editor tools"
-      className={`flex lg:flex-col items-center lg:items-stretch gap-1 overflow-x-auto lg:overflow-visible no-scrollbar min-w-0 ${className}`}
+      aria-label="Print Studio tools"
+      className={`flex flex-wrap items-center gap-1.5 min-w-0 ${className}`}
     >
       {EDITOR_TABS.map((meta, idx) => {
         const isSelected = normalizedActive === meta.id;
@@ -130,13 +130,13 @@ export const SectionNav: React.FC<SectionNavProps> = ({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => onChange(meta.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`inline-flex items-center lg:justify-start justify-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-ring ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 border focus-visible:outline-2 focus-visible:outline-ring ${
               isSelected
-                ? "bg-primary text-primary-fg font-semibold shadow-2xs"
-                : "text-muted hover:text-fg hover:bg-surface-hover"
+                ? "bg-type-soft text-fg border-primary font-semibold shadow-2xs"
+                : "bg-surface text-muted border-border hover:text-fg hover:bg-surface-subtle"
             }`}
           >
-            <meta.icon className="w-4 h-4 shrink-0" />
+            <meta.icon className="w-3.5 h-3.5 shrink-0" />
             <span>{meta.label}</span>
           </button>
         );

@@ -1,4 +1,5 @@
 import React from "react";
+import { QR_FOREGROUND_SWATCHES } from "@/lib/accents";
 
 export interface ColorFieldProps {
   label: string;
@@ -8,16 +9,7 @@ export interface ColorFieldProps {
   helperText?: string;
 }
 
-const DEFAULT_PRESETS = [
-  "#141414",
-  "#ffffff",
-  "#262626",
-  "#525252",
-  "#737373",
-  "#a3a3a3",
-  "#d4d4d4",
-  "#f5f5f5",
-];
+const DEFAULT_PRESETS = [...QR_FOREGROUND_SWATCHES];
 
 export const ColorField: React.FC<ColorFieldProps> = ({
   label,

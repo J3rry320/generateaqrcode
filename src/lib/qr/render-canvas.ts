@@ -23,7 +23,7 @@ export async function renderSceneToCanvas(
   scene: Scene,
   options: CanvasRenderOptions = {}
 ): Promise<RenderCanvasResult> {
-  const { viewBox, fg, bg, transparentBg, modulesPath, eyesPath, frameBands, logo } = scene;
+  const { viewBox, fg, bg, eyeColor, transparentBg, modulesPath, eyesPath, frameBands, logo, logoPlate } = scene;
   const targetSize = options.pixelSize || 1024;
 
   const maxSceneDim = Math.max(viewBox.width, viewBox.height);
@@ -87,7 +87,7 @@ export async function renderSceneToCanvas(
 
   // 3. Eyes (finder patterns)
   if (eyesPath) {
-    ctx.fillStyle = fg;
+    ctx.fillStyle = eyeColor || fg;
     const path = new Path2D(eyesPath);
     ctx.fill(path, "evenodd");
   }
@@ -99,7 +99,29 @@ export async function renderSceneToCanvas(
     ctx.fill(path);
   }
 
-  // 5. Logo
+  // 5. Optional logo backing plate
+  if (logoPlate) {
+    ctx.save();
+    ctx.fillStyle = logoPlate.fill;
+    if (logoPlate.shape === "circle") {
+      const cx = logoPlate.x + logoPlate.w / 2;
+      const cy = logoPlate.y + logoPlate.h / 2;
+      const r = Math.min(logoPlate.w, logoPlate.h) / 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+      ctx.fill();
+    } else if (logoPlate.shape === "rounded") {
+      const r = Math.min(logoPlate.w, logoPlate.h) * 0.22;
+      ctx.beginPath();
+      ctx.roundRect(logoPlate.x, logoPlate.y, logoPlate.w, logoPlate.h, r);
+      ctx.fill();
+    } else {
+      ctx.fillRect(logoPlate.x, logoPlate.y, logoPlate.w, logoPlate.h);
+    }
+    ctx.restore();
+  }
+
+  // 6. Logo
   if (logo && logo.dataUrl) {
     try {
       const img = await loadImage(logo.dataUrl);

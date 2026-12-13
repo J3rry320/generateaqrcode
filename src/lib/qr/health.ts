@@ -54,9 +54,13 @@ export function evaluateScanHealth(matrixSize: number, style: QrStyle): ScanHeal
   const issues: ScanHealthIssue[] = [];
 
   // 1. Contrast & Inversion
+  const effectiveBg = style.transparentBg ? "#ffffff" : style.bg;
   const fgL = relativeLuminance(...hexToRgb(style.fg));
   const bgL = style.transparentBg ? 1.0 : relativeLuminance(...hexToRgb(style.bg));
-  const contrast = getContrastRatio(style.fg, style.transparentBg ? "#ffffff" : style.bg);
+  const contrast = getContrastRatio(style.fg, effectiveBg);
+  const eyeContrast = style.eyeColor
+    ? getContrastRatio(style.eyeColor, effectiveBg)
+    : contrast;
   const isInverted = fgL > bgL;
 
   if (contrast < 2.5) {
@@ -70,6 +74,14 @@ export function evaluateScanHealth(matrixSize: number, style: QrStyle): ScanHeal
       severity: "warning",
       title: "Low color contrast",
       description: `Contrast ratio is ${contrast.toFixed(1)}:1. Scanning may fail under poor lighting or on budget smartphone cameras.`,
+    });
+  }
+
+  if (style.eyeColor && eyeContrast < 3.5) {
+    issues.push({
+      severity: "warning",
+      title: "Low corner eye contrast",
+      description: `Corner eye contrast is ${eyeContrast.toFixed(1)}:1. Darker corner eyes help phone cameras lock on faster.`,
     });
   }
 

@@ -6,10 +6,9 @@ export interface ValueStripProps {
 }
 
 const DEFAULT_ITEMS = [
-  "Static · Never expires",
-  "Zero uploads · 100% local",
-  "SVG · 600 DPI PNG · Print PDF",
-  "Works offline",
+  "Never expires",
+  "No sign-up or ads",
+  "Private on your device",
 ];
 
 export const ValueStrip: React.FC<ValueStripProps> = ({
@@ -19,17 +18,27 @@ export const ValueStrip: React.FC<ValueStripProps> = ({
   return (
     <ul
       aria-label="Key guarantees"
-      className={`flex flex-wrap items-center gap-1.5 pt-1 ${className}`}
+      className={`flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 ${className}`}
     >
       {items.map((item) => (
         <li
           key={item}
-          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface border border-border text-[11px] font-medium text-muted"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted"
         >
-          <span
+          <svg
             aria-hidden="true"
-            className="w-1.5 h-1.5 rounded-full bg-fg/70 shrink-0"
-          />
+            className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2.5}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
           <span>{item}</span>
         </li>
       ))}

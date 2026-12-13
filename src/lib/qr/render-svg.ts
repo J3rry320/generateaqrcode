@@ -31,7 +31,7 @@ function renderFrameBand(band: FrameBand): string {
 }
 
 export function renderSvg(scene: Scene, options: SvgRenderOptions = {}): string {
-  const { viewBox, fg, bg, transparentBg, modulesPath, eyesPath, frameBands, logo } = scene;
+  const { viewBox, fg, bg, eyeColor, transparentBg, modulesPath, eyesPath, frameBands, logo, logoPlate } = scene;
   const vbStr = `${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`;
 
   const widthAttr = options.dimension ? ` width="${options.dimension}"` : options.pixelSize ? ` width="${options.pixelSize}"` : "";
@@ -76,12 +76,27 @@ export function renderSvg(scene: Scene, options: SvgRenderOptions = {}): string 
 
   // Finder pattern eyes (evenodd fill rule so outer ring cutout works perfectly)
   if (eyesPath) {
-    lines.push(`  <path class="qr-eyes" fill="${fg}" fill-rule="evenodd" d="${eyesPath}" />`);
+    lines.push(`  <path class="qr-eyes" fill="${eyeColor || fg}" fill-rule="evenodd" d="${eyesPath}" />`);
   }
 
   // Data modules
   if (modulesPath) {
     lines.push(`  <path class="qr-modules" fill="${fg}" d="${modulesPath}" />`);
+  }
+
+  // Optional logo backing plate
+  if (logoPlate) {
+    if (logoPlate.shape === "circle") {
+      const cx = logoPlate.x + logoPlate.w / 2;
+      const cy = logoPlate.y + logoPlate.h / 2;
+      const r = Math.min(logoPlate.w, logoPlate.h) / 2;
+      lines.push(`  <circle class="qr-logo-plate" cx="${cx}" cy="${cy}" r="${r}" fill="${logoPlate.fill}" />`);
+    } else if (logoPlate.shape === "rounded") {
+      const r = Math.min(logoPlate.w, logoPlate.h) * 0.22;
+      lines.push(`  <rect class="qr-logo-plate" x="${logoPlate.x}" y="${logoPlate.y}" width="${logoPlate.w}" height="${logoPlate.h}" rx="${r}" ry="${r}" fill="${logoPlate.fill}" />`);
+    } else {
+      lines.push(`  <rect class="qr-logo-plate" x="${logoPlate.x}" y="${logoPlate.y}" width="${logoPlate.w}" height="${logoPlate.h}" fill="${logoPlate.fill}" />`);
+    }
   }
 
   // Logo

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import type { QrType } from "@/content/types";
 import type { AllPayloadData, PayloadResult } from "@/lib/qr/payloads";
 import type { QrStyle } from "@/lib/qr/types";
 import type { Scene } from "@/lib/qr/scene";
+import { evaluateScanHealth } from "@/lib/qr/health";
 import {
   SectionNav,
   normalizeEditorSection,
@@ -18,6 +19,7 @@ import { FramePanel } from "./customize/FramePanel";
 import { LogoPanel } from "./customize/LogoPanel";
 import { ReliabilityPanel } from "./customize/AdvancedPanel";
 import { ExportPanel } from "./customize/ExportPanel";
+import { ScanHealth } from "./ScanHealth";
 import { Checkbox } from "@/components/ui/Checkbox";
 
 export interface StudioWorkspaceProps {
@@ -31,10 +33,12 @@ export interface StudioWorkspaceProps {
   rememberStyle: boolean;
   onToggleRemember: (checked: boolean) => void;
   scene: Scene | null;
+  matrixSize: number;
   error: string | null;
-  initialSection?: EditorSection;
+  activeSection: EditorSection;
+  onSectionChange: (section: EditorSection) => void;
+  isDedicatedType?: boolean;
   onAutoSave: () => void;
-  previewDock: React.ReactNode;
 }
 
 export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
@@ -48,50 +52,47 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
   rememberStyle,
   onToggleRemember,
   scene,
+  matrixSize,
   error,
-  initialSection = "content",
+  activeSection,
+  onSectionChange,
+  isDedicatedType = false,
   onAutoSave,
-  previewDock,
 }) => {
-  const [activeSection, setActiveSection] = useState<EditorSection>(() =>
-    normalizeEditorSection(initialSection)
-  );
-
   const normalizedActive = normalizeEditorSection(activeSection);
+  const scanHealthReport = evaluateScanHealth(matrixSize, style);
+  const hasContent = Boolean(payloadResult.payload);
 
   return (
-    <div className="rounded-2xl bg-surface border border-border shadow-xs overflow-hidden flex flex-col lg:flex-row min-w-0">
-      {/* Tool Rail: horizontal toolbar on mobile, left vertical rail on desktop */}
-      <aside className="lg:w-52 shrink-0 border-b lg:border-b-0 lg:border-r border-border bg-surface-subtle/50 p-3 lg:p-4 flex flex-col justify-between gap-4">
-        <SectionNav
-          activeSection={activeSection}
-          onChange={setActiveSection}
-        />
+    <div className="flex flex-col gap-5 min-w-0">
+      {/* Horizontal Sub-Navigation Pills — stays inside the exact same card shell */}
+      <SectionNav activeSection={activeSection} onChange={onSectionChange} />
 
-        <div className="hidden lg:block pt-4 border-t border-border">
-          <Checkbox
-            checked={rememberStyle}
-            onChange={onToggleRemember}
-            label="Remember style"
-          />
+      {!hasContent && normalizedActive !== "content" && (
+        <div className="px-4 py-2.5 rounded-2xl bg-surface-subtle border border-border flex items-center justify-between gap-3 text-xs">
+          <span className="text-muted">
+            Enter your link or content to activate live exports.
+          </span>
+          <button
+            type="button"
+            onClick={() => onSectionChange("content")}
+            className="font-semibold text-fg hover:underline underline-offset-4 cursor-pointer shrink-0"
+          >
+            Add content →
+          </button>
         </div>
-      </aside>
+      )}
 
-      {/* Center Inspector */}
-      <div className="flex-1 min-w-0 p-5 sm:p-6 flex flex-col gap-4">
+      <div key={normalizedActive} className="animate-panel-in flex flex-col gap-4">
         {normalizedActive === "content" && (
           <div className="p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-fg">
-              <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              <span>QR Content</span>
-            </div>
-            <TypeTabs
-              currentType={currentType}
-              onChange={onTypeChange}
-              variant="expanded"
-            />
+            {!isDedicatedType && (
+              <TypeTabs
+                currentType={currentType}
+                onChange={onTypeChange}
+                variant="expanded"
+              />
+            )}
             <TypeForm
               currentType={currentType}
               formData={formData}
@@ -117,13 +118,38 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
         )}
 
         {normalizedActive === "export" && (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-5">
             <ExportPanel
               scene={scene}
               filenamePrefix={`qrcode-${currentType}`}
               onAutoSave={onAutoSave}
             />
-            <ReliabilityPanel style={style} onChange={onStyleChange} />
+
+            <details className="group rounded-2xl border border-border bg-surface-subtle/40 px-4 py-3">
+              <summary className="list-none cursor-pointer flex items-center justify-between gap-3 text-xs font-semibold text-fg select-none">
+                <span className="flex items-center gap-2">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      scanHealthReport.isScannable ? "bg-emerald-500" : "bg-amber-500"
+                    }`}
+                  />
+                  <span>Print quality &amp; reliability</span>
+                </span>
+                <span className="text-muted font-normal flex items-center gap-2">
+                  <span>
+                    {scanHealthReport.contrastRatio}:1 contrast · Min {scanHealthReport.minPrintSizeCm} cm
+                  </span>
+                  <span className="transition-transform duration-150 group-open:rotate-180">
+                    ▾
+                  </span>
+                </span>
+              </summary>
+
+              <div className="pt-4 mt-3 border-t border-border-subtle flex flex-col gap-4">
+                <ReliabilityPanel style={style} onChange={onStyleChange} />
+                <ScanHealth report={scanHealthReport} matrixSize={matrixSize} />
+              </div>
+            </details>
           </div>
         )}
 
@@ -140,19 +166,14 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
             {error}
           </div>
         )}
-
-        <div className="lg:hidden pt-3 border-t border-border-subtle">
-          <Checkbox
-            checked={rememberStyle}
-            onChange={onToggleRemember}
-            label="Remember style on this device"
-          />
-        </div>
       </div>
 
-      {/* Right Artboard & Telemetry Dock (stacks below inspector on mobile) */}
-      <div className="lg:w-[370px] xl:w-[390px] shrink-0 border-t lg:border-t-0 lg:border-l border-border bg-surface-subtle/30 p-5 sm:p-6 flex flex-col items-center gap-4">
-        {previewDock}
+      <div className="pt-4 border-t border-border-subtle flex items-center justify-between gap-3">
+        <Checkbox
+          checked={rememberStyle}
+          onChange={onToggleRemember}
+          label="Remember style on this device"
+        />
       </div>
     </div>
   );

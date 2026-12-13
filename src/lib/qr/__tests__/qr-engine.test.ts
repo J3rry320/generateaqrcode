@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
+import jsQR from "jsqr";
+import { Resvg } from "@resvg/resvg-js";
+import { PNG } from "pngjs";
 import { encodeQr } from "../encode";
-import { buildScene, isFinderPattern } from "../scene";
+import { buildScene, calculateLogoPlacement, isFinderPattern } from "../scene";
 import { renderSvg } from "../render-svg";
 import { evaluateScanHealth, getContrastRatio } from "../health";
 import { injectPngDpi } from "../png-phys";
@@ -109,4 +112,126 @@ describe("QR Core Engine", () => {
     );
     expect(typeStr).toBe("pHYs");
   });
+
+  it("provides symmetric vertical and horizontal padding around center logos while staying scannable", () => {
+    const payload = "https://generateaqrcode.online/qr-code-with-logo";
+    const { matrix, size } = encodeQr(payload, "H");
+    const dummyLogo =
+      "data:image/svg+xml;base64," +
+      Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#1e3a8a"/></svg>').toString("base64");
+
+    const styleWithLogo = {
+      ...DEFAULT_STYLE,
+      ecc: "H" as const,
+      fg: "#1e3a8a",
+      moduleShape: "rounded" as const,
+      eyeShape: "rounded" as const,
+      logo: {
+        dataUrl: dummyLogo,
+        aspect: 200 / 300,
+        scale: 0.22,
+        shape: "square" as const,
+        excavate: true,
+      },
+    };
+
+    const { logo, excavatedBox } = calculateLogoPlacement(
+      size,
+      styleWithLogo.margin,
+      styleWithLogo.logo
+    );
+    expect(logo).not.toBeNull();
+    expect(excavatedBox).not.toBeNull();
+
+    // Verify symmetric vertical & horizontal clearance around the logo edges
+    const logoLeftInMatrix = logo!.x - styleWithLogo.margin;
+    const logoRightInMatrix = logoLeftInMatrix + logo!.w;
+    const logoTopInMatrix = logo!.y - styleWithLogo.margin;
+    const logoBottomInMatrix = logoTopInMatrix + logo!.h;
+
+    const leftClearance = logoLeftInMatrix - excavatedBox!.x;
+    const rightClearance = excavatedBox!.x + excavatedBox!.w - logoRightInMatrix;
+    const topClearance = logoTopInMatrix - excavatedBox!.y;
+    const bottomClearance = excavatedBox!.y + excavatedBox!.h - logoBottomInMatrix;
+
+    expect(leftClearance).toBeGreaterThanOrEqual(0.85);
+    expect(rightClearance).toBeGreaterThanOrEqual(0.85);
+    expect(Math.abs(leftClearance - rightClearance)).toBeLessThan(0.001);
+    expect(topClearance).toBeGreaterThanOrEqual(1.25);
+    expect(bottomClearance).toBeGreaterThanOrEqual(1.25);
+    expect(Math.abs(topClearance - bottomClearance)).toBeLessThan(0.001);
+
+    // Verify actual decoded scannability via SVG -> PNG -> jsQR
+    const scene = buildScene(matrix, styleWithLogo);
+    const svg = renderSvg(scene, { pixelSize: 512 });
+    const resvg = new Resvg(svg, { fitTo: { mode: "width", value: 512 } });
+    const pngBuffer = resvg.render().asPng();
+    const decodedPng = PNG.sync.read(pngBuffer);
+    const decoded = jsQR(
+      new Uint8ClampedArray(decodedPng.data),
+      decodedPng.width,
+      decodedPng.height
+    );
+    expect(decoded?.data).toBe(payload);
+  }, 15000);
+
+  it("renders diamond/leaf modules, circle/leaf eyes, custom eyeColor, and logo backing plate", () => {
+    const payload = "https://generateaqrcode.online/custom-qr-code-generator";
+    const { matrix } = encodeQr(payload, "H");
+    const dummyLogo =
+      "data:image/svg+xml;base64," +
+      Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="50" fill="#0f766e"/></svg>').toString("base64");
+
+    const diamondScene = buildScene(matrix, {
+      ...DEFAULT_STYLE,
+      ecc: "H",
+      fg: "#1e3a8a",
+      eyeColor: "#e11d48",
+      moduleShape: "diamond",
+      eyeShape: "circle",
+      logo: {
+        dataUrl: dummyLogo,
+        aspect: 1,
+        scale: 0.2,
+        shape: "circle",
+        excavate: true,
+        padding: "generous",
+        plate: true,
+      },
+    });
+
+    const diamondSvg = renderSvg(diamondScene, { pixelSize: 512 });
+    expect(diamondSvg).toContain('class="qr-eyes" fill="#e11d48"');
+    expect(diamondSvg).toContain('class="qr-modules" fill="#1e3a8a"');
+    expect(diamondSvg).toContain('class="qr-logo-plate"');
+
+    // Decode diamond + circle eye + generous logo plate with jsQR
+    const pngBuffer = new Resvg(diamondSvg, {
+      fitTo: { mode: "width", value: 512 },
+    }).render().asPng();
+    const decodedPng = PNG.sync.read(pngBuffer);
+    const decoded = jsQR(
+      new Uint8ClampedArray(decodedPng.data),
+      decodedPng.width,
+      decodedPng.height
+    );
+    expect(decoded?.data).toBe(payload);
+
+    // Verify leaf module & eye paths + low eye contrast warning
+    const leafScene = buildScene(matrix, {
+      ...DEFAULT_STYLE,
+      moduleShape: "leaf",
+      eyeShape: "leaf",
+      eyeColor: "#e5e5e5",
+    });
+    expect(leafScene.modulesPath.length).toBeGreaterThan(20);
+    expect(leafScene.eyesPath.length).toBeGreaterThan(20);
+    const health = evaluateScanHealth(leafScene.matrixSize, {
+      ...DEFAULT_STYLE,
+      eyeColor: "#e5e5e5",
+    });
+    expect(
+      health.issues.some((i) => i.title === "Low corner eye contrast")
+    ).toBe(true);
+  }, 15000);
 });

@@ -155,13 +155,13 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
   if (variant === "compact") {
     return (
       <div className={`flex flex-col gap-2 w-full ${className}`}>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <Button
             variant="primary"
             size="md"
             onClick={handleDownloadPng}
             disabled={isDisabled}
-            className="flex-1 whitespace-nowrap px-3 sm:px-4 text-xs sm:text-sm"
+            className="flex-1 whitespace-nowrap px-4 text-xs sm:text-sm rounded-2xl"
           >
             {downloading === "png" ? "Exporting…" : "Download PNG"}
           </Button>
@@ -171,7 +171,7 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
             size="md"
             onClick={handleDownloadSvg}
             disabled={isDisabled}
-            className="whitespace-nowrap px-3 text-xs sm:text-sm"
+            className="whitespace-nowrap px-3.5 text-xs sm:text-sm rounded-2xl"
           >
             SVG
           </Button>
@@ -183,7 +183,7 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
               onClick={handleSaveClick}
               disabled={!scene}
               title="Save QR code to browser storage"
-              className="whitespace-nowrap px-3 text-xs sm:text-sm"
+              className="whitespace-nowrap px-3.5 text-xs sm:text-sm rounded-2xl"
             >
               {savedFeedback ? "Saved" : "Save"}
             </Button>
@@ -199,7 +199,7 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
                 disabled={!scene}
                 aria-expanded={isOpen}
                 aria-label="More download formats"
-                className="px-2.5 shrink-0"
+                className="px-3 shrink-0 rounded-2xl"
               >
                 ▾
               </Button>

@@ -142,6 +142,7 @@ export function useQrGenerator({
         const toSave = {
           fg: style.fg,
           bg: style.bg,
+          eyeColor: style.eyeColor,
           transparentBg: style.transparentBg,
           moduleShape: style.moduleShape,
           eyeShape: style.eyeShape,
@@ -167,6 +168,7 @@ export function useQrGenerator({
           const toSave = {
             fg: next.fg,
             bg: next.bg,
+            eyeColor: next.eyeColor,
             transparentBg: next.transparentBg,
             moduleShape: next.moduleShape,
             eyeShape: next.eyeShape,

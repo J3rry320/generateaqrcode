@@ -13,7 +13,7 @@ export interface LevelOption {
 export const GENERATOR_LEVELS: LevelOption[] = [
   {
     value: "simple",
-    label: "Generate",
+    label: "Quick Create",
     icon: (p) => (
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} {...p}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -22,7 +22,7 @@ export const GENERATOR_LEVELS: LevelOption[] = [
   },
   {
     value: "customize",
-    label: "Customize",
+    label: "Style & Logo",
     icon: (p) => (
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} {...p}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -31,7 +31,7 @@ export const GENERATOR_LEVELS: LevelOption[] = [
   },
   {
     value: "studio",
-    label: "Pro Editor",
+    label: "Print Studio",
     icon: (p) => (
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} {...p}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
@@ -104,7 +104,7 @@ export const LevelSwitch: React.FC<LevelSwitchProps> = ({
     <div
       role="radiogroup"
       aria-label="Customization level"
-      className={`inline-flex items-center p-1 bg-surface-subtle border border-border rounded-xl ${className}`}
+      className={`grid grid-cols-3 sm:inline-flex items-center p-1 bg-surface border border-border rounded-full w-full sm:w-auto ${className}`}
     >
       {GENERATOR_LEVELS.map((opt, idx) => {
         const isSelected = level === opt.value;
@@ -120,10 +120,10 @@ export const LevelSwitch: React.FC<LevelSwitchProps> = ({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => handleSelect(opt.value)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer select-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring ${
               isSelected
-                ? "bg-surface text-fg font-semibold shadow-2xs border border-border"
-                : "text-muted hover:text-fg border border-transparent"
+                ? "bg-primary text-primary-fg font-semibold shadow-2xs"
+                : "text-muted hover:text-fg"
             }`}
           >
             <opt.icon className="w-3.5 h-3.5 shrink-0" />

@@ -120,6 +120,7 @@ export default async function LandingRoutePage({
             defaultLevel={defaultLevel}
             initialSection={initialSection}
             lockInitialType={true}
+            isDedicatedType={page.kind === "type"}
             hero={{
               breadcrumbs: [
                 { label: "Generator", href: "/" },
@@ -128,6 +129,7 @@ export default async function LandingRoutePage({
               title: page.h1,
               lede: page.lede,
               showValueStrip: true,
+              accentKind: page.kind,
             }}
           />
         </section>
@@ -137,37 +139,36 @@ export default async function LandingRoutePage({
 
         {/* Related Guides & FAQs */}
         {(relatedGuideObjects.length > 0 || page.faqs.length > 0) && (
-          <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-border flex flex-col gap-10">
+          <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border flex flex-col gap-12">
             {page.faqs.length > 0 && (
               <FaqList
                 faqs={page.faqs}
                 title={`${page.navLabel} QR Code FAQ`}
-                className="max-w-none"
               />
             )}
 
             {relatedGuideObjects.length > 0 && (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-base font-bold text-fg">Related Guides</h2>
+                  <h2 className="text-lg font-bold text-fg">Related Guides</h2>
                   <Link
                     href="/guides"
-                    className="text-xs font-semibold text-fg hover:underline underline-offset-2"
+                    className="text-xs sm:text-sm font-semibold text-fg hover:underline underline-offset-4"
                   >
                     All guides →
                   </Link>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {relatedGuideObjects.map((guide) => (
                     <Link
                       key={guide.slug}
                       href={`/guides/${guide.slug}`}
-                      className="p-4 rounded-xl border border-border bg-surface hover:border-fg transition-colors flex flex-col gap-1.5"
+                      className="group p-5 rounded-2xl border border-border bg-surface hover:border-fg/40 hover:shadow-sm transition-all flex flex-col gap-2"
                     >
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-subtle">
+                      <span className="text-[11px] font-medium text-subtle">
                         {guide.minutes} min read
                       </span>
-                      <h3 className="font-semibold text-xs text-fg">
+                      <h3 className="font-bold text-sm text-fg">
                         {guide.title}
                       </h3>
                       <p className="text-xs text-muted line-clamp-2 leading-relaxed">

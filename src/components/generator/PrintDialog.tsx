@@ -90,7 +90,7 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
 
         <div className="flex flex-col gap-1.5">
           <label className="font-medium text-fg">
-            Physical Width
+            Print width
           </label>
           <div className="grid grid-cols-2 gap-2">
             {PRESETS.map((p) => (
@@ -100,7 +100,7 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
                 onClick={() => setSizeCm(p.cm)}
                 className={`py-2 px-3 text-xs rounded-xl border transition-colors text-left cursor-pointer ${
                   sizeCm === p.cm
-                    ? "bg-primary text-primary-fg border-primary font-semibold shadow-xs"
+                    ? "border-primary bg-type-soft text-fg font-semibold ring-1 ring-primary"
                     : "border-border text-fg hover:bg-surface-hover"
                 }`}
               >

@@ -2,7 +2,14 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { ALL_TYPES, PRIMARY_TYPES, SECONDARY_TYPES } from "../types-meta";
 import { PRESETS } from "../StylePresets";
 import { GENERATOR_LEVELS, normalizeGeneratorLevel } from "../ModeSwitch";
-import { COLOR_PAIR_PRESETS } from "../CustomizeWorkspace";
+import { COLOR_PAIR_PRESETS, STARTER_THEMES } from "../CustomizeWorkspace";
+import {
+  getTypeAccent,
+  getLandingAccent,
+  QR_COLOR_CONFIG,
+  QR_FOREGROUND_SWATCHES,
+  QR_BACKGROUND_SWATCHES,
+} from "@/lib/accents";
 import { SITE } from "@/lib/site";
 import {
   SAMPLE_DATA,
@@ -70,10 +77,15 @@ describe("generator-units", () => {
     );
   });
 
-  it("provides 4 distinct style presets", () => {
-    expect(PRESETS.length).toBe(4);
+  it("provides 6 distinct style presets and valid starter themes", () => {
+    expect(PRESETS.length).toBe(6);
     const ids = PRESETS.map((p) => p.id);
-    expect(ids).toEqual(["classic", "rounded", "dots", "soft"]);
+    expect(ids).toEqual(["classic", "rounded", "dots", "soft", "diamond", "leaf"]);
+    expect(STARTER_THEMES.length).toBeGreaterThanOrEqual(4);
+    for (const theme of STARTER_THEMES) {
+      expect(theme.fg).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(theme.bg).toMatch(/^#[0-9a-f]{6}$/i);
+    }
   });
 
   it("produces valid non-empty sample payloads for all 9 QR types", () => {
@@ -169,5 +181,31 @@ describe("generator-units", () => {
     expect(SITE.creator.sponsorUrl).toBe(
       "https://codemedialabs.in/contact?type=sponsor"
     );
+  });
+
+  it("maps all 9 QR types and feature pages to unique solid light and dark color configs", () => {
+    const lightSolids = new Set<string>();
+    const darkSolids = new Set<string>();
+
+    for (const meta of ALL_TYPES) {
+      const theme = getTypeAccent(meta.type);
+      expect(QR_COLOR_CONFIG[theme.key]).toBeDefined();
+      expect(theme.light.solid).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(theme.dark.solid).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(theme.qrInk).toMatch(/^#[0-9a-f]{6}$/i);
+      lightSolids.add(theme.light.solid);
+      darkSolids.add(theme.dark.solid);
+      expect(getLandingAccent("type", meta.type).key).toBe(theme.key);
+    }
+
+    expect(lightSolids.size).toBe(ALL_TYPES.length);
+    expect(darkSolids.size).toBe(ALL_TYPES.length);
+
+    const featureTheme = getLandingAccent("feature", "url");
+    expect(featureTheme.key).toBe("feature");
+    expect(lightSolids.has(featureTheme.light.solid)).toBe(false);
+    expect(darkSolids.has(featureTheme.dark.solid)).toBe(false);
+    expect(QR_FOREGROUND_SWATCHES.length).toBe(5);
+    expect(QR_BACKGROUND_SWATCHES.length).toBe(5);
   });
 });

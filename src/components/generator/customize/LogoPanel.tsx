@@ -1,5 +1,5 @@
 import React, { useRef, useId } from "react";
-import type { QrStyle, LogoShape } from "@/lib/qr/types";
+import type { QrStyle, LogoShape, LogoPadding } from "@/lib/qr/types";
 import { Segmented } from "@/components/ui/Segmented";
 import { Checkbox } from "@/components/ui/Checkbox";
 
@@ -40,6 +40,8 @@ export const LogoPanel: React.FC<LogoPanelProps> = ({
             scale: 0.22,
             shape: "square",
             excavate: true,
+            padding: "balanced",
+            plate: false,
           },
           ecc: "H",
         });
@@ -113,6 +115,23 @@ export const LogoPanel: React.FC<LogoPanelProps> = ({
           { value: "rounded", label: "Rounded" },
           { value: "circle", label: "Circle" },
         ]}
+      />
+
+      <Segmented<LogoPadding>
+        label="Spacing around logo"
+        value={logo.padding || "balanced"}
+        onChange={(padding) => onChange({ logo: { ...logo, padding } })}
+        options={[
+          { value: "compact", label: "Compact" },
+          { value: "balanced", label: "Balanced" },
+          { value: "generous", label: "Generous" },
+        ]}
+      />
+
+      <Checkbox
+        checked={Boolean(logo.plate)}
+        onChange={(plate) => onChange({ logo: { ...logo, plate } })}
+        label="Add clean backing plate behind logo"
       />
 
       {!compact && (
