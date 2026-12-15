@@ -34,15 +34,16 @@ export const LandingContent: React.FC<LandingContentProps> = ({ page }) => {
             id="how-to-steps-heading"
             className="text-2xl sm:text-3xl font-bold tracking-tight text-fg"
           >
-            {page.kind === "feature"
-              ? `How to create a ${page.h1
-                  .toLowerCase()
-                  .replace("generator", "")
-                  .replace(/\bqr code\b/g, "QR code")
-                  .replace(/\bsvg\b/g, "SVG")
-                  .replace(/\s+/g, " ")
-                  .trim()}`
-              : `How to create a ${page.navLabel} QR code`}
+            {page.stepsHeading ??
+              (page.kind === "feature"
+                ? `How to create a ${page.h1
+                    .toLowerCase()
+                    .replace("generator", "")
+                    .replace(/\bqr code\b/g, "QR code")
+                    .replace(/\bsvg\b/g, "SVG")
+                    .replace(/\s+/g, " ")
+                    .trim()}`
+                : `How to create a ${page.navLabel} QR code`)}
           </h2>
 
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">

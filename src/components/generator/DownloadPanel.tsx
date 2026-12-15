@@ -4,9 +4,13 @@ import React, { useState } from "react";
 import type { Scene } from "@/lib/qr/scene";
 import { Button } from "@/components/ui/Button";
 import { Menu } from "@/components/ui/Menu";
-import { renderSvg } from "@/lib/qr/render-svg";
-import { renderSceneToCanvas } from "@/lib/qr/render-canvas";
-import { exportSceneToPdf } from "@/lib/qr/pdf";
+import {
+  copyScenePngToClipboard,
+  downloadScenePdf,
+  downloadScenePng,
+  downloadSceneSvg,
+  downloadSceneWebp,
+} from "@/lib/qr/export-actions";
 import { PrintDialog } from "./PrintDialog";
 
 export interface DownloadPanelProps {
@@ -34,17 +38,6 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
 
   const isDisabled = !scene || !!downloading;
 
-  const downloadBlob = (blob: Blob, filename: string) => {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
-
   const handleSaveClick = () => {
     if (!scene) return;
     onSave?.();
@@ -56,9 +49,7 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
     if (!scene) return;
     setDownloading("png");
     try {
-      const { toBlob } = await renderSceneToCanvas(scene, { pixelSize });
-      const blob = await toBlob("image/png");
-      downloadBlob(blob, `${filenamePrefix}-${pixelSize}px.png`);
+      await downloadScenePng(scene, filenamePrefix, pixelSize);
       onAutoSave?.();
     } catch (err) {
       console.error(err);
@@ -71,9 +62,7 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
     if (!scene) return;
     setDownloading("svg");
     try {
-      const svgStr = renderSvg(scene, { xmlDeclaration: true });
-      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
-      downloadBlob(blob, `${filenamePrefix}-vector.svg`);
+      downloadSceneSvg(scene, filenamePrefix);
       onAutoSave?.();
     } catch (err) {
       console.error(err);
@@ -86,9 +75,7 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
     if (!scene) return;
     setDownloading("webp");
     try {
-      const { toBlob } = await renderSceneToCanvas(scene, { pixelSize });
-      const blob = await toBlob("image/webp", 0.95);
-      downloadBlob(blob, `${filenamePrefix}-${pixelSize}px.webp`);
+      await downloadSceneWebp(scene, filenamePrefix, pixelSize);
       onAutoSave?.();
     } catch (err) {
       console.error(err);
@@ -101,8 +88,7 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
     if (!scene) return;
     setDownloading("pdf");
     try {
-      const blob = await exportSceneToPdf(scene, { sizeMm: 50, cropMarks: false });
-      downloadBlob(blob, `${filenamePrefix}-vector.pdf`);
+      await downloadScenePdf(scene, filenamePrefix);
       onAutoSave?.();
     } catch (err) {
       console.error(err);
@@ -114,12 +100,8 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
   const handleCopyClipboard = async () => {
     if (!scene) return;
     try {
-      const { toBlob } = await renderSceneToCanvas(scene, { pixelSize: 1024 });
-      const blob = await toBlob("image/png");
-      if (typeof ClipboardItem !== "undefined" && navigator.clipboard) {
-        await navigator.clipboard.write([
-          new ClipboardItem({ "image/png": blob }),
-        ]);
+      const ok = await copyScenePngToClipboard(scene, 1024);
+      if (ok) {
         setCopied(true);
         onAutoSave?.();
         setTimeout(() => setCopied(false), 2500);
@@ -155,57 +137,65 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
   if (variant === "compact") {
     return (
       <div className={`flex flex-col gap-2 w-full ${className}`}>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
           <Button
             variant="primary"
             size="md"
             onClick={handleDownloadPng}
             disabled={isDisabled}
-            className="flex-1 min-w-[130px] whitespace-nowrap px-3.5 text-xs sm:text-sm rounded-2xl"
+            className="w-full sm:w-auto sm:flex-1 sm:min-w-[130px] whitespace-nowrap px-3.5 text-sm rounded-2xl"
           >
             {downloading === "png" ? "Exporting…" : "Download PNG"}
           </Button>
 
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={handleDownloadSvg}
-            disabled={isDisabled}
-            className="shrink-0 whitespace-nowrap px-3 text-xs sm:text-sm rounded-2xl"
+          <div
+            className={`grid ${
+              onSave ? "grid-cols-3" : "grid-cols-2"
+            } sm:flex items-center gap-2`}
           >
-            SVG
-          </Button>
-
-          {onSave && (
             <Button
-              variant="outline"
+              variant="secondary"
               size="md"
-              onClick={handleSaveClick}
-              disabled={!scene}
-              title="Save QR code to browser storage"
-              className="shrink-0 whitespace-nowrap px-3 text-xs sm:text-sm rounded-2xl"
+              onClick={handleDownloadSvg}
+              disabled={isDisabled}
+              className="w-full sm:w-auto shrink-0 whitespace-nowrap px-3 text-xs sm:text-sm rounded-2xl"
             >
-              {savedFeedback ? "Saved" : "Save"}
+              SVG
             </Button>
-          )}
 
-          <Menu
-            align="right"
-            trigger={({ isOpen, toggle }) => (
+            {onSave && (
               <Button
                 variant="outline"
                 size="md"
-                onClick={toggle}
+                onClick={handleSaveClick}
                 disabled={!scene}
-                aria-expanded={isOpen}
-                aria-label="More download formats"
-                className="px-3 shrink-0 rounded-2xl"
+                title="Save QR code to browser storage"
+                className="w-full sm:w-auto shrink-0 whitespace-nowrap px-3 text-xs sm:text-sm rounded-2xl"
               >
-                ▾
+                {savedFeedback ? "Saved" : "Save"}
               </Button>
             )}
-            items={moreMenuItems}
-          />
+
+            <Menu
+              align="right"
+              className="w-full sm:w-auto"
+              trigger={({ isOpen, toggle }) => (
+                <Button
+                  variant="outline"
+                  size="md"
+                  onClick={toggle}
+                  disabled={!scene}
+                  aria-expanded={isOpen}
+                  aria-label="More download formats"
+                  className="w-full sm:w-auto px-3 shrink-0 rounded-2xl text-xs sm:text-sm"
+                >
+                  <span className="sm:hidden">More</span>
+                  <span aria-hidden="true">▾</span>
+                </Button>
+              )}
+              items={moreMenuItems}
+            />
+          </div>
         </div>
 
         {scene && (
@@ -279,13 +269,13 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
         </Button>
       </div>
 
-      <div className="flex items-center justify-between p-2.5 rounded-xl bg-surface-subtle border border-border text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-surface-subtle border border-border text-xs">
         <div className="flex items-center gap-2">
           <span className="text-muted font-medium">Size:</span>
           <select
             value={pixelSize}
             onChange={(e) => setPixelSize(parseInt(e.target.value, 10))}
-            className="px-2 py-1 rounded-lg border border-border bg-surface text-fg text-xs font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-ring"
+            className="px-2 py-1 rounded-lg border border-border bg-surface text-fg text-base sm:text-xs font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-ring"
           >
             <option value={512}>512 px</option>
             <option value={1024}>1024 px</option>

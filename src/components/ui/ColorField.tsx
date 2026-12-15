@@ -53,18 +53,18 @@ export const ColorField: React.FC<ColorFieldProps> = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="#141414"
-          className="w-28 px-3 py-2 rounded-xl border border-border bg-surface text-sm font-mono text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring uppercase"
+          className="w-28 min-h-[42px] px-3 py-2 rounded-xl border border-border bg-surface text-base sm:text-sm font-mono text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring uppercase"
         />
 
         {/* Quick swatches */}
-        <div className="flex items-center gap-1.5 flex-wrap basis-full sm:basis-auto">
+        <div className="flex items-center gap-2 sm:gap-1.5 flex-wrap basis-full sm:basis-auto">
           {presets.slice(0, 5).map((preset) => (
             <button
               key={preset}
               type="button"
               onClick={() => onChange(preset)}
               style={{ backgroundColor: preset }}
-              className={`w-6 h-6 rounded-lg border transition-transform hover:scale-110 cursor-pointer ${
+              className={`w-8 h-8 sm:w-6 sm:h-6 rounded-lg border transition-transform hover:scale-110 cursor-pointer ${
                 value.toLowerCase() === preset.toLowerCase()
                   ? "ring-2 ring-ring border-white dark:border-black scale-105"
                   : "border-border"

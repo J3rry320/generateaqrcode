@@ -4,6 +4,7 @@ import { FaqList } from "@/components/content/FaqList";
 import { UseCaseShowcase } from "@/components/marketing/UseCaseShowcase";
 import { ArchitectureDiagram } from "@/components/marketing/ArchitectureDiagram";
 import { ToolsDirectory } from "@/components/marketing/ToolsDirectory";
+import { StudioSupportBanner } from "@/components/marketing/StudioSupportBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { homeFaqs } from "@/content/en/home";
 import {
@@ -15,12 +16,24 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Free QR Code Generator",
-  absoluteTitle: "Free QR Code Generator: No Ads, No Sign-up, 100% Private",
+  absoluteTitle: "Free QR Code Generator: No Sign-Up, No Expiration",
   description:
-    "Generate permanent static QR codes in your browser. URL, Wi-Fi, vCard, WhatsApp, Email, and SMS. 100% client-side: nothing uploaded, stored, or tracked.",
+    "Most 'free' QR sites hide trackers and lock codes behind paywalls. Generate permanent static QR codes straight in your browser—free SVG, PNG, and PDF, even offline.",
   path: "/",
   ogImage: SITE.ogDefaultPath,
-  ogImageAlt: `${SITE.name} — Free, private, static QR code generator`,
+  ogImageAlt: `${SITE.name} — Free QR code generator without sign-up or expiration`,
+  keywords: [
+    "free qr code generator",
+    "qr code generator without sign up",
+    "qr code generator no expiration",
+    "qr code generator with logo",
+    "qr code generator for business",
+    "wifi qr code generator",
+    "whatsapp qr code generator",
+    "qr code generator for print",
+    "static vs dynamic qr code",
+    "free svg qr code generator",
+  ],
 });
 
 export default function HomePage() {
@@ -36,9 +49,8 @@ export default function HomePage() {
             initialType="url"
             defaultLevel="simple"
             hero={{
-              title: "Free QR Code Generator",
-              lede: "Create permanent QR codes for links, Wi-Fi, contacts, and more right in your browser. No sign-up, no expiry, no ads.",
-              showValueStrip: true,
+              title: "The Free QR Code Generator That Actually Stays Free",
+              lede: "Print once, scan forever. While other “free” generators slip trackers into your links and lock them behind a paywall two weeks later, yours stays permanent, private in your browser with free SVG and PDF exports, and ready to run offline.",
             }}
           />
         </section>
@@ -57,9 +69,12 @@ export default function HomePage() {
           <FaqList
             faqs={homeFaqs}
             title="Common Questions"
-            description="Straight answers about expiry, privacy, commercial use, logos, and print formats."
+            description="Straight answers on how we avoid trial paywalls, scan trackers, and account walls—and how everything runs inside your browser, even offline."
           />
         </section>
+
+        {/* Studio & Independent Support Showcase */}
+        <StudioSupportBanner />
       </div>
     </>
   );

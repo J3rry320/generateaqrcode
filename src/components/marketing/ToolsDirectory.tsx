@@ -1,15 +1,17 @@
 import React from "react";
 import Link from "next/link";
 import { landingPages } from "@/content/en/landing-pages";
-import { guides } from "@/content/en/guides";
+import { guides, GUIDE_CATEGORY_LABELS } from "@/content/en/guides";
 import { ALL_TYPES } from "@/components/generator/types-meta";
 import { getTypeAccent, QR_COLOR_CONFIG } from "@/lib/accents";
 
 const FEATURED_GUIDE_SLUGS = [
   "static-vs-dynamic-qr-codes",
+  "qr-codes-for-business",
   "do-qr-codes-expire",
+  "qr-code-with-logo-best-practices",
   "qr-code-size-for-print",
-  "how-to-share-wifi-with-a-qr-code",
+  "svg-vs-png-for-qr-codes",
 ];
 
 const TYPE_ICON_MAP = new Map(ALL_TYPES.map((t) => [t.type, t.icon]));
@@ -17,9 +19,9 @@ const TYPE_ICON_MAP = new Map(ALL_TYPES.map((t) => [t.type, t.icon]));
 export const ToolsDirectory: React.FC = () => {
   const typePages = landingPages.filter((p) => p.kind === "type");
   const featurePages = landingPages.filter((p) => p.kind === "feature");
-  const featuredGuides = guides.filter((g) =>
-    FEATURED_GUIDE_SLUGS.includes(g.slug)
-  );
+  const featuredGuides = FEATURED_GUIDE_SLUGS.map((slug) =>
+    guides.find((g) => g.slug === slug)
+  ).filter((g): g is (typeof guides)[number] => Boolean(g));
 
   return (
     <section
@@ -80,20 +82,20 @@ export const ToolsDirectory: React.FC = () => {
           })}
         </div>
 
-        {/* Design & Print Export Tools Strip */}
+        {/* Business, Design, Logo & Print Export Tools Strip */}
         <div
           className={`p-5 sm:p-6 rounded-3xl border border-fuchsia-200 dark:border-fuchsia-800 flex flex-col gap-4 ${QR_COLOR_CONFIG.feature.surfaceSoft}`}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-fg">
-              Design, Logo &amp; Print-Ready Exports
+              Business, Logo, SVG &amp; Print-Ready Tools
             </h3>
             <span className="text-xs text-muted">
-              Free vector SVG, custom frames, and high-DPI print downloads
+              Free vector SVG, center logos, custom frames, and 300/600 DPI print exports
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {featurePages.map((page) => (
               <Link
                 key={page.slug}
@@ -120,7 +122,7 @@ export const ToolsDirectory: React.FC = () => {
         </div>
       </div>
 
-      {/* Essential Guides Strip */}
+      {/* Essential Guides — Compact Minimal Bento Grid */}
       <div className="flex flex-col gap-5 pt-8 border-t border-border-subtle">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div className="flex flex-col gap-1">
@@ -128,7 +130,7 @@ export const ToolsDirectory: React.FC = () => {
               Helpful QR &amp; Print Guides
             </h2>
             <p className="text-sm text-muted">
-              Plain-English references so every printed code scans on the first try.
+              Plain-English references on static vs. dynamic codes, business print, logos, and vector formats.
             </p>
           </div>
           <Link
@@ -139,29 +141,45 @@ export const ToolsDirectory: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {featuredGuides.map((guide) => (
-            <Link
-              key={guide.slug}
-              href={`/guides/${guide.slug}`}
-              className="group p-5 rounded-2xl bg-surface border border-border hover:border-fg/40 hover:shadow-sm transition-all flex flex-col justify-between gap-4"
-            >
-              <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-medium text-subtle">
-                  {guide.minutes} min read
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          {featuredGuides.map((guide, idx) => {
+            const isLead = idx < 2;
+            const categoryLabel = GUIDE_CATEGORY_LABELS[guide.category];
+
+            return (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className={`group rounded-2xl border border-border hover:border-fg/40 hover:shadow-sm transition-all flex flex-col justify-between gap-3 ${
+                  isLead
+                    ? "lg:col-span-6 p-5 bg-surface-subtle/60"
+                    : "lg:col-span-3 p-4 bg-surface"
+                }`}
+              >
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-subtle">
+                    <span className="font-semibold text-muted">
+                      {categoryLabel}
+                    </span>
+                    <span className="shrink-0">{guide.minutes} min read</span>
+                  </div>
+                  <h3
+                    className={`font-bold text-fg leading-snug ${
+                      isLead ? "text-base" : "text-sm"
+                    }`}
+                  >
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs text-muted leading-relaxed line-clamp-2">
+                    {guide.description}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-fg group-hover:underline underline-offset-4">
+                  Read guide →
                 </span>
-                <h3 className="text-sm font-bold text-fg leading-snug">
-                  {guide.title}
-                </h3>
-                <p className="text-xs text-muted leading-relaxed line-clamp-2">
-                  {guide.description}
-                </p>
-              </div>
-              <span className="text-xs font-semibold text-fg group-hover:underline underline-offset-4">
-                Read guide →
-              </span>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

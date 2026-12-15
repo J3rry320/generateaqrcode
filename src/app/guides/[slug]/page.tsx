@@ -85,7 +85,15 @@ export default async function GuideDetailPage({
   const primaryAccent = primaryTool
     ? getLandingAccent(primaryTool.kind, primaryTool.type)
     : null;
-  const moreGuides = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const curatedGuides = guide.relatedGuides
+    ? guide.relatedGuides
+        .map((relatedSlug) => guides.find((g) => g.slug === relatedSlug))
+        .filter((g): g is (typeof guides)[number] => Boolean(g && g.slug !== guide.slug))
+    : [];
+  const moreGuides =
+    curatedGuides.length > 0
+      ? curatedGuides.slice(0, 3)
+      : guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
 
   return (
     <>
@@ -129,7 +137,7 @@ export default async function GuideDetailPage({
                 <span>•</span>
                 <span>Updated {guide.updated}</span>
                 <span>•</span>
-                <span>By CodeMediaLabs</span>
+                <span>By {SITE.creator.name}</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-fg leading-tight text-balance">
@@ -306,15 +314,15 @@ export default async function GuideDetailPage({
 
                 <ul className="flex flex-col gap-1.5 text-xs text-fg">
                   <li className="flex items-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold">✓</span>
                     <span>Static &amp; never expires</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold">✓</span>
                     <span>Zero sign-up or watermarks</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold">✓</span>
                     <span>SVG, high-DPI PNG &amp; Print PDF</span>
                   </li>
                 </ul>

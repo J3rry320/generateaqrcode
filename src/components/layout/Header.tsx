@@ -60,7 +60,7 @@ export const Header: React.FC = () => {
         label: p.navLabel,
         icon: <span className={`w-2 h-2 rounded-full ${accent.dotBg}`} aria-hidden="true" />,
         href: `/${p.slug}`,
-        section: "Design & Print",
+        section: "Business & Print",
       };
     }),
   ];
@@ -77,7 +77,7 @@ export const Header: React.FC = () => {
       </a>
 
       <header className="sticky top-0 z-40 w-full border-b border-border bg-bg/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
           {/* Brand */}
           <Link
             href="/"
@@ -231,7 +231,7 @@ export const Header: React.FC = () => {
               <span className="px-2 text-[11px] font-semibold text-subtle">
                 QR Types
               </span>
-              <div className="grid grid-cols-3 gap-1.5 text-xs">
+              <div className="grid grid-cols-2 min-[400px]:grid-cols-3 gap-1.5 text-xs">
                 {typePages.map((p) => {
                   const accent = getLandingAccent(p.kind, p.type);
                   return (
@@ -239,10 +239,10 @@ export const Header: React.FC = () => {
                       key={p.slug}
                       href={`/${p.slug}`}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg font-medium flex items-center gap-1.5"
+                      className="min-h-[40px] px-2.5 py-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg font-medium flex items-center gap-1.5"
                     >
                       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${accent.dotBg}`} aria-hidden="true" />
-                      <span>{p.navLabel}</span>
+                      <span className="truncate">{p.navLabel}</span>
                     </Link>
                   );
                 })}
@@ -251,7 +251,7 @@ export const Header: React.FC = () => {
 
             <div className="flex flex-col gap-1.5 pt-2 border-t border-border-subtle">
               <span className="px-2 text-[11px] font-semibold text-subtle">
-                Design &amp; Print
+                Business &amp; Print
               </span>
               <div className="grid grid-cols-2 gap-1.5 text-xs">
                 {featurePages.map((p) => (
@@ -295,6 +295,13 @@ export const Header: React.FC = () => {
                 className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg"
               >
                 Privacy
+              </Link>
+              <Link
+                href="/terms"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-xl hover:bg-surface-subtle text-muted hover:text-fg"
+              >
+                Terms
               </Link>
             </div>
           </div>

@@ -1,16 +1,49 @@
-Adding your brand logo to the center of a QR code builds instant trust—people recognize who the code belongs to before they even point their camera. Done carelessly, though, a logo covers too many data modules and breaks scanning.
+Adding your brand logo to the center of a QR code builds instant trust—people recognize who the code belongs to before they even point their camera. Done carelessly, though, a logo covers too many data modules and leaves cameras struggling to focus.
+
+This guide explains how error correction makes logo QR codes possible, the exact sizing and padding rules to follow, and how to export sharp branded files for web and print.
 
 ## Why logos work inside QR codes
 
-QR codes use Reed-Solomon error correction, which stores redundant data across the grid. When you upload a logo in our [QR Code with Logo](/qr-code-with-logo) tool, the generator automatically switches to **Error Correction Level H (30% recovery)** so the scanner can mathematically reconstruct the modules hidden behind your mark.
+QR codes use **Reed-Solomon error correction**, which stores mathematical redundancy across the grid so a scanner can rebuild missing or obscured squares. There are four standard levels:
 
-## 4 rules for logo QR codes that scan every time
+| Error correction level | Recovery capacity | Best for |
+|---|---|---|
+| **Level L (Low)** | ~7% | Clean screens, very long text with no logo |
+| **Level M (Medium)** | ~15% | Everyday digital and indoor paper links |
+| **Level Q (Quartile)** | ~25% | Flyers, packaging, light wear |
+| **Level H (Maximum)** | ~30% | **QR codes with a center logo** or outdoor print |
 
-1. **Give the logo breathing room (padding)**: Modules crowded right up against the edge of an icon make it harder for cameras to separate the logo from the code. Keep clean padding around the logo—our Logo panel includes adjustable logo spacing so the mark sits comfortably inside a clear center zone.
-2. **Use a backing plate for complex marks**: Transparent PNG logos with thin strokes or dark outlines can blend into neighboring QR dots. Turning on a solid **backing plate** (white or matched to your background) creates crisp visual separation.
-3. **Keep logos compact**: Aim for **15% to 22%** of the total QR width. Larger logos eat into the 30% error-correction budget and leave no margin for print wear or camera glare.
-4. **Stay away from the three corner eyes**: Never cover the three large finder squares in the corners—those are how the camera locks onto orientation.
+When you upload an icon in the [QR code generator with logo](/qr-code-with-logo), the tool automatically switches to **Level H (30%)** and clears the modules sitting directly behind your mark so the scanner never tries to read edges of your logo as QR squares. Read [QR code error correction explained](/guides/qr-code-error-correction-explained) for the math behind it.
 
-## Choosing the right module shape with a logo
+## Safe logo size ratios
 
-Square and **Rounded** modules pair well with geometric tech logos, while **Dots** or **Leaf** modules in the [Custom QR Code Designer](/custom-qr-code-generator) complement hospitality, retail, and lifestyle brands. If you export as **SVG** via the [SVG Vector QR Code Generator](/svg-qr-code-generator), both your QR pattern and your crisp layout stay razor-sharp at any print size.
+Even with 30% recovery capacity, you never want a logo to consume the full 30%. You need headroom for real-world glare, curved packaging, ink spread, and older phone cameras.
+
+| Logo width (% of QR width) | Scan reliability | Recommendation |
+|---|---|---|
+| **15% – 20%** | Fast, reliable on all phones | Ideal for business cards, menus, and small stickers |
+| **21% – 24%** | Good with high contrast & short links | Works well on flyers, signs, and screens |
+| **25% – 30%** | Tight margin—sensitive to glare or folds | Avoid for print; test heavily if used |
+| **Over 30%** | Frequently fails | Shrink the logo or remove it |
+
+## 5 rules for logo QR codes that scan every time
+
+1. **Use an icon or monogram, not a wide wordmark**: Square or circular brand marks fit naturally in the center excavation. Wide rectangular text logos either shrink until unreadable or span across too many data columns.
+2. **Add clean center padding (logo spacing)**: Modules pressed tightly against the edge of an icon confuse camera decoders. Use the logo spacing control so a crisp empty cushion frames your mark.
+3. **Turn on a solid backing plate for transparent marks**: Transparent PNG or SVG icons with thin strokes or dark outlines can visually blend into adjacent QR dots. A solid **backing plate** matched to your background color keeps the mark cleanly separated.
+4. **Keep the payload short**: Longer URLs create denser grids with smaller modules, making center logos feel crowded. Strip tracking clutter or point to a short link on your own domain.
+5. **Never touch the three corner eyes**: The three large finder squares in the top-left, top-right, and bottom-left corners tell the camera how the code is oriented—always leave them completely clear.
+
+## Pairing logos with custom shapes, colors, and frames
+
+- **Module shapes**: Clean **Square** or **Rounded** modules complement geometric tech and corporate logos; **Dots** or **Leaf** styles in the [Custom QR Code Designer](/custom-qr-code-generator) pair well with cafes, studios, and lifestyle brands.
+- **Color contrast**: Keep dark modules on a light background with at least a **4.0:1** contrast ratio—even if your logo uses a bright accent color. See our [QR code color contrast guide](/guides/qr-code-contrast-and-scannability).
+- **Frames**: Combine your center logo with a concise bottom label like `SCAN FOR MENU` or `VISIT SITE` so visitors know both *who* the code belongs to and *why* to scan it.
+
+## Exporting branded QR codes without watermarks or uploads
+
+Your company logo stays completely private: GenerateAQRCode reads your PNG, JPG, SVG, or WebP file strictly in browser memory with zero server uploads and no sign-up. Before you download, watch for the green **Verified scannable** badge—our browser decoder reads your styled QR image live to confirm it decodes cleanly.
+
+For print runs, packaging, or design files in Figma and Illustrator, export **SVG** via the [free SVG QR code generator](/svg-qr-code-generator) or a **Vector PDF** in the [QR code generator for print](/print-qr-code-generator).
+
+Ready to brand your code? Open the [QR code generator with logo](/qr-code-with-logo) and create a permanent logo QR code in seconds.

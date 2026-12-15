@@ -8,19 +8,19 @@ export const landingPages: LandingPage[] = [
     type: "url",
     navLabel: "URL",
     cardBlurb: "Turn any website link into a QR code that never expires.",
-    title: "Free URL QR Code Generator: Link to Any Website",
+    title: "Free URL QR Code Generator: No Sign-Up, No Expiration",
     description:
-      "Create a free QR code for any website link. Generated in your browser, no sign-up, no tracking. Static codes never expire. Download SVG, PNG, WebP or PDF.",
+      "Create a free QR code for any website link without sign-up or expiration. Generated in your browser with zero tracking. Download SVG, PNG, WebP, or PDF.",
     h1: "URL QR code generator",
-    lede: "Paste a link and get a QR code that opens it on any phone. Free, private and permanent: the link is written straight into the code, with no redirect in between.",
+    lede: "Paste a link and get a permanent QR code that opens it on any phone. Free, without sign-up, and with no expiration, because the link is written straight into the code.",
     keywords: [
       "url qr code generator",
       "website qr code",
       "link to qr code",
       "qr code for website",
-      "free qr code generator no sign up",
+      "qr code generator without sign up",
+      "qr code generator no expiration",
       "static qr code",
-      "qr code that never expires",
       "convert link to qr code",
     ],
     steps: [
@@ -108,8 +108,8 @@ export const landingPages: LandingPage[] = [
         a: "Usually not. The camera app on iPhones and most Android phones reads QR codes directly. Google Lens also works. Our guide on [how to scan a QR code](/guides/how-to-scan-a-qr-code) covers every device.",
       },
     ],
-    relatedGuides: ["static-vs-dynamic-qr-codes", "do-qr-codes-expire", "qr-code-size-for-print"],
-    updated: "2026-10-05",
+    relatedGuides: ["static-vs-dynamic-qr-codes", "do-qr-codes-expire", "qr-code-for-restaurant-menus"],
+    updated: "2026-12-13",
   },
   {
     slug: "text-qr-code-generator",
@@ -313,8 +313,8 @@ export const landingPages: LandingPage[] = [
         a: "Not on its own. The address is stored in the code itself, so there's nothing to expire. It only stops being useful if you close that email account.",
       },
     ],
-    relatedGuides: ["qr-code-design-best-practices", "do-qr-codes-expire", "how-to-scan-a-qr-code"],
-    updated: "2026-10-05",
+    relatedGuides: ["email-sms-and-phone-qr-codes", "qr-code-design-best-practices", "do-qr-codes-expire"],
+    updated: "2026-12-13",
   },
   {
     slug: "phone-qr-code-generator",
@@ -359,8 +359,8 @@ export const landingPages: LandingPage[] = [
       { q: "Does the phone QR code expire?", a: "No, never. The phone number is embedded directly into the code without intermediate servers." },
       { q: "Is my phone number stored or recorded?", a: "Never. The QR code is drawn directly in your browser. We have no servers, no databases, and no trackers." },
     ],
-    relatedGuides: ["how-to-scan-a-qr-code", "qr-code-size-for-print", "do-qr-codes-expire"],
-    updated: "2026-10-05",
+    relatedGuides: ["email-sms-and-phone-qr-codes", "qr-code-size-for-print", "do-qr-codes-expire"],
+    updated: "2026-12-13",
   },
   {
     slug: "sms-qr-code-generator",
@@ -397,8 +397,8 @@ export const landingPages: LandingPage[] = [
       { q: "Does this require an internet connection to scan?", a: "No. Reading the QR code and opening the SMS app is entirely offline on the user's phone." },
       { q: "Are SMS messages free?", a: "Standard carrier SMS rates apply to the person sending the message, depending on their mobile plan." },
     ],
-    relatedGuides: ["how-to-scan-a-qr-code", "static-vs-dynamic-qr-codes"],
-    updated: "2026-10-05",
+    relatedGuides: ["email-sms-and-phone-qr-codes", "how-to-scan-a-qr-code", "static-vs-dynamic-qr-codes"],
+    updated: "2026-12-13",
   },
   {
     slug: "wifi-qr-code-generator",
@@ -406,44 +406,96 @@ export const landingPages: LandingPage[] = [
     type: "wifi",
     navLabel: "Wi-Fi",
     cardBlurb: "Connect guests to Wi-Fi instantly without typing long passwords.",
-    title: "Free Wi-Fi QR Code Generator: Instant Network Connect",
-    description: "Create a private Wi-Fi QR code for guests and customers. Connect instantly without typing passwords. 100% in-browser, no data saved or uploaded.",
+    title: "Free Wi-Fi QR Code Generator: No Sign-Up, 100% Private",
+    description:
+      "Create a permanent Wi-Fi QR code for guests, cafes, and offices without sign-up. Passwords stay in your browser—never uploaded. Export SVG, PNG, or PDF.",
     h1: "Wi-Fi QR code generator",
-    lede: "Help guests join your wireless network in seconds. Point your camera, tap 'Join', and connect. Passwords stay private in your browser.",
-    keywords: ["wifi qr code generator", "qr code for wifi", "wifi password qr code", "connect to wifi qr", "guest wifi qr code"],
+    lede: "Help guests join your wireless network in one camera scan with no sign-up, no expiration, and your Wi-Fi password never leaving your browser.",
+    keywords: [
+      "wifi qr code generator",
+      "wi-fi qr code generator",
+      "qr code for wifi",
+      "wifi password qr code",
+      "guest wifi qr code",
+      "free wifi qr code without sign up",
+    ],
     steps: [
-      { name: "Enter Wi-Fi details", text: "Type your Network Name (SSID), select security type (WPA/WPA2/WPA3, WEP, or Open), and enter the password." },
-      { name: "Design your sign", text: "Add a 'Connect to Wi-Fi' frame and choose high-contrast colors." },
-      { name: "Print and display", text: "Download print-quality PDF or PNG, frame it, and place on your counter or guest table." },
+      {
+        name: "Enter Wi-Fi details",
+        text: "Type your Network Name (SSID), pick the security type (WPA/WPA2/WPA3, WEP, or Open), and enter your password.",
+      },
+      {
+        name: "Add a clear sign label",
+        text: "Optionally switch to Style & Logo to add a 'Scan for Wi-Fi' frame, brand colors, or your cafe or office logo.",
+      },
+      {
+        name: "Verify and print",
+        text: "Check the Verified scannable badge, then download a crisp SVG, 300/600 DPI PNG, or print-ready PDF.",
+      },
     ],
     sections: [
       {
-        heading: "Instant connection without typing complex passwords",
+        heading: "One-tap guest Wi-Fi on iPhone and Android",
         body: [
-          "Wi-Fi codes use the standard `WIFI:S:SSID;T:WPA;P:PASSWORD;;` syntax recognized by Apple iOS, Google Android, and modern operating systems. When scanned, a pop-up appears: 'Join Wi-Fi Network?'. One tap connects the phone automatically.",
-          "No more repeating complicated 16-character passwords with special symbols to every visiting customer or dinner guest.",
+          "A Wi-Fi QR code uses the standard `WIFI:T:WPA;S:SSID;P:PASSWORD;;` payload supported natively by Apple iOS and Android camera apps. When a visitor points their camera at the printed code, a prompt asks to join your network—no typing 16-character passwords or confusing zeros with the letter O.",
+          "Our generator automatically escapes special characters like semicolons, colons, quotes, and backslashes in your network name or password so phones read them cleanly on the first try. Read our step-by-step [Wi-Fi QR code sharing guide](/guides/how-to-share-wifi-with-a-qr-code) for device tips.",
+        ],
+      },
+      {
+        heading: "Best uses for cafes, Airbnbs, offices, and homes",
+        body: [
+          "Printed Wi-Fi QR signs save staff and hosts from repeating passwords every day while keeping onboarding smooth:",
+        ],
+        list: [
+          "**Cafes and restaurants**: Print on table tents alongside your [restaurant menu QR code](/guides/qr-code-for-restaurant-menus).",
+          "**Airbnb and vacation rentals**: Frame by the front door or nightstand so guests connect as soon as they arrive.",
+          "**Offices and meeting rooms**: Display a dedicated Guest SSID inside conference rooms without exposing your internal LAN.",
+          "**Home guest rooms**: Put a small laminated card on the desk or fridge for visiting family and friends.",
         ],
       },
       {
         heading: "Your Wi-Fi password never leaves your device",
         body: [
-          "Many online QR tools transmit your sensitive Wi-Fi credentials to their servers. **GenerateAQRCode.online does not.** The entire encoding happens in your browser's memory using JavaScript.",
-          "You can even turn off your internet connection, generate the code, and print it — it will work seamlessly.",
+          "Many online QR sites send your router SSID and password to a remote server to render the image. **GenerateAQRCode.online runs 100% client-side.** Encoding happens in your browser memory with zero uploads, zero cookies, and zero analytics. You can even disconnect from the internet after loading the page and generate your Wi-Fi QR code completely offline.",
+          "Because the code is static, it has **no expiration date** and no scan limit. It keeps working for years—until you intentionally change your router password. Learn more in [private client-side QR generation](/guides/client-side-qr-code-privacy).",
         ],
       },
     ],
     tips: [
-      "Wi-Fi network names (SSID) are case-sensitive. Check capital letters carefully.",
-      "For guest spaces, set up a dedicated Guest Wi-Fi network rather than sharing your primary network.",
-      "Print at least 4 cm wide so phones can scan comfortably from table height.",
+      "Wi-Fi network names (SSID) and passwords are case-sensitive—copy them directly from a connected phone to avoid typos.",
+      "Set up a separate Guest Wi-Fi network on your router before displaying a code in public areas like cafes or lobbies.",
+      "Print the code at least 3.5 to 4 cm wide so guests can scan comfortably from table height.",
+      "Use WPA2/WPA3 transition mode on your router if older guest devices struggle to join a WPA3-only network.",
+      "Write the network name in small text under the frame so visitors know which SSID they are joining.",
     ],
     faqs: [
-      { q: "Is my Wi-Fi password safe?", a: "Yes. The code is generated 100% client-side in your browser. Nothing is ever sent to any server or recorded anywhere." },
-      { q: "Can anyone read the password from the code?", a: "Yes, anyone who scans the code can view the plain text password. Only display Wi-Fi QR codes intended for guests you trust." },
-      { q: "Does it work with hidden SSIDs?", a: "Yes. Check the 'Hidden network' box so devices know to probe for the hidden network name." },
+      {
+        q: "Is my Wi-Fi password uploaded or stored anywhere?",
+        a: "Never. Your network name and password are encoded directly inside your browser using JavaScript. Nothing is transmitted to any server, and you can verify zero network requests on our [how it works](/how-it-works) page.",
+      },
+      {
+        q: "Does a Wi-Fi QR code ever expire?",
+        a: "No. Static Wi-Fi QR codes have no expiration date or scan limit. A printed code only stops connecting if you rename your network or change the Wi-Fi password later.",
+      },
+      {
+        q: "Does it work with WPA3 and hidden networks?",
+        a: "Yes. Choose the WPA/WPA2/WPA3 option for modern routers, and check the 'Hidden network' box if your router does not broadcast its SSID.",
+      },
+      {
+        q: "Do guests need a special app on iPhone or Android?",
+        a: "No. Modern iPhones (iOS 11+) and Android phones read Wi-Fi QR codes directly from the built-in Camera app or Google Lens.",
+      },
+      {
+        q: "Can anyone who scans the code see my password?",
+        a: "Yes—QR codes encode text rather than encrypting it. Treat a printed Wi-Fi QR code like a written password and use a separate guest network for visitors.",
+      },
     ],
-    relatedGuides: ["how-to-share-wifi-with-a-qr-code", "are-qr-codes-safe", "qr-code-size-for-print"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "how-to-share-wifi-with-a-qr-code",
+      "client-side-qr-code-privacy",
+      "qr-code-size-for-print",
+    ],
+    updated: "2026-12-13",
   },
   {
     slug: "vcard-qr-code-generator",
@@ -466,7 +518,7 @@ export const landingPages: LandingPage[] = [
         heading: "Why vCard QR codes beat paper business cards",
         body: [
           "Over 88% of paper business cards get lost or thrown away within a week. A vCard QR code eliminates manual data entry. When someone scans your card, their iPhone or Android contacts app opens with your full profile populated: full name, mobile, office direct, email, website, and office address.",
-          "With one tap of 'Create New Contact', you are permanently stored in their phone.",
+          "With one tap of 'Create New Contact', you are permanently stored in their phone—even offline inside a conference hall.",
         ],
       },
     ],
@@ -480,8 +532,12 @@ export const landingPages: LandingPage[] = [
       { q: "Do my contact details get saved in your database?", a: "No. The code is created inside your browser. No contact info is ever sent across the wire." },
       { q: "Can I update my phone number later?", a: "Static vCard codes encode details directly. To update, you generate a new code. If you prefer dynamic updates, link to a bio webpage instead." },
     ],
-    relatedGuides: ["qr-code-size-for-print", "qr-code-design-best-practices", "static-vs-dynamic-qr-codes"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "how-to-create-a-vcard-qr-code",
+      "qr-codes-for-business",
+      "qr-code-size-for-print",
+    ],
+    updated: "2026-12-13",
   },
   {
     slug: "whatsapp-qr-code-generator",
@@ -489,37 +545,96 @@ export const landingPages: LandingPage[] = [
     type: "whatsapp",
     navLabel: "WhatsApp",
     cardBlurb: "Direct WhatsApp chat links with optional pre-filled greeting message.",
-    title: "WhatsApp QR Code Generator: Direct Chat Link",
-    description: "Create a free WhatsApp QR code with pre-filled message. Opens direct WhatsApp chat without saving contacts. 100% private in-browser generator.",
+    title: "Free WhatsApp QR Code Generator: Direct Chat Link",
+    description:
+      "Create a free WhatsApp QR code with a pre-filled message—no sign-up and no expiration. Works with WhatsApp and WhatsApp Business. Export SVG, PNG, or PDF.",
     h1: "WhatsApp QR code generator",
-    lede: "Let customers message your WhatsApp or WhatsApp Business instantly with a pre-filled greeting. No middleman and no expiration.",
-    keywords: ["whatsapp qr code generator", "qr code for whatsapp", "whatsapp chat qr", "whatsapp business qr code"],
+    lede: "Let customers start a WhatsApp or WhatsApp Business chat in one scan with a pre-filled message, free, without sign-up, and with no expiration.",
+    keywords: [
+      "whatsapp qr code generator",
+      "free whatsapp qr code generator",
+      "qr code for whatsapp",
+      "whatsapp chat qr code",
+      "whatsapp business qr code",
+      "wa.me qr code",
+    ],
     steps: [
-      { name: "Enter WhatsApp number", text: "Include your international country code without spaces or symbols (e.g. 919876543210 for India)." },
-      { name: "Add pre-filled message", text: "Optionally specify a message like 'Hi! I saw your catalog and want to know more'." },
-      { name: "Download & share", text: "Export in PNG, SVG or WebP format for print flyers, product tags, or your storefront." },
+      {
+        name: "Enter your WhatsApp number",
+        text: "Type your phone number with international country code—digits only, no '+', spaces, or leading zeros (for example, 14155550199 or 919876543210).",
+      },
+      {
+        name: "Add a pre-filled greeting",
+        text: "Write a short starter message such as 'Hi! I saw your storefront sign and have a quick question' so customers only tap Send.",
+      },
+      {
+        name: "Customize and download",
+        text: "Add a 'Scan to Chat' frame or your logo, check the Verified scannable badge, and download SVG, high-DPI PNG, or print PDF.",
+      },
     ],
     sections: [
       {
-        heading: "Start conversations without saving contact numbers",
+        heading: "Start WhatsApp chats without saving a phone number",
         body: [
-          "Normally, messaging someone on WhatsApp requires saving their number to phone contacts first. A WhatsApp QR code bypasses this friction using official `wa.me` links. The user scans the code and WhatsApp immediately launches a chat window with your business.",
-          "It is the single most effective conversion tool for retail stores, restaurants, services, and online sellers in India, Latin America, and Europe.",
+          "Asking a customer to manually type a 10-digit phone number, save it to their contacts, and then find it in WhatsApp kills conversions. A WhatsApp QR code uses the official `https://wa.me/<number>` link format so one camera scan opens a direct chat thread with your account immediately.",
+          "It works identically with personal WhatsApp and **WhatsApp Business** on iPhone, Android, and WhatsApp Web—making it a go-to channel for storefronts, restaurants, clinics, real estate signs, and product support cards.",
+        ],
+      },
+      {
+        heading: "Use pre-filled messages to qualify and attribute leads",
+        body: [
+          "Adding a short pre-filled message removes blank-box friction and doubles as privacy-friendly attribution without any third-party tracking server:",
+        ],
+        list: [
+          "**Shop windows & walk-ins**: \"Hi! I'm outside your store and would like to check availability.\"",
+          "**Product packaging & manuals**: \"Hi! I need setup help with Order / Model X.\"",
+          "**Flyers & local ads**: Mention the neighborhood or offer name in the greeting so your team knows which print run drove the inquiry.",
+          "**Table tents & bookings**: \"Hi! I'd like to reserve a table for tonight.\"",
+        ],
+      },
+      {
+        heading: "Permanent static wa.me links with zero tracking",
+        body: [
+          "Every WhatsApp QR code generated here is **static** and created 100% in your browser. Your phone number and pre-filled message are encoded directly into the QR squares—never routed through a middleman shortener that expires after a 14-day trial.",
+          "Read our complete [WhatsApp QR code for business guide](/guides/whatsapp-qr-code-for-business) for formatting rules, message templates, and storefront sizing.",
         ],
       },
     ],
     tips: [
-      "Never put a leading '0' or '+' in the WhatsApp number field.",
-      "Craft a warm greeting message so customers only have to hit Send.",
-      "Use our 'Scan to Chat' text frame for maximum visual clarity.",
+      "Always include your international country code and omit '+', dashes, spaces, or a leading '0'.",
+      "Keep pre-filled greetings under 120 characters so the QR pattern stays clean and fast to scan.",
+      "Add a clear bottom label like 'CHAT ON WHATSAPP' using the [text frame tool](/qr-code-with-text).",
+      "Download vector SVG or print PDF for shop windows, packaging inserts, and stickers.",
+      "Scan your finished code on a second phone to confirm the exact chat thread opens before printing.",
     ],
     faqs: [
-      { q: "Does this work for WhatsApp Business?", a: "Yes, it works identically for personal WhatsApp and WhatsApp Business accounts." },
-      { q: "Can you see my customer chat logs?", a: "No. The QR code directly launches the official WhatsApp application on the user's phone. We never intercept or route anything." },
-      { q: "Does the WhatsApp link expire?", a: "No. Static links never expire as long as your phone number remains active on WhatsApp." },
+      {
+        q: "Does this WhatsApp QR code generator work for WhatsApp Business?",
+        a: "Yes. Official `wa.me` links open both personal WhatsApp and WhatsApp Business accounts identically on iOS and Android.",
+      },
+      {
+        q: "Does my WhatsApp QR code ever expire?",
+        a: "No. There is no expiration date and no scan cap. Because the `wa.me` link is encoded directly inside the static QR code, it works as long as your number stays active on WhatsApp.",
+      },
+      {
+        q: "Do you store my phone number or see customer chats?",
+        a: "Never. Everything is generated locally in your browser without sign-up, and scans open the official WhatsApp app directly—nothing routes through our servers.",
+      },
+      {
+        q: "Why did my WhatsApp link say the phone number isn't on WhatsApp?",
+        a: "This usually happens when the international country code is missing or a leading local trunk '0' was left in. Use digits only, starting with your country code (for example `44` for UK, `1` for US/Canada, `91` for India).",
+      },
+      {
+        q: "Can I add my business logo to a WhatsApp QR code?",
+        a: "Yes. Switch to Style & Logo or open the [QR code generator with logo](/qr-code-with-logo) to place your brand mark in the center with automatic Level H error protection.",
+      },
     ],
-    relatedGuides: ["how-to-scan-a-qr-code", "qr-code-design-best-practices"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "whatsapp-qr-code-for-business",
+      "qr-code-call-to-action-frames",
+      "qr-code-size-for-print",
+    ],
+    updated: "2026-12-13",
   },
   {
     slug: "calendar-event-qr-code-generator",
@@ -556,53 +671,220 @@ export const landingPages: LandingPage[] = [
       { q: "Can I create all-day events?", a: "Yes. Toggle the 'All-day event' option when setting up your dates." },
       { q: "Are event details sent to a cloud server?", a: "No. Event formatting happens locally in your browser with zero data transmission." },
     ],
-    relatedGuides: ["how-to-scan-a-qr-code", "qr-code-size-for-print"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "qr-code-for-calendar-events",
+      "how-to-scan-a-qr-code",
+      "qr-code-size-for-print",
+    ],
+    updated: "2026-12-13",
+  },
+  // ───────────────────────────── Business, Design & Print pages ─────────────────────────────
+  {
+    slug: "qr-code-generator-for-business",
+    kind: "feature",
+    type: "url",
+    defaultLevel: "simple",
+    navLabel: "For Business",
+    cardBlurb: "Permanent commercial QR codes for menus, packaging, signage, and teams.",
+    title: "QR Code Generator for Business: Free, No Expiration",
+    description:
+      "Create permanent QR codes for business use—menus, packaging, signage, vCards, and WhatsApp. Without sign-up, no expiration, free SVG and print PDF.",
+    h1: "QR code generator for business",
+    stepsHeading: "How to create QR codes for your business",
+    lede: "Build permanent, watermark-free QR codes for menus, packaging, business cards, and storefronts without sign-up, monthly subscriptions, or expiration traps.",
+    keywords: [
+      "qr code generator for business",
+      "business qr code generator",
+      "commercial qr code generator",
+      "free business qr code",
+      "qr code generator no expiration",
+      "qr code generator without sign up",
+    ],
+    steps: [
+      {
+        name: "Pick your business QR format",
+        text: "Choose URL for menus and landing pages, vCard for team business cards, Wi-Fi for guest access, or WhatsApp for direct customer chat.",
+      },
+      {
+        name: "Match your brand identity",
+        text: "Upload your company logo (Error Correction Level H turns on automatically), set brand colors with live contrast checks, and add a call-to-action frame.",
+      },
+      {
+        name: "Export print-ready files",
+        text: "Verify the code scans in your browser, then download vector SVG, 300/600 DPI PNG, or a print-ready PDF with crop marks.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Why businesses switch to permanent static QR codes",
+        body: [
+          "Nothing hurts a brand faster than printing 5,000 product inserts, table tents, or business cards only to discover two weeks later that a 'free' QR tool locked your codes behind a monthly paywall. Every code generated on GenerateAQRCode.online is **static**—your destination is encoded directly into the pattern with **no expiration** and **unlimited scans**.",
+          "Want the flexibility to update a promotion or menu later without paying a QR middleman? Point your static code at a clean URL on your own domain (such as `yourbrand.com/menu` or `yourbrand.com/start`), and update or redirect that page whenever you like. See our [static vs. dynamic QR code guide](/guides/static-vs-dynamic-qr-codes) for the full playbook.",
+        ],
+      },
+      {
+        heading: "Where teams deploy QR codes every day",
+        body: [
+          "Switch between all 9 formats right inside the generator above to cover every customer and internal touchpoint:",
+        ],
+        list: [
+          "**Menus & retail signage**: Link straight to menus, lookbooks, or review pages with the [URL QR code generator](/url-qr-code-generator).",
+          "**Sales & networking**: Give every team member a scannable offline contact card via the [vCard QR code generator](/vcard-qr-code-generator).",
+          "**Customer support & orders**: Launch pre-filled chats from receipts and packaging with the [WhatsApp QR code generator](/whatsapp-qr-code-generator).",
+          "**Guest Wi-Fi**: Let cafe diners, hotel guests, and office visitors connect in one tap using the [Wi-Fi QR code generator](/wifi-qr-code-generator).",
+          "**Packaging & commercial print**: Export exact physical dimensions and crop marks with the [QR code generator for print](/print-qr-code-generator).",
+        ],
+      },
+      {
+        heading: "Brand styling with guaranteed commercial print quality",
+        body: [
+          "Generic black squares often get ignored. Place your company mark inside the code with our [QR code with logo](/qr-code-with-logo) controls, add crisp action banners like `SCAN FOR MENU` or `REGISTER WARRANTY`, and check WCAG contrast in real time so brand colors never break scans.",
+          "When your design is ready for designers or commercial print houses, download clean single-path **SVG vectors**, **300/600 DPI PNGs** with embedded physical dimensions, or **vector PDFs** with hairline printer crop marks—completely free with zero watermarks.",
+        ],
+      },
+      {
+        heading: "Privacy and IT compliance built in",
+        body: [
+          "Because GenerateAQRCode.online runs 100% inside your browser, staff contact lists, internal URLs, guest Wi-Fi passphrases, and unreleased brand logos never touch an external server. There are no accounts to manage, no cookies, and no third-party scan trackers monitoring your customers. Verify the architecture on our [how it works](/how-it-works) page.",
+        ],
+      },
+    ],
+    tips: [
+      "Point printed marketing codes at a clean page on your own domain so you can update offers later without reprinting.",
+      "Add simple UTM tags (like `?utm_source=packaging`) to measure campaign visits inside your own website analytics.",
+      "Always export vector SVG or PDF when sending artwork to a commercial print shop or packaging vendor.",
+      "Use matte finishes on menus, stickers, and table tents to prevent overhead lighting glare.",
+      "Print one physical proof at actual size and test it on both an iPhone and an Android phone before approving a bulk print run.",
+    ],
+    faqs: [
+      {
+        q: "Are these QR codes free for commercial and business use?",
+        a: "Yes. Every QR code you generate here is 100% free for commercial print, packaging, advertising, client work, and internal operations—with no license fees, watermarks, or attribution required.",
+      },
+      {
+        q: "Will our printed business QR codes ever expire?",
+        a: "No. Every code is static and encodes your data directly inside the pattern. There is no expiration date, no trial period, and no scan cap—even if you print a million copies.",
+      },
+      {
+        q: "Can we update where a printed business QR code points later?",
+        a: "Static QR patterns cannot change after printing, so the cleanest business practice is pointing the code at a stable URL on your own website (like `yourcompany.com/go`) and updating or redirecting that page on your own server whenever needed.",
+      },
+      {
+        q: "How can we track QR code scans without a dynamic subscription?",
+        a: "Append standard campaign parameters such as `?utm_source=flyer&utm_campaign=spring` to your own website link before generating the code, then view traffic directly in your existing analytics tool.",
+      },
+      {
+        q: "Do we need to create a company account or sign up?",
+        a: "No. Everything works immediately without sign-up, and you can use the Saved tab to bookmark brand styles or recent codes locally inside your browser.",
+      },
+      {
+        q: "Can we add our company logo and export vector files for print?",
+        a: "Yes. Upload an SVG, PNG, JPG, or WebP logo right in the Customize tab and export free vector SVG, 300/600 DPI PNG, or vector PDF with crop marks.",
+      },
+    ],
+    relatedGuides: [
+      "qr-codes-for-business",
+      "static-vs-dynamic-qr-codes",
+      "qr-code-size-for-print",
+    ],
+    updated: "2026-12-13",
   },
   {
     slug: "qr-code-with-logo",
     kind: "feature",
     type: "url",
     openPanel: "logo",
-    navLabel: "With logo",
+    navLabel: "With Logo",
     cardBlurb: "Add your company brand or icon to the center with automatic error protection.",
-    title: "QR Code Generator with Logo: Free, Private, Custom",
-    description: "Create a custom QR code with your logo in the center for free. Client-side, automatic error-correction boost, no watermark, no tracking. Export SVG/PNG/PDF.",
+    title: "QR Code Generator with Logo: Free, No Sign-Up",
+    description:
+      "Create a free QR code with your logo in the center—without sign-up, watermarks, or expiration. Automatic Level H error correction. Export SVG, PNG, or PDF.",
     h1: "QR code generator with logo",
-    lede: "Build brand trust by placing your logo or icon inside your QR code. Your image never uploads to any server, and error correction adjusts automatically.",
-    keywords: ["qr code with logo", "custom qr code with logo", "logo qr code generator free", "branded qr code"],
+    stepsHeading: "How to create a QR code with a logo",
+    lede: "Place your brand icon or logo inside any QR code without sign-up or watermarks. Your image stays in your browser and Level H error correction turns on automatically.",
+    keywords: [
+      "qr code generator with logo",
+      "qr code with logo",
+      "free qr code generator with logo",
+      "custom qr code with logo",
+      "branded qr code generator",
+    ],
     steps: [
-      { name: "Enter your link or content", text: "Paste your website address or choose any other QR type." },
-      { name: "Upload your logo", text: "Select your PNG, JPG, WebP, or SVG logo. It is rendered directly in your browser without uploading." },
-      { name: "Download branded code", text: "Check the scannability badge and export in high-resolution PNG, SVG, or print PDF." },
+      {
+        name: "Enter your link or content",
+        text: "Paste your website URL or switch to Wi-Fi, vCard, WhatsApp, or any other QR format.",
+      },
+      {
+        name: "Upload and tune your logo",
+        text: "Choose a PNG, JPG, WebP, or SVG logo from your device. Adjust logo size, center padding, and backing plate—Error Correction Level H enables automatically.",
+      },
+      {
+        name: "Verify scannability and download",
+        text: "Confirm the Verified scannable badge turns green, then export crisp SVG, high-DPI PNG, WebP, or print PDF.",
+      },
     ],
     sections: [
       {
-        heading: "How QR codes work with logos without breaking",
+        heading: "How QR codes with logos stay 100% scannable",
         body: [
-          "QR codes have built-in Reed-Solomon error correction that allows codes to be read even if up to 30% of the pattern is obscured or damaged. By excavating modules under your logo and automatically boosting error correction to Level H (Maximum), your code remains 100% readable.",
-          "Our generator tests the result in real time to ensure reliable scanning across all mobile cameras.",
+          "QR codes include built-in **Reed-Solomon error correction**, which stores mathematical redundancy across the grid so a camera can decode the pattern even when part of it is covered. As soon as you add a logo, our generator automatically upgrades to **Error Correction Level H (30% recovery)** and clears the modules behind your mark.",
+          "Before you download, our in-browser scanner actually decodes your styled image in real time—giving you a live **Verified scannable** confirmation rather than guessing whether the logo is too big.",
         ],
       },
       {
-        heading: "Your logo stays completely private",
+        heading: "Logo size, padding, and backing plate tips",
         body: [
-          "Most QR tools upload your logo file to their cloud storage. GenerateAQRCode reads your logo locally using browser memory (`FileReader`). It never touches our servers or third-party CDNs.",
+          "Small visual adjustments make the difference between an instant scan and a finicky camera:",
+        ],
+        list: [
+          "**Stay in the 15%–22% sweet spot**: Keeps your brand recognizable while leaving plenty of error-correction headroom for real-world print wear or glare.",
+          "**Turn on a backing plate for complex marks**: A clean solid backing plate stops transparent outlines or thin strokes from visually colliding with neighboring QR modules.",
+          "**Give the mark breathing room**: Use the logo spacing slider so surrounding squares don't crowd the edges of your icon.",
+          "**Never obscure the three corner eyes**: The three finder patterns stay clear automatically so cameras lock onto orientation immediately.",
+        ],
+      },
+      {
+        heading: "Your brand assets stay private and codes never expire",
+        body: [
+          "Most logo QR tools upload your brand files to cloud storage and require an account before downloading vector files. GenerateAQRCode reads your logo strictly in local browser memory (`FileReader`) with zero server uploads, zero watermarks, and **no expiration** on the finished static QR code. Dive deeper in our [QR code with logo best practices guide](/guides/qr-code-with-logo-best-practices).",
         ],
       },
     ],
     tips: [
-      "Use high-contrast logos with simple silhouettes for the cleanest look.",
-      "Keep logo size between 15% and 25% of the total QR width for best scanning speed.",
-      "Square or circular framed logos look the most polished.",
+      "Use a bold icon or monogram rather than a wide horizontal wordmark—square or circular marks stay legible at print sizes.",
+      "Keep logo width between 15% and 22% of the QR code so cameras focus quickly in dim lighting.",
+      "Enable a white or background-matched backing plate when uploading transparent PNG or SVG icons.",
+      "Export as SVG or Print PDF so both the QR pattern and crisp edges scale cleanly on packaging and signage.",
+      "Test the final code on two different phones at real print size before sending to press.",
     ],
     faqs: [
-      { q: "Does adding a logo make the QR code harder to scan?", a: "A properly sized logo with High (H) error correction scans instantly on modern phones. Our scan-health checker alerts you if the logo is too large." },
-      { q: "Is there any watermark added?", a: "Never. No watermarks, no branding, and no hidden ads." },
-      { q: "Which image formats can I upload?", a: "You can upload SVG, PNG, JPG, or WebP files up to 2 MB." },
+      {
+        q: "Does adding a logo make a QR code harder to scan?",
+        a: "Not when sized properly with Level H error correction. Keeping the logo around 15%–22% with clean padding scans instantaneously on modern iPhones and Android devices, and our built-in scan check verifies it live.",
+      },
+      {
+        q: "Is there any watermark or sign-up required?",
+        a: "Never. There are no watermarks, no accounts, no ads, and no expiration dates on your branded QR codes.",
+      },
+      {
+        q: "Which logo image formats are supported?",
+        a: "You can upload SVG, PNG, JPG, or WebP files (up to 2 MB). Transparent PNGs and clean SVGs usually give the sharpest result.",
+      },
+      {
+        q: "Does my logo stay embedded when I download SVG or PDF?",
+        a: "Yes. Your center logo, padding, and backing plate are preserved cleanly across SVG, PNG, WebP, and print-ready PDF exports.",
+      },
+      {
+        q: "Is my company logo uploaded to your servers?",
+        a: "No. Your logo file is read locally inside your browser and never leaves your device.",
+      },
     ],
-    relatedGuides: ["qr-code-error-correction-explained", "qr-code-design-best-practices"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "qr-code-with-logo-best-practices",
+      "qr-code-error-correction-explained",
+      "qr-code-design-best-practices",
+    ],
+    updated: "2026-12-13",
   },
   {
     slug: "qr-code-with-text",
@@ -610,12 +892,13 @@ export const landingPages: LandingPage[] = [
     type: "url",
     openPanel: "frame",
     preset: { frameBottom: "SCAN ME" },
-    navLabel: "With text",
+    navLabel: "With Text & Frame",
     cardBlurb: "Add 'Scan Me' frames or custom labels on top, bottom, and sides.",
     title: "QR Code with Text & 'Scan Me' Frame: Free Generator",
     description: "Create a QR code with custom text frames on top, bottom, or sides. Add 'Scan Me', instructions, or brand names. 100% free, private, no ads.",
     h1: "QR code with text and frame",
-    lede: "Boost scan rates by up to 80% with clear call-to-action text frames. Add independent text banners to top, bottom, left, or right sides.",
+    stepsHeading: "How to create a QR code with text and a frame",
+    lede: "Boost scan rates with clear call-to-action text frames. Add independent text banners to top, bottom, left, or right sides, free and without sign-up.",
     keywords: ["qr code with text", "qr code with scan me", "qr code frame generator", "custom text qr code"],
     steps: [
       { name: "Enter your destination", text: "Provide your URL, Wi-Fi, or contact data." },
@@ -627,21 +910,25 @@ export const landingPages: LandingPage[] = [
         heading: "Why call-to-action frames increase scans",
         body: [
           "A bare black-and-white QR code leaves people guessing what will happen if they scan it. Adding a simple frame like 'SCAN FOR MENU' or 'CONNECT TO WI-FI' gives users immediate clarity and confidence.",
-          "Our generator lets you add customizable frame banners on any of the four sides, with automatic 90-degree rotation for side text.",
+          "Our generator lets you add customizable frame banners on any of the four sides, with automatic 90-degree rotation for side text while keeping the quiet zone intact.",
         ],
       },
     ],
     tips: [
-      "Keep your call to action short: 2 to 4 words (e.g. 'SCAN FOR MENU', 'PAY HERE', 'GET APP').",
+      "Keep your call to action short: 2 to 4 words (e.g. 'SCAN FOR MENU', 'JOIN WI-FI', 'CHAT WITH US').",
       "Ensure high contrast between the frame banner background and text color.",
     ],
     faqs: [
       { q: "Can I put text on multiple sides?", a: "Yes. You can have independent text on top, bottom, left, and right borders simultaneously." },
-      { q: "Will the text stay sharp when scaled?", a: "Yes. Text is rendered as vector paths in SVG and PDF, remaining pin-sharp at any print size." },
+      { q: "Will the text stay sharp when scaled?", a: "Yes. Text is rendered crisply in vector SVG and PDF exports, remaining sharp at any print size." },
       { q: "Is this feature free?", a: "Yes, 100% free with no account required." },
     ],
-    relatedGuides: ["qr-code-design-best-practices", "qr-code-size-for-print"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "qr-code-call-to-action-frames",
+      "qr-code-design-best-practices",
+      "qr-code-size-for-print",
+    ],
+    updated: "2026-12-13",
   },
   {
     slug: "custom-qr-code-generator",
@@ -649,16 +936,17 @@ export const landingPages: LandingPage[] = [
     type: "url",
     openPanel: "colors",
     preset: { moduleShape: "rounded", eyeShape: "rounded", fg: "#1e3a8a" },
-    navLabel: "Custom design",
+    navLabel: "Custom Design",
     cardBlurb: "Custom colors, rounded modules, and eye styles to match your brand.",
     title: "Custom QR Code Generator: Colors, Shapes & Styles",
     description: "Design custom QR codes with brand colors, rounded corners, dots, and styled eyes. Free, private, client-side, with built-in contrast validation.",
     h1: "Custom QR code generator",
-    lede: "Make your QR code match your brand aesthetic. Customize foreground and background colors, choose rounded or dotted modules, and check contrast in real time.",
+    stepsHeading: "How to design a custom QR code",
+    lede: "Make your QR code match your brand aesthetic. Customize foreground, background, and corner eye colors, pick module shapes, and check contrast in real time.",
     keywords: ["custom qr code generator", "colored qr code", "rounded qr code", "design qr code", "brand qr code"],
     steps: [
       { name: "Fill in content", text: "Enter your link, Wi-Fi credentials, or contact card." },
-      { name: "Customize styles", text: "Select custom color palettes, round corners, and adjust quiet zone margins." },
+      { name: "Customize styles", text: "Select custom color palettes, module and corner eye shapes, and quiet zone margins." },
       { name: "Check scan health", text: "Verify color contrast score and live scanner readability before downloading." },
     ],
     sections: [
@@ -676,87 +964,213 @@ export const landingPages: LandingPage[] = [
     ],
     faqs: [
       { q: "Can I save my custom color palette?", a: "Yes! You can toggle 'Remember my style on this device' to keep your brand colors saved in your browser." },
-      { q: "Do rounded modules scan as well as square ones?", a: "Yes. Our rounded modules are mathematically calculated to preserve the center-point sampling area that camera decoders use." },
+      { q: "Do rounded modules scan as well as square ones?", a: "Yes. Our rounded, dot, diamond, and leaf modules are calculated to preserve the center-point sampling area that camera decoders use." },
       { q: "Can I use transparent backgrounds?", a: "Yes. Toggle 'Transparent background' for seamless placement over existing graphics." },
     ],
-    relatedGuides: ["qr-code-design-best-practices", "qr-code-error-correction-explained"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "qr-code-contrast-and-scannability",
+      "qr-code-shapes-dots-and-corner-eyes",
+      "qr-code-design-best-practices",
+    ],
+    updated: "2026-12-13",
   },
   {
     slug: "svg-qr-code-generator",
     kind: "feature",
     type: "url",
     openPanel: "advanced",
-    navLabel: "SVG / vector",
-    cardBlurb: "Infinite resolution vector SVG export for designers and print shops.",
-    title: "SVG QR Code Generator: Free Vector QR Codes",
-    description: "Export clean, scalable vector SVG QR codes. Infinitely sharp for billboards, brochures, and laser engraving. Free, private, no registration required.",
-    h1: "SVG QR code generator",
-    lede: "Generate lightweight, mathematically precise vector SVG QR codes. Scale from a business card to a highway billboard without losing a single pixel of sharpness.",
-    keywords: ["svg qr code generator", "vector qr code", "qr code vector free", "scalable qr code", "qr code eps svg"],
+    navLabel: "Free SVG / Vector",
+    cardBlurb: "Infinite-resolution vector SVG export for Figma, Illustrator, web, and print.",
+    title: "Free SVG QR Code Generator: Vector Export, No Sign-Up",
+    description:
+      "Generate clean, scalable vector SVG QR codes for free without sign-up or expiration. Ready for Figma, Illustrator, Canva, web, and large-format print.",
+    h1: "Free SVG QR code generator",
+    stepsHeading: "How to create a free SVG QR code",
+    lede: "Download lightweight, mathematically sharp vector SVG QR codes without sign-up, paywalls, or expiration, ready for Figma, Illustrator, Canva, and large-format signage.",
+    keywords: [
+      "free svg qr code generator",
+      "svg qr code generator",
+      "vector qr code generator free",
+      "qr code svg download",
+      "scalable vector qr code",
+      "qr code generator without sign up",
+    ],
     steps: [
-      { name: "Input information", text: "Type your URL, text, or Wi-Fi information." },
-      { name: "Refine vector styling", text: "Adjust quiet zones, corners, and color settings." },
-      { name: "Download SVG", text: "Download a clean standalone .svg file ready for Figma, Illustrator, or web embedding." },
+      {
+        name: "Enter your QR content",
+        text: "Paste a URL or switch to Wi-Fi, vCard, WhatsApp, or any of the 9 static QR formats.",
+      },
+      {
+        name: "Customize vector geometry",
+        text: "Pick Square, Rounded, Dots, Diamond, or Leaf modules, set custom colors or a logo, and adjust your quiet zone margin.",
+      },
+      {
+        name: "Download clean SVG",
+        text: "Verify scannability in-browser and click Download SVG for a standalone vector file with zero sign-up or watermarks.",
+      },
     ],
     sections: [
       {
-        heading: "Why professionals demand vector SVG",
+        heading: "Why designers and printers choose SVG vector QR codes",
         body: [
-          "Unlike raster image formats like PNG or JPG that become blurry or pixelated when enlarged, SVG files contain mathematical path definitions. You can scale an SVG to any size — whether for a 20mm stamp or a 10-meter vinyl banner — with absolute, crisp perfection.",
-          "Our SVG output uses combined single-path strings, making the file ultra-compact (typically under 4 KB) and easy to edit in Adobe Illustrator, Inkscape, or Figma.",
+          "Raster image formats like PNG or JPG are built from a fixed pixel grid—enlarge them for a storefront sign or trade-show banner and the edges turn blurry. An **SVG (Scalable Vector Graphics)** QR code stores mathematical path geometry, so it scales from a 20 mm product label to a 10-meter billboard with razor-sharp precision.",
+          "Many QR websites let you download a low-resolution PNG for free and lock SVG export behind a paid subscription. Here, **free SVG QR code export** is unlocked for every format, style, and commercial project without creating an account.",
+        ],
+      },
+      {
+        heading: "Clean SVG output ready for Figma, Illustrator, and web",
+        body: [
+          "Our SVG generator outputs compact, standards-compliant markup with an explicit `viewBox` that preserves your quiet zone margin:",
+        ],
+        list: [
+          "**Figma & Sketch**: Drag and drop the `.svg` directly onto your canvas—all shapes stay crisp vector layers.",
+          "**Adobe Illustrator, InDesign & Inkscape**: Open cleanly to convert colors to CMYK or Pantone spot inks for offset printing.",
+          "**Canva & presentation decks**: Upload SVG for crisp resizing on flyers, pitch decks, and social templates.",
+          "**Websites & React/HTML apps**: Lightweight files (typically a few kilobytes) stay retina-sharp on every display density.",
+          "**Laser engraving & vinyl cutting**: Square modules render with exact right-angle geometry for plotters and CNC/laser tools.",
+        ],
+      },
+      {
+        heading: "SVG vs. Print PDF vs. high-DPI PNG",
+        body: [
+          "Choose **SVG** whenever you are placing the QR code inside a design tool, website, or signage layout. If you are emailing a standalone print file straight to a local print shop with trim guides, switch to **Print PDF** in our [QR code generator for print](/print-qr-code-generator). Need a universal bitmap for Word or Google Docs? Export a 300 or 600 DPI PNG instead. Compare every format in [SVG vs. PNG vs. PDF for QR codes](/guides/svg-vs-png-for-qr-codes).",
         ],
       },
     ],
     tips: [
-      "Open the downloaded SVG in Figma or Illustrator to apply custom print spot colors.",
-      "Use crispEdges rendering mode for razor-sharp laser cutting and engraving.",
+      "Keep the quiet zone at 4 modules so the SVG `viewBox` protects the white margin when placed over artwork.",
+      "If placing a transparent SVG over a colored brochure background, make sure the contrast ratio stays above 4:1.",
+      "In Adobe Illustrator, convert black RGB modules (`#000000`) to `100% K` black before commercial CMYK printing.",
+      "Use standard Square modules when sending SVG files to vinyl cutters or laser engravers.",
+      "Always keep the original static payload short so vector paths stay clean and scannable at small sizes.",
     ],
     faqs: [
-      { q: "Is the SVG compatible with Adobe Illustrator?", a: "Yes. It opens cleanly in Illustrator, Inkscape, CorelDraw, and Figma without nested bloat." },
-      { q: "Can I embed the SVG directly in HTML?", a: "Yes. The SVG code can be pasted directly into website templates or React components." },
-      { q: "Does the SVG include the quiet zone margin?", a: "Yes, the viewBox encompasses the specified quiet zone margin." },
+      {
+        q: "Is SVG QR code download really free without sign-up?",
+        a: "Yes. You can generate and download unlimited vector SVG QR codes for free, without an account, watermark, or expiration date—including for commercial client projects.",
+      },
+      {
+        q: "Does the SVG open cleanly in Adobe Illustrator, Figma, and Canva?",
+        a: "Yes. Every exported `.svg` uses clean standards-compliant XML and vector paths that import directly into Illustrator, Figma, Inkscape, Affinity Designer, and Canva.",
+      },
+      {
+        q: "Can I embed the exported SVG directly in HTML or React?",
+        a: "Yes. The SVG file is lightweight and self-contained, so it works cleanly in `<img>` tags or inline HTML/JSX.",
+      },
+      {
+        q: "Does the SVG file preserve my quiet zone and custom colors?",
+        a: "Yes. The `viewBox` includes your chosen quiet zone margin, custom foreground/background colors, corner eyes, frames, and center logo.",
+      },
+      {
+        q: "Will my SVG QR code ever expire?",
+        a: "Never. Every code generated here is static, so your URL or data is encoded directly inside the vector pattern with no redirect server.",
+      },
     ],
-    relatedGuides: ["qr-code-size-for-print", "qr-code-design-best-practices"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "svg-vs-png-for-qr-codes",
+      "print-ready-qr-code-pdf-crop-marks",
+      "qr-code-size-for-print",
+    ],
+    updated: "2026-12-13",
   },
   {
     slug: "print-qr-code-generator",
     kind: "feature",
     type: "url",
     openPanel: "advanced",
-    navLabel: "Print-ready",
-    cardBlurb: "300/600 DPI PNG with embedded physical size and vector PDF with crop marks.",
-    title: "Print-Ready QR Code Generator: High-Res 300 & 600 DPI",
-    description: "Create print-quality QR codes at 300 or 600 DPI with exact physical dimensions in cm/inches, embedded pHYs metadata, and vector PDF with crop marks.",
-    h1: "Print-ready QR code generator",
-    lede: "Professional export for print shops and prepress. Get exact physical sizing in centimeters or inches, 300/600 DPI metadata, and vector PDFs with trim crop marks.",
-    keywords: ["print qr code generator", "high resolution qr code", "300 dpi qr code", "600 dpi qr code", "qr code for print"],
+    navLabel: "For Print",
+    cardBlurb: "300/600 DPI PNG with exact physical size and vector PDF with crop marks.",
+    title: "QR Code Generator for Print: 300/600 DPI, SVG & PDF",
+    description:
+      "Create high-resolution QR codes for print with exact cm/inch sizing, 300/600 DPI PNGs, vector SVG, and print PDFs with crop marks. Free, no expiration.",
+    h1: "QR code generator for print",
+    stepsHeading: "How to create a print-ready QR code",
+    lede: "Built for flyers, packaging, business cards, and commercial print runs. Set exact cm or inch dimensions and export 300/600 DPI PNGs or vector PDFs with crop marks, free and permanent.",
+    keywords: [
+      "qr code generator for print",
+      "print qr code generator",
+      "print ready qr code",
+      "high resolution qr code generator",
+      "300 dpi qr code",
+      "600 dpi qr code",
+      "qr code pdf crop marks",
+    ],
     steps: [
-      { name: "Input your data", text: "Enter your URL, vCard, or network information." },
-      { name: "Click 'Print-ready export'", text: "Choose your physical print size (e.g. 3 cm business card, 5 cm flyer) and target resolution (300 or 600 DPI)." },
-      { name: "Download PDF or high-res PNG", text: "Export a vector PDF with printer crop marks or a high-DPI PNG with embedded dimension metadata." },
+      {
+        name: "Enter your static QR content",
+        text: "Add your website link, menu URL, Wi-Fi login, or business vCard. Every code is static so printed materials never expire.",
+      },
+      {
+        name: "Set physical print size and DPI",
+        text: "Open Print Studio Export to pick exact cm or inch dimensions (such as 2 cm card, 5 cm flyer, or 10 cm poster) and 300 or 600 DPI.",
+      },
+      {
+        name: "Download Vector PDF, SVG, or high-DPI PNG",
+        text: "Check the Verified scannable badge, optionally toggle hairline printer crop marks, and download press-ready files.",
+      },
     ],
     sections: [
       {
-        heading: "Eliminate print shop scaling mistakes",
+        heading: "Exact physical sizing and embedded DPI metadata",
         body: [
-          "A common printing disaster happens when a design file is placed into Word or InDesign without DPI metadata, causing it to print at an accidental, unreadable size. Our print engine embeds standard PNG `pHYs` chunks (pixels per meter), so printing software automatically detects the correct physical dimensions.",
-          "For commercial print workflows, our vector PDF export includes standard 0.15mm hairline crop marks and bleed margins.",
+          "One of the most common print mistakes is downloading a 72 DPI screen PNG and stretching it inside Word, Canva, or InDesign—producing blurry modules that cameras reject. Our print engine calculates exact pixel dimensions for your physical width in **centimeters or inches** and writes standard PNG `pHYs` (pixels-per-meter) metadata directly into the file.",
+          "When you drop that 300 DPI or 600 DPI PNG into layout software, it lands at the exact physical millimeter size you chose—no manual scaling guesswork.",
+        ],
+      },
+      {
+        heading: "Vector PDF with crop marks vs. SVG vs. high-DPI PNG",
+        body: [
+          "Pick the print format that matches your printer's workflow:",
+        ],
+        list: [
+          "**Vector PDF with crop marks**: Ideal for sending directly to commercial print shops. Modules remain mathematically sharp at any zoom, and optional 0.15 mm corner crop marks show trim guides outside the quiet zone.",
+          "**Vector SVG**: Best when a graphic designer is placing the QR code into Illustrator, InDesign, or Figma. Open the dedicated [free SVG QR code generator](/svg-qr-code-generator) anytime.",
+          "**300 DPI PNG**: Standard commercial print crispness for flyers, menus, brochures, and posters.",
+          "**600 DPI PNG**: Ultra-sharp raster export for small 2 cm business card codes, packaging micro-labels, and offset plates.",
+        ],
+      },
+      {
+        heading: "Paper stock, contrast, and scanning distance rules",
+        body: [
+          "Paper behaves differently than a backlit phone screen. Always keep dark modules on a light background (black on white is safest), maintain a 4-module quiet zone, and choose matte stock or matte lamination over glossy plastic sleeves that reflect overhead lighting.",
+          "Follow the **10:1 distance rule**—a code scanned from 50 cm away should be at least 5 cm wide—and keep printed codes at least 2 cm × 2 cm on business cards. Read our complete [QR code size for print](/guides/qr-code-size-for-print) and [print-ready PDF & crop marks](/guides/print-ready-qr-code-pdf-crop-marks) guides before ordering a bulk run.",
         ],
       },
     ],
     tips: [
-      "Follow the 10:1 distance rule: a code scanned from 50 cm away should be at least 5 cm wide.",
-      "Never print a QR code smaller than 2 cm (0.8 inches) on paper.",
-      "Always print a test proof on your office printer before approving an expensive print run.",
+      "Follow the 10:1 scanning distance rule: code width should be at least one-tenth of the typical scanning distance.",
+      "Never print a QR code smaller than 2 cm (0.8 inches), and keep individual modules at least 0.4 mm wide.",
+      "Use matte paper or matte lamination on menus and table tents to prevent overhead glare.",
+      "Enable Level Q or Level H damage resistance for outdoor signs, packaging, or high-handling flyers.",
+      "Always print one physical test proof at 100% scale and scan it on both iPhone and Android before mass printing.",
     ],
     faqs: [
-      { q: "What is the difference between 300 DPI and 600 DPI?", a: "300 DPI is standard commercial print quality for brochures and flyers. 600 DPI is ultra-sharp quality for fine art, micro-labels, and offset plates." },
-      { q: "Do the PDF exports have crop marks?", a: "Yes, you can toggle 'Printer crop marks' to include 4-corner trim lines for paper cutters." },
-      { q: "Are print exports free?", a: "Yes, completely free with no paywalls or print limitations." },
+      {
+        q: "What is the best file format for printing a QR code?",
+        a: "Vector **PDF** or **SVG** is best because vectors never pixelate at any size. If your printer or layout app requires an image file, export a **300 DPI or 600 DPI PNG** at your exact final physical width.",
+      },
+      {
+        q: "What is the difference between 300 DPI and 600 DPI?",
+        a: "300 DPI is the commercial print standard for flyers, brochures, menus, and posters. 600 DPI delivers extra-crisp module edges for small 2 cm business cards, product seals, and fine offset printing.",
+      },
+      {
+        q: "Can I add printer crop marks to my PDF export?",
+        a: "Yes. In Print Studio Export, toggle 'Printer crop marks' to include clean 4-corner trim lines outside the QR quiet zone for paper cutters and print shops.",
+      },
+      {
+        q: "Will my printed QR codes ever expire?",
+        a: "Never. Every code generated here is static—your link or data is stored inside the printed squares themselves, with no expiration date and no subscription required.",
+      },
+      {
+        q: "Are high-resolution print exports free for commercial print runs?",
+        a: "Yes. Unlimited 300/600 DPI PNGs, vector SVGs, and print PDFs are completely free without sign-up or watermarks, including for commercial packaging and client work.",
+      },
     ],
-    relatedGuides: ["qr-code-size-for-print", "qr-code-error-correction-explained"],
-    updated: "2026-10-05",
+    relatedGuides: [
+      "print-ready-qr-code-pdf-crop-marks",
+      "qr-code-size-for-print",
+      "svg-vs-png-for-qr-codes",
+    ],
+    updated: "2026-12-13",
   },
 ];

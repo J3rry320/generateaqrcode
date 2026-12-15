@@ -6,8 +6,9 @@ export interface ValueStripProps {
 }
 
 const DEFAULT_ITEMS = [
-  "Never expires",
-  "No sign-up or ads",
+  "No expiration",
+  "Without sign-up or ads",
+  "Free SVG & print PDF",
   "Private on your device",
 ];
 
@@ -18,7 +19,7 @@ export const ValueStrip: React.FC<ValueStripProps> = ({
   return (
     <ul
       aria-label="Key guarantees"
-      className={`flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 ${className}`}
+      className={`grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 pt-1 ${className}`}
     >
       {items.map((item) => (
         <li
@@ -27,7 +28,7 @@ export const ValueStrip: React.FC<ValueStripProps> = ({
         >
           <svg
             aria-hidden="true"
-            className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"
+            className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"

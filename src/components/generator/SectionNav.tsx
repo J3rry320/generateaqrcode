@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 
 export type EditorSection =
   | "content"
@@ -87,7 +87,19 @@ export const SectionNav: React.FC<SectionNavProps> = ({
   className = "",
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Partial<Record<SectionMeta["id"], HTMLButtonElement | null>>>({});
   const normalizedActive = normalizeEditorSection(activeSection);
+
+  useEffect(() => {
+    const activeEl = tabRefs.current[normalizedActive];
+    if (activeEl && typeof activeEl.scrollIntoView === "function") {
+      activeEl.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
+  }, [normalizedActive]);
 
   const handleKeyDown = (e: React.KeyboardEvent, currentIndex: number) => {
     let nextIndex = currentIndex;
@@ -113,34 +125,43 @@ export const SectionNav: React.FC<SectionNavProps> = ({
   };
 
   return (
-    <div
-      ref={containerRef}
-      role="tablist"
-      aria-label="Print Studio tools"
-      className={`flex flex-wrap items-center gap-1.5 min-w-0 ${className}`}
-    >
-      {EDITOR_TABS.map((meta, idx) => {
-        const isSelected = normalizedActive === meta.id;
-        return (
-          <button
-            key={meta.id}
-            role="tab"
-            type="button"
-            aria-selected={isSelected}
-            tabIndex={isSelected ? 0 : -1}
-            onClick={() => onChange(meta.id)}
-            onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 border focus-visible:outline-2 focus-visible:outline-ring ${
-              isSelected
-                ? "bg-type-soft text-fg border-primary font-semibold shadow-2xs"
-                : "bg-surface text-muted border-border hover:text-fg hover:bg-surface-subtle"
-            }`}
-          >
-            <meta.icon className="w-3.5 h-3.5 shrink-0" />
-            <span>{meta.label}</span>
-          </button>
-        );
-      })}
+    <div className={`relative w-full min-w-0 ${className}`}>
+      <div
+        ref={containerRef}
+        role="tablist"
+        aria-label="Print Studio tools"
+        className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-proximity py-0.5 pr-6 sm:pr-0 min-w-0"
+      >
+        {EDITOR_TABS.map((meta, idx) => {
+          const isSelected = normalizedActive === meta.id;
+          return (
+            <button
+              key={meta.id}
+              ref={(el) => {
+                tabRefs.current[meta.id] = el;
+              }}
+              role="tab"
+              type="button"
+              aria-selected={isSelected}
+              tabIndex={isSelected ? 0 : -1}
+              onClick={() => onChange(meta.id)}
+              onKeyDown={(e) => handleKeyDown(e, idx)}
+              className={`snap-start min-h-[38px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-3 py-2 sm:py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 border focus-visible:outline-2 focus-visible:outline-ring ${
+                isSelected
+                  ? "bg-type-soft text-fg border-primary font-semibold shadow-2xs"
+                  : "bg-surface text-muted border-border hover:text-fg hover:bg-surface-subtle"
+              }`}
+            >
+              <meta.icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{meta.label}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none sm:hidden absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-surface to-transparent"
+      />
     </div>
   );
 };

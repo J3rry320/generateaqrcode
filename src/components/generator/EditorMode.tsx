@@ -85,7 +85,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
 
       <div key={normalizedActive} className="animate-panel-in flex flex-col gap-4">
         {normalizedActive === "content" && (
-          <div className="p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
+          <div className="p-0 sm:p-4 sm:rounded-2xl sm:bg-surface-subtle/50 sm:border sm:border-border flex flex-col gap-4">
             {!isDedicatedType && (
               <TypeTabs
                 currentType={currentType}

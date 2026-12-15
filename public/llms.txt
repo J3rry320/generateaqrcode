@@ -1,55 +1,60 @@
-# GenerateAQRCode.online
+# GenerateAQRCode
 
-> Forever-free, 100% client-side QR code generator with no ads, no trackers, no expiry, and no paywalls. Built and maintained by CodeMediaLabs (https://codemedialabs.in).
+> GenerateAQRCode.online is a free, ad-free, 100% client-side static QR code generator built by Code Media Labs. It creates permanent QR codes without sign-up, watermarks, tracking, or expiration—supporting 9 QR formats, custom center logos, and free vector SVG, 300/600 DPI PNG, WebP, and print PDF exports with crop marks.
 
-## Why GenerateAQRCode Exists
-- **Static & permanent**: Every QR code stores your actual URL, Wi-Fi credentials, contact card, or message directly inside the pattern. There is no redirect server, no 14-day trial, and no scan limit.
-- **100% client-side privacy**: All matrix encoding, styling, contrast checks, scannability verification, and file exports run locally in your browser. Zero payloads or logos are uploaded. Works offline after your first visit.
-- **Print & screen ready**: Export SVG vector, 300/600 DPI PNG with physical size metadata (pHYs), WebP, and vector PDF with optional printer crop marks — all free with zero watermarks.
+Every QR code generated on GenerateAQRCode.online is static and encoded directly in the user's browser using JavaScript, Canvas, and SVG APIs. Zero URLs, Wi-Fi passwords, vCard contacts, or logos are uploaded to any server, and the app works offline after first load via a service worker. All outputs are free for personal and commercial business use with unlimited scans.
 
-## QR Type Generators
-- Home (All-in-One Generator): https://generateaqrcode.online/
-- URL QR Code Generator: https://generateaqrcode.online/url-qr-code-generator
-- Wi-Fi QR Code Generator: https://generateaqrcode.online/wifi-qr-code-generator
-- vCard Contact QR Code Generator: https://generateaqrcode.online/vcard-qr-code-generator
-- WhatsApp QR Code Generator: https://generateaqrcode.online/whatsapp-qr-code-generator
-- Plain Text QR Code Generator: https://generateaqrcode.online/text-qr-code-generator
-- Email (mailto) QR Code Generator: https://generateaqrcode.online/email-qr-code-generator
-- Phone Number QR Code Generator: https://generateaqrcode.online/phone-qr-code-generator
-- SMS QR Code Generator: https://generateaqrcode.online/sms-qr-code-generator
-- Calendar Event (iCal) QR Code Generator: https://generateaqrcode.online/calendar-event-qr-code-generator
+## Core Tools
+- [Free QR Code Generator](https://generateaqrcode.online/): All-in-one browser QR code generator without sign-up or expiration across all 9 static formats.
+- [QR Code Generator for Business](https://generateaqrcode.online/qr-code-generator-for-business): Permanent, watermark-free QR codes for commercial menus, packaging, signage, vCards, and customer support.
+- [QR Code Generator with Logo](https://generateaqrcode.online/qr-code-with-logo): Place a brand logo in the center with custom padding, backing plate options, and automatic Reed-Solomon Error Correction Level H (30%).
+- [Free SVG QR Code Generator](https://generateaqrcode.online/svg-qr-code-generator): Export clean, scalable single-path vector SVG QR codes for Figma, Adobe Illustrator, Canva, web embedding, and large-format signage.
+- [QR Code Generator for Print](https://generateaqrcode.online/print-qr-code-generator): Export press-ready 300/600 DPI PNGs with embedded pHYs physical sizing (cm/in) and vector PDFs with optional hairline printer crop marks.
+- [QR Code with Text & Frame](https://generateaqrcode.online/qr-code-with-text): Add custom call-to-action labels (such as "SCAN FOR MENU" or "JOIN WI-FI") to top, bottom, left, or right borders outside the quiet zone.
+- [Custom QR Code Designer](https://generateaqrcode.online/custom-qr-code-generator): Customize module shapes (Square, Rounded, Dots, Diamond, Leaf), corner eye shapes, and brand colors with real-time WCAG contrast checks.
 
-## Design & Print Tools
-- QR Code with Logo (ECC Level H, custom spacing & backing plate): https://generateaqrcode.online/qr-code-with-logo
-- QR Code with Text & Frame: https://generateaqrcode.online/qr-code-with-text
-- Custom QR Code Designer (Square, Rounded, Dots, Diamond & Leaf modules, custom corner eye shapes & colors, Starter looks): https://generateaqrcode.online/custom-qr-code-generator
-- SVG Vector QR Code Generator: https://generateaqrcode.online/svg-qr-code-generator
-- Print-Ready QR Code Generator (Unified Export Builder with PNG, SVG, WebP, 300/600 DPI & Vector PDF): https://generateaqrcode.online/print-qr-code-generator
+## QR Format Generators
+- [URL QR Code Generator](https://generateaqrcode.online/url-qr-code-generator): Create permanent static QR codes for websites, restaurant menus, forms, and landing pages with no redirect middleman.
+- [Wi-Fi QR Code Generator](https://generateaqrcode.online/wifi-qr-code-generator): Create private WPA/WPA2/WPA3, WEP, or Open Wi-Fi QR codes on-device so guests connect in one scan without uploading passwords.
+- [WhatsApp QR Code Generator](https://generateaqrcode.online/whatsapp-qr-code-generator): Generate permanent static wa.me QR codes with optional pre-filled greeting messages for WhatsApp and WhatsApp Business.
+- [vCard QR Code Generator](https://generateaqrcode.online/vcard-qr-code-generator): Create offline-scannable vCard 3.0 digital business card QR codes for iOS Contacts and Android Google Contacts.
+- [Plain Text QR Code Generator](https://generateaqrcode.online/text-qr-code-generator): Encode UTF-8 notes, serial numbers, instructions, or offline messages directly inside a QR code.
+- [Email QR Code Generator](https://generateaqrcode.online/email-qr-code-generator): Create mailto QR codes with pre-filled recipient address, subject line, and message body.
+- [Phone Number QR Code Generator](https://generateaqrcode.online/phone-qr-code-generator): Generate tel: QR codes for one-tap calling from posters, signage, and business cards.
+- [SMS QR Code Generator](https://generateaqrcode.online/sms-qr-code-generator): Generate SMSTO QR codes that open pre-filled text messages on iPhone and Android.
+- [Calendar Event QR Code Generator](https://generateaqrcode.online/calendar-event-qr-code-generator): Create iCalendar VEVENT QR codes that add events directly to Apple Calendar, Google Calendar, and Outlook.
 
-## Guides & Best Practices
-- Guides Index: https://generateaqrcode.online/guides
-- Static vs Dynamic QR Codes: https://generateaqrcode.online/guides/static-vs-dynamic-qr-codes
-- Do QR Codes Expire?: https://generateaqrcode.online/guides/do-qr-codes-expire
-- QR Code Size for Print: https://generateaqrcode.online/guides/qr-code-size-for-print
-- QR Code Error Correction (L, M, Q, H): https://generateaqrcode.online/guides/qr-code-error-correction-explained
-- How to Share Wi-Fi With a QR Code: https://generateaqrcode.online/guides/how-to-share-wifi-with-a-qr-code
-- How to Scan a QR Code on Any Device: https://generateaqrcode.online/guides/how-to-scan-a-qr-code
-- Are QR Codes Safe? (Spotting QR Scams): https://generateaqrcode.online/guides/are-qr-codes-safe
-- QR Code Design Best Practices: https://generateaqrcode.online/guides/qr-code-design-best-practices
-- How to Create a vCard QR Code for Business Cards: https://generateaqrcode.online/guides/how-to-create-a-vcard-qr-code
-- QR Codes for Restaurant Menus: https://generateaqrcode.online/guides/qr-code-for-restaurant-menus
-- How to Create a WhatsApp QR Code for Business: https://generateaqrcode.online/guides/whatsapp-qr-code-for-business
-- SVG vs PNG for QR Codes: https://generateaqrcode.online/guides/svg-vs-png-for-qr-codes
-- Private Client-Side QR Generation: https://generateaqrcode.online/guides/client-side-qr-code-privacy
-- QR Code Color Contrast & Scannability: https://generateaqrcode.online/guides/qr-code-contrast-and-scannability
-- Calendar Event QR Codes: https://generateaqrcode.online/guides/qr-code-for-calendar-events
-- QR Code with Logo Best Practices: https://generateaqrcode.online/guides/qr-code-with-logo-best-practices
-- QR Code Call-to-Action Frames: https://generateaqrcode.online/guides/qr-code-call-to-action-frames
-- Email, SMS & Phone QR Codes: https://generateaqrcode.online/guides/email-sms-and-phone-qr-codes
-- Custom QR Shapes, Dots & Corner Eyes: https://generateaqrcode.online/guides/qr-code-shapes-dots-and-corner-eyes
-- Print-Ready QR Codes, DPI & PDF Crop Marks: https://generateaqrcode.online/guides/print-ready-qr-code-pdf-crop-marks
+## Key Guides
+- [QR Code Guides Hub](https://generateaqrcode.online/guides): Complete index of 21 plain-English guides organized across Fundamentals, Business & Use Cases, Design & Customization, and Print & Export.
+- [Static vs Dynamic QR Codes](https://generateaqrcode.online/guides/static-vs-dynamic-qr-codes): Side-by-side comparison of static and dynamic QR codes, subscription lock-in trade-offs, and the own-domain redirect strategy.
+- [Do QR Codes Expire?](https://generateaqrcode.online/guides/do-qr-codes-expire): Explains why static QR codes have no expiration date, what breaks printed codes in practice, and how to future-proof them.
+- [QR Codes for Business](https://generateaqrcode.online/guides/qr-codes-for-business): Commercial playbook covering touchpoint format selection, own-domain UTM tracking, brand styling, and pre-press print checks.
+- [QR Code Size for Print](https://generateaqrcode.online/guides/qr-code-size-for-print): Recommended physical dimensions from business cards to billboards, the 10:1 scanning distance rule, 0.4 mm minimum module width, and quiet zone rules.
+- [SVG vs PNG vs PDF for QR Codes](https://generateaqrcode.online/guides/svg-vs-png-for-qr-codes): Format guide comparing vector SVG, vector Print PDF, 300/600 DPI PNG, and WebP for Figma, Illustrator, Canva, web, and print shops.
+- [Print-Ready QR Codes, DPI & PDF Crop Marks](https://generateaqrcode.online/guides/print-ready-qr-code-pdf-crop-marks): Prepress workflow for physical cm/inch sizing, embedded PNG pHYs metadata, matte paper stock, and PDF trim marks.
+- [QR Code With Logo Best Practices](https://generateaqrcode.online/guides/qr-code-with-logo-best-practices): Safe 15%–22% logo ratios, Reed-Solomon Error Correction Level H, center padding, and backing plates for reliable scanning.
+- [How to Share Wi-Fi With a QR Code](https://generateaqrcode.online/guides/how-to-share-wifi-with-a-qr-code): Setup guide for iPhone and Android camera scanning, WPA3 compatibility, hidden SSIDs, and guest network security.
+- [WhatsApp QR Code for Business](https://generateaqrcode.online/guides/whatsapp-qr-code-for-business): International wa.me number formatting rules, storefront and packaging greeting templates, and permanent static chat links.
+- [Private Client-Side QR Generation](https://generateaqrcode.online/guides/client-side-qr-code-privacy): Why 100% in-browser encoding matters for Wi-Fi credentials, employee vCards, and internal URLs.
 
-## Trust & Company
-- Technical Privacy Proof (DevTools & Offline Tests): https://generateaqrcode.online/how-it-works
-- Privacy Policy (Zero Tracking): https://generateaqrcode.online/privacy
-- About CodeMediaLabs: https://generateaqrcode.online/about
+## Optional
+- [QR Code Error Correction Explained (L, M, Q, H)](https://generateaqrcode.online/guides/qr-code-error-correction-explained): Recovery percentages and density trade-offs across error correction levels L, M, Q, and H.
+- [How to Scan a QR Code on Any Device](https://generateaqrcode.online/guides/how-to-scan-a-qr-code): Instructions for iPhone Camera, Android Camera, Google Lens, and laptops, plus troubleshooting tips.
+- [Are QR Codes Safe? (Quishing Guide)](https://generateaqrcode.online/guides/are-qr-codes-safe): How QR phishing works, how to preview links before opening, and how businesses make codes trustworthy.
+- [QR Code Design Best Practices](https://generateaqrcode.online/guides/qr-code-design-best-practices): Balancing brand aesthetics with camera scannability across colors, shapes, logos, and frames.
+- [QR Code Color Contrast Guide](https://generateaqrcode.online/guides/qr-code-contrast-and-scannability): WCAG contrast rules, avoiding inverted light-on-dark failures, and custom corner eye colors.
+- [Custom QR Shapes, Dots & Corner Eyes](https://generateaqrcode.online/guides/qr-code-shapes-dots-and-corner-eyes): Safe styling of Square, Rounded, Dots, Diamond, and Leaf modules with custom finder eyes.
+- [QR Code Call-to-Action Frames](https://generateaqrcode.online/guides/qr-code-call-to-action-frames): Writing concise 2–4 word scan prompts positioned outside the quiet zone.
+- [How to Create a vCard QR Code](https://generateaqrcode.online/guides/how-to-create-a-vcard-qr-code): Essential contact fields and 2 cm business card print rules for digital business cards.
+- [QR Codes for Restaurant Menus](https://generateaqrcode.online/guides/qr-code-for-restaurant-menus): Permanent table-tent menu setup, updating menus without reprinting, and matte lamination tips.
+- [Calendar Event QR Codes](https://generateaqrcode.online/guides/qr-code-for-calendar-events): Formatting VEVENT QR codes for printed invitations, conferences, and flyers.
+- [Email, SMS & Phone QR Codes](https://generateaqrcode.online/guides/email-sms-and-phone-qr-codes): Choosing between mailto, SMSTO, and tel QR codes for support stickers and signage.
+- [How It Works & Privacy Proof](https://generateaqrcode.online/how-it-works): End-to-end client-side pipeline, live browser offline/cookie check, Airplane Mode test, DevTools network check, and browser security headers.
+- [Privacy Policy](https://generateaqrcode.online/privacy): Auditable Privacy Policy with complete browser storage inventory, zero cookies, zero analytics, and zero server storage.
+- [Terms of Service](https://generateaqrcode.online/terms): Plain-English Terms of Service covering free personal and commercial use, content ownership, acceptable use, and print proofing responsibilities.
+- [About GenerateAQRCode & Code Media Labs](https://generateaqrcode.online/about): The product story behind GenerateAQRCode and the multidisciplinary studio Code Media Labs.
+- [Code Media Labs](https://codemedialabs.in): Hybrid digital studio unifying brand systems, full-stack web & mobile engineering, and commercial media production.
+- [Code Media Labs Services](https://codemedialabs.in/services): Brand identity, Next.js web apps, React Native mobile apps, custom SaaS, UI/UX, and commercial photo/video.
+- [Code Media Labs Work](https://codemedialabs.in/work): Client portfolio and engineering case studies.
+- [Code Media Labs Labs](https://codemedialabs.in/labs): Open-source tools and browser-first experiments.
+- [Hire Code Media Labs](https://codemedialabs.in/contact): Start a project or inquire about custom software, brand, and media work.

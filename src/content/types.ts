@@ -55,6 +55,8 @@ export interface LandingPage {
   type: QrType;
   /** Customize panel to expand on load (feature pages). */
   openPanel?: CustomizePanel;
+  /** Optional explicit initial generator mode override. */
+  defaultLevel?: "simple" | "customize" | "studio";
   preset?: StylePreset;
   /** Short label for nav / cards, e.g. "Wi-Fi". */
   navLabel: string;
@@ -65,6 +67,8 @@ export interface LandingPage {
   /** Meta description, 140–155 chars. */
   description: string;
   h1: string;
+  /** Optional custom heading for the 3-step HowTo section and JSON-LD. */
+  stepsHeading?: string;
   /** 1–2 sentence subtitle under the H1. */
   lede: string;
   keywords: string[];
@@ -78,8 +82,15 @@ export interface LandingPage {
   updated: string;
 }
 
+export type GuideCategory =
+  | "fundamentals"
+  | "use-cases"
+  | "design"
+  | "print-export";
+
 export interface GuideMeta {
   slug: string;
+  category: GuideCategory;
   title: string;
   description: string;
   h1: string;
@@ -89,4 +100,6 @@ export interface GuideMeta {
   updated: string;
   /** Landing page slugs to cross-link. */
   relatedTools: string[];
+  /** Optional curated guide slugs for the Continue reading strip. */
+  relatedGuides?: string[];
 }

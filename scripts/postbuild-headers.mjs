@@ -47,6 +47,10 @@ const headersContent = `/*
 
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400
 `;
 
 fs.writeFileSync(path.join(outDir, "_headers"), headersContent, "utf8");

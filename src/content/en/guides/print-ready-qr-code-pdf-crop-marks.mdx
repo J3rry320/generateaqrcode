@@ -1,22 +1,48 @@
-Downloading a tiny screenshot of a QR code and stretching it onto a flyer is the fastest way to get blurry, unscannable print. Commercial printers work in **physical dimensions (cm/inches)**, **300–600 DPI**, and **bleed/crop marks**.
+Downloading a tiny screen-resolution PNG and stretching it onto a flyer is the fastest way to get blurry, unscannable print. Commercial printers don't think in abstract pixels—they work in **physical dimensions (cm or inches)**, **300–600 DPI**, **vector paths**, and **bleed/crop marks**.
 
-## Choosing the right format in the Export Builder
+This guide shows how to export press-ready QR codes that scan on the first try across business cards, menus, packaging, and large-format signs.
 
-In the [Print QR Code Generator](/print-qr-code-generator), the Export Builder gives you screen and print outputs tailored to how your file will be used:
+## Choosing the right export in Print Studio
 
-- **Vector PDF**: Best for commercial print shops, flyers, posters, and packaging. Every module is mathematically sharp at any scale, and you can toggle **printer crop marks** directly onto the page.
-- **High-DPI PNG (300 or 600 DPI)**: Best for Word, Google Docs, Canva, or label printers that require a raster image sized to exact physical millimeters or inches.
-- **SVG Vector**: Best for Adobe Illustrator, Figma, and Affinity Designer where you want editable vector paths—also available in our [SVG Vector QR Code Generator](/svg-qr-code-generator).
+In the [QR code generator for print](/print-qr-code-generator), the Export Builder gives you three print-grade options depending on where your artwork goes next:
 
-## Physical size presets at a glance
+- **Vector PDF (with optional crop marks)**: Best for sending straight to commercial print shops, quick-print counters, or office printers. Every square stays mathematically sharp at exact physical dimensions, and hairline trim guides sit safely outside the quiet zone.
+- **High-DPI PNG (`300 DPI` or `600 DPI`)**: Best for Word, Google Docs, Canva, or thermal/packaging label software that requires a raster image. Our exporter writes standard **`pHYs` (pixels-per-meter)** metadata directly into the PNG so layout tools import it at the exact millimeter width you chose.
+- **Vector SVG**: Best for graphic designers placing the code inside Adobe Illustrator, InDesign, Affinity Designer, or Figma. Open the [free SVG QR code generator](/svg-qr-code-generator) or switch formats right inside Export.
 
-| Preset | Physical Size | Best For |
-| --- | --- | --- |
-| **Card** | `2 cm` (0.79 in) | Business cards, product hang tags, small stickers |
-| **Tag** | `3 cm` (1.18 in) | Packaging seals, badges, table cards |
-| **Flyer** | `5 cm` (1.97 in) | A4/Letter flyers, brochures, cafe table tents |
-| **Poster** | `10 cm` (3.94 in) | Storefront windows, event posters, wall signs |
+## Physical size presets and DPI guidelines
+
+| Preset | Physical width | Recommended DPI (if PNG) | Best used for |
+|---|---|---|---|
+| **Card** | `2 cm` (`0.79 in`) | `600 DPI` or Vector PDF/SVG | Business cards, small hang tags, jewelry/mini seals |
+| **Tag** | `3 cm` (`1.18 in`) | `300–600 DPI` or Vector | Product packaging, event badges, retail shelf tags |
+| **Flyer** | `5 cm` (`1.97 in`) | `300 DPI` or Vector | A4/Letter flyers, brochures, cafe table tents, menus |
+| **Poster** | `10 cm` (`3.94 in`) | Vector PDF or SVG | Storefront glass, wall posters, trade show signage |
+
+For larger distances, apply the **10:1 distance rule** (code width ≥ 1/10 of scanning distance) and keep individual modules at least **0.4 mm** wide. See our full [QR code size for print guide](/guides/qr-code-size-for-print) for a complete distance table.
 
 ## Why printer crop marks and quiet zones matter
 
-When a print shop trims stacks of business cards or table tents, blades can shift by 1–2 mm. Enabling **printer crop marks** in our Vector PDF export gives your printer exact trim guides outside the QR quiet zone, ensuring the white border around your code is never accidentally sliced off. Pair with a clear label in [QR Code with Text & Frame](/qr-code-with-text) and test one physical proof before ordering 1,000 copies.
+When a print shop trims stacks of business cards, labels, or table tents on a guillotine cutter, paper shifts by **1–2 mm**. If your QR code sits too close to the edge—or has no quiet zone—the blade can slice off the white border that phone cameras need to recognize the pattern.
+
+- **Keep at least a 4-module quiet zone** on all four sides (never below 2 modules).
+- **Toggle printer crop marks** in our Vector PDF export so trim guides sit cleanly outside your quiet zone and frame banner.
+- **Use a call-to-action frame** (`SCAN FOR MENU`, `SAVE CONTACT`) placed outside the quiet zone via [QR code with text & frame](/qr-code-with-text).
+
+## Paper stock, ink, and contrast rules
+
+Monitors emit light; paper reflects it. Designs that look punchy on a laptop screen can fail under warm cafe bulbs or bright outdoor sun:
+
+- **Dark ink on light paper**: Classic `100% K` black on white (or cream/light pastel) is the most reliable combination. Avoid light-on-dark inverted codes on print runs.
+- **Prefer matte over glossy**: Glossy lamination and shiny plastic menu sleeves bounce overhead light straight into phone cameras. Matte lamination or uncoated cardstock scans far faster.
+- **Skip textured or curved extremes**: Deeply embossed paper, fabric folds, or tight bottle curves distort the grid—increase code size and switch Damage Resistance to **High (Q)** or **Maximum (H)**.
+
+## 5-step press-check before ordering a bulk run
+
+1. Confirm your URL or payload is **static** and points to a stable page you control—so printed stock never expires.
+2. Verify the green **Verified scannable** indicator inside the generator before downloading.
+3. Export at exact final physical dimensions (Vector PDF, SVG, or 300/600 DPI PNG).
+4. Print **one physical proof at 100% scale** on an office printer.
+5. Scan that paper proof with at least one iPhone and one Android phone from the real distance customers will stand.
+
+Ready to export press-ready files with zero sign-up or watermarks? Open the [QR code generator for print](/print-qr-code-generator) now.

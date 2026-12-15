@@ -31,9 +31,9 @@ const USE_CASES: UseCaseItem[] = [
   {
     title: "Guest Wi-Fi Signs",
     description:
-      "Let visitors join your Wi-Fi in one camera tap. Your password stays on your device.",
+      "Let visitors join your Wi-Fi in one camera tap. Your password stays private on your device.",
     href: "/wifi-qr-code-generator",
-    cta: "Create a Wi-Fi QR",
+    cta: "Wi-Fi QR generator",
     payload: "WIFI:T:WPA;S:StudioGuest;P:Welcome2026;;",
     themeKey: "wifi",
     variant: "wifi",
@@ -44,7 +44,7 @@ const USE_CASES: UseCaseItem[] = [
     description:
       "Share your phone, email, and website as a contact card that saves even without internet.",
     href: "/vcard-qr-code-generator",
-    cta: "Create a Contact QR",
+    cta: "vCard QR generator",
     payload: "BEGIN:VCARD\nVERSION:3.0\nFN:Alex Morgan\nEND:VCARD",
     themeKey: "vcard",
     variant: "vcard",
@@ -54,7 +54,7 @@ const USE_CASES: UseCaseItem[] = [
     description:
       "Start a pre-filled WhatsApp chat from shop windows, receipts, or support cards.",
     href: "/whatsapp-qr-code-generator",
-    cta: "Create a WhatsApp QR",
+    cta: "WhatsApp QR generator",
     payload: "https://wa.me/15551234567?text=Hi",
     themeKey: "whatsapp",
     variant: "whatsapp",
@@ -63,9 +63,9 @@ const USE_CASES: UseCaseItem[] = [
   {
     title: "Packaging & Print Runs",
     description:
-      "Export crisp SVG vectors, 300/600 DPI PNGs, or vector PDFs with crop marks—zero watermarks.",
+      "Export free SVG vectors, 300/600 DPI PNGs, or print PDFs with crop marks—zero watermarks.",
     href: "/print-qr-code-generator",
-    cta: "Open Print Export",
+    cta: "Print QR generator",
     payload: "https://generateaqrcode.online/print-qr-code-generator",
     themeKey: "feature",
     variant: "print",
@@ -161,7 +161,7 @@ function PhysicalMockupScene({ item }: { item: UseCaseItem }) {
             <span className="text-[11px] font-bold text-stone-900 truncate">
               Alex Morgan
             </span>
-            <span className="text-[10px] text-stone-500 truncate">
+            <span className="text-[10px] text-stone-600 truncate">
               Studio Designer
             </span>
             <span className="mt-1.5 inline-block w-12 h-1 rounded-full bg-indigo-200" />
@@ -241,19 +241,20 @@ export const UseCaseShowcase: React.FC = () => {
             id="use-cases-heading"
             className="text-2xl sm:text-3xl font-bold tracking-tight text-fg"
           >
-            Made for everyday moments
+            Print once, scan forever
           </h2>
           <p className="text-sm sm:text-base text-muted max-w-2xl">
-            Pick a format, type your details, and download a crisp code ready
-            for phones, flyers, or commercial print.
+            Create permanent codes for menus, guest Wi-Fi, WhatsApp chats,
+            business cards, and retail packaging right in your browser—even
+            offline—without tracking redirects or surprise subscriptions.
           </p>
         </div>
 
         <Link
-          href="/custom-qr-code-generator"
+          href="/qr-code-generator-for-business"
           className="text-xs sm:text-sm font-semibold text-fg hover:underline underline-offset-4 shrink-0"
         >
-          Customize colors &amp; shapes →
+          QR codes for business →
         </Link>
       </div>
 

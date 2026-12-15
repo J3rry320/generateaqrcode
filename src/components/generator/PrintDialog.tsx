@@ -117,7 +117,7 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ open, onClose, scene }
               step="0.5"
               value={sizeCm}
               onChange={(e) => setSizeCm(parseFloat(e.target.value) || 2.0)}
-              className="w-24 px-2.5 py-1 text-xs rounded-lg border border-border bg-surface text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-24 min-h-[38px] sm:min-h-0 px-2.5 py-1 text-base sm:text-xs rounded-lg border border-border bg-surface text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
             <span className="text-xs text-muted font-mono">
               = {(sizeCm / 2.54).toFixed(2)} inches

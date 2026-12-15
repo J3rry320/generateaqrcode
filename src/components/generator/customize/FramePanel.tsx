@@ -32,7 +32,7 @@ export const FramePanel: React.FC<FramePanelProps> = ({ style, onChange }) => {
   return (
     <div className="flex flex-col gap-5">
       {/* Labels */}
-      <div className="p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
+      <div className="p-3 sm:p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-fg">
             <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -51,13 +51,13 @@ export const FramePanel: React.FC<FramePanelProps> = ({ style, onChange }) => {
           )}
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar py-0.5">
           {FRAME_TEXT_PRESETS.map((preset) => (
             <button
               key={preset}
               type="button"
               onClick={() => updateFrame({ bottom: preset })}
-              className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
+              className={`shrink-0 min-h-[34px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                 frame.bottom === preset
                   ? "bg-primary text-primary-fg border-primary font-semibold shadow-2xs"
                   : "bg-surface text-muted border-border hover:bg-surface-hover hover:text-fg"
@@ -97,7 +97,7 @@ export const FramePanel: React.FC<FramePanelProps> = ({ style, onChange }) => {
       </div>
 
       {/* Frame Appearance */}
-      <div className="p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
+      <div className="p-3 sm:p-4 rounded-2xl bg-surface-subtle/50 border border-border flex flex-col gap-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-fg">
             <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

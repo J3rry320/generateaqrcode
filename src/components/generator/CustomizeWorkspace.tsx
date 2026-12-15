@@ -160,7 +160,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
   return (
     <div className="flex flex-col gap-5">
       {/* Compact / Collapsible Content Strip so styling is always front-and-center */}
-      <div className="p-4 rounded-2xl bg-surface-subtle/60 border border-border-subtle flex flex-col gap-4">
+      <div className="p-3 sm:p-4 rounded-2xl bg-surface-subtle/60 border border-border-subtle flex flex-col gap-3.5 sm:gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             {typeMeta && (
@@ -219,11 +219,11 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
       </div>
 
       {/* 0. Quick Starter Looks */}
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-2.5 min-w-0">
         <span className="text-xs font-semibold text-fg">
           Starter looks
         </span>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible no-scrollbar py-0.5 -mx-0.5 px-0.5">
           {STARTER_THEMES.map((theme) => {
             const active =
               !style.transparentBg &&
@@ -237,7 +237,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleApplyStarterTheme(theme)}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 min-h-[36px] sm:min-h-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? "border-primary bg-type-soft text-fg font-semibold ring-1 ring-primary"
                     : "border-border bg-surface text-muted hover:text-fg hover:bg-surface-hover"
@@ -273,7 +273,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
 
       {/* 2. Colors */}
       <div className="pt-5 border-t border-border-subtle flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-fg">
             <svg className="w-4 h-4 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4 4 4 0 014-4h1a4 4 0 014 4v1a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
@@ -281,7 +281,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
             <span>Colors</span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2 sm:gap-1.5">
             {COLOR_PAIR_PRESETS.map((pair) => {
               const active =
                 !style.transparentBg &&
@@ -300,7 +300,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
                       transparentBg: false,
                     })
                   }
-                  className={`w-6 h-6 rounded-lg border overflow-hidden flex cursor-pointer transition-transform hover:scale-105 ${
+                  className={`w-7 h-7 sm:w-6 sm:h-6 rounded-lg border overflow-hidden flex cursor-pointer transition-transform hover:scale-105 ${
                     active ? "ring-2 ring-ring border-surface" : "border-border"
                   }`}
                 >
@@ -387,7 +387,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
           )}
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar py-0.5">
           {FRAME_TEXT_PRESETS.slice(0, 4).map((preset) => {
             const active = style.frame.bottom === preset;
             return (
@@ -395,7 +395,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
                 key={preset}
                 type="button"
                 onClick={() => handleBottomFrameChange(active ? "" : preset)}
-                className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
+                className={`shrink-0 min-h-[34px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? "bg-primary text-primary-fg border-primary font-semibold shadow-2xs"
                     : "bg-surface-subtle text-muted border-border hover:bg-surface-hover hover:text-fg"
@@ -423,7 +423,7 @@ export const CustomizeWorkspace: React.FC<CustomizeWorkspaceProps> = ({
         <button
           type="button"
           onClick={onOpenStudio}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-type-soft-border bg-type-soft hover:opacity-90 text-xs font-semibold text-fg transition-opacity cursor-pointer"
+          className="w-full sm:w-auto min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-type-soft-border bg-type-soft hover:opacity-90 text-xs font-semibold text-fg transition-opacity cursor-pointer"
         >
           <span>Print Studio</span>
           <span aria-hidden="true">→</span>

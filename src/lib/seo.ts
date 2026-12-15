@@ -35,6 +35,8 @@ export function stripInlineMarkdown(text: string): string {
   return text
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*([^*\s][^*]*)\*/g, "$1")
     .trim();
 }
 
@@ -111,18 +113,24 @@ export function buildPageMetadata({
   };
 }
 
+const ORG_ID = `${SITE.url}/#organization`;
+const WEBSITE_ID = `${SITE.url}/#website`;
+
+const CREATOR_LOGO = {
+  "@type": "ImageObject" as const,
+  url: `${SITE.url}${SITE.creator.logoPath}`,
+  width: { "@type": "QuantitativeValue" as const, value: 1000 },
+  height: { "@type": "QuantitativeValue" as const, value: 1000 },
+};
+
 export function buildOrganizationJsonLd(): WithContext<Organization> {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: SITE.creator.name,
     url: SITE.creator.url,
-    logo: {
-      "@type": "ImageObject",
-      url: `${SITE.url}${SITE.creator.logoPath}`,
-      width: "512",
-      height: "512",
-    },
+    logo: CREATOR_LOGO,
   };
 }
 
@@ -130,13 +138,16 @@ export function buildWebSiteJsonLd(): WithContext<WebSite> {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE.name,
     alternateName: SITE.domain,
     url: SITE.url,
+    inLanguage: "en-US",
     description:
-      "Free, ad-free, 100% client-side QR code generator. Static codes that never expire. Built by CodeMediaLabs.",
+      "Free QR code generator without sign-up or expiration. 100% client-side static QR codes with logos, free SVG, and print PDF exports. Built by Code Media Labs.",
     publisher: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE.creator.name,
       url: SITE.creator.url,
     },
@@ -149,6 +160,8 @@ export function buildWebApplicationJsonLd(): WithContext<WebApplication> {
     "@type": "WebApplication",
     name: SITE.name,
     url: SITE.url,
+    description:
+      "Create permanent static QR codes without sign-up or expiration—for URLs, Wi-Fi, WhatsApp, vCards, and commercial print. 100% client-side in your browser.",
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires modern web browser with JavaScript support",
@@ -174,6 +187,7 @@ export function buildWebApplicationJsonLd(): WithContext<WebApplication> {
     ],
     creator: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE.creator.name,
       url: SITE.creator.url,
     },
@@ -244,22 +258,21 @@ export function buildArticleJsonLd(guide: GuideMeta): WithContext<Article> {
     "@type": "Article",
     headline: guide.h1,
     description: guide.description,
+    url,
+    inLanguage: "en-US",
     image: [imageUrl],
     author: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE.creator.name,
       url: SITE.creator.url,
     },
     publisher: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE.creator.name,
       url: SITE.creator.url,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE.url}${SITE.creator.logoPath}`,
-        width: "512",
-        height: "512",
-      },
+      logo: CREATOR_LOGO,
     },
     datePublished: guide.published,
     dateModified: guide.updated,

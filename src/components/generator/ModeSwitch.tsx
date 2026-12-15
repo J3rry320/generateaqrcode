@@ -7,6 +7,7 @@ export type GeneratorLevel = "simple" | "customize" | "studio";
 export interface LevelOption {
   value: GeneratorLevel;
   label: string;
+  shortLabel: string;
   icon: (props: React.SVGProps<SVGSVGElement>) => React.ReactElement;
 }
 
@@ -14,6 +15,7 @@ export const GENERATOR_LEVELS: LevelOption[] = [
   {
     value: "simple",
     label: "Quick Create",
+    shortLabel: "Quick",
     icon: (p) => (
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} {...p}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -23,6 +25,7 @@ export const GENERATOR_LEVELS: LevelOption[] = [
   {
     value: "customize",
     label: "Style & Logo",
+    shortLabel: "Style",
     icon: (p) => (
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} {...p}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -32,6 +35,7 @@ export const GENERATOR_LEVELS: LevelOption[] = [
   {
     value: "studio",
     label: "Print Studio",
+    shortLabel: "Studio",
     icon: (p) => (
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} {...p}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
@@ -104,7 +108,7 @@ export const LevelSwitch: React.FC<LevelSwitchProps> = ({
     <div
       role="radiogroup"
       aria-label="Customization level"
-      className={`flex flex-wrap sm:inline-flex items-center gap-1 sm:gap-0 p-1 bg-surface border border-border rounded-2xl sm:rounded-full w-full sm:w-auto ${className}`}
+      className={`grid grid-cols-3 sm:inline-flex items-center gap-1 sm:gap-0.5 p-1 bg-surface border border-border rounded-2xl sm:rounded-full w-full sm:w-auto ${className}`}
     >
       {GENERATOR_LEVELS.map((opt, idx) => {
         const isSelected = level === opt.value;
@@ -117,17 +121,19 @@ export const LevelSwitch: React.FC<LevelSwitchProps> = ({
             type="button"
             role="radio"
             aria-checked={isSelected}
+            aria-label={opt.label}
             tabIndex={isSelected ? 0 : -1}
             onClick={() => handleSelect(opt.value)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`flex-1 sm:flex-initial min-w-fit inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring ${
+            className={`min-h-[40px] sm:min-h-[34px] inline-flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring ${
               isSelected
                 ? "bg-primary text-primary-fg font-semibold shadow-2xs"
                 : "text-muted hover:text-fg"
             }`}
           >
             <opt.icon className="w-3.5 h-3.5 shrink-0" />
-            <span>{opt.label}</span>
+            <span className="sm:hidden">{opt.shortLabel}</span>
+            <span className="hidden sm:inline">{opt.label}</span>
           </button>
         );
       })}

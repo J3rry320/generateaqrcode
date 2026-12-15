@@ -27,8 +27,8 @@ export const Field = React.forwardRef<HTMLInputElement, FieldProps>(
           aria-required={required || undefined}
           aria-invalid={!!errorText}
           aria-describedby={errorText ? errorId : helperText ? helperId : undefined}
-          className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-colors
-            bg-surface text-fg placeholder:text-muted/60
+          className={`w-full min-h-[44px] sm:min-h-0 px-3.5 py-2.5 rounded-xl border text-base sm:text-sm transition-colors
+            bg-surface text-fg placeholder:text-subtle
             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring
             ${
               errorText
@@ -39,7 +39,7 @@ export const Field = React.forwardRef<HTMLInputElement, FieldProps>(
           {...props}
         />
         {errorText && (
-          <p id={errorId} className="text-xs font-medium text-red-600 dark:text-red-400">
+          <p id={errorId} className="text-xs font-medium text-red-700 dark:text-red-400">
             {errorText}
           </p>
         )}
@@ -83,8 +83,8 @@ export const TextAreaField = React.forwardRef<HTMLTextAreaElement, TextAreaField
           aria-required={required || undefined}
           aria-invalid={!!errorText}
           aria-describedby={errorText ? errorId : helperText ? helperId : undefined}
-          className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-colors resize-y
-            bg-surface text-fg placeholder:text-muted/60
+          className={`w-full px-3.5 py-2.5 rounded-xl border text-base sm:text-sm transition-colors resize-y
+            bg-surface text-fg placeholder:text-subtle
             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring
             ${
               errorText
@@ -95,7 +95,7 @@ export const TextAreaField = React.forwardRef<HTMLTextAreaElement, TextAreaField
           {...props}
         />
         {errorText && (
-          <p id={errorId} className="text-xs font-medium text-red-600 dark:text-red-400">
+          <p id={errorId} className="text-xs font-medium text-red-700 dark:text-red-400">
             {errorText}
           </p>
         )}

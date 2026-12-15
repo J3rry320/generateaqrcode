@@ -21,7 +21,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       ghost:
         "bg-transparent text-muted hover:text-fg hover:bg-surface-hover active:bg-surface-hover",
       danger:
-        "bg-red-600 text-white hover:bg-red-700 active:bg-red-800",
+        "bg-red-700 text-white hover:bg-red-800 active:bg-red-900",
     };
 
     const sizeStyles = {

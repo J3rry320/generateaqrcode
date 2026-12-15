@@ -169,7 +169,7 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({
       </div>
 
       {/* Step 2: Simple Contextual Options */}
-      <div className="p-4 rounded-2xl bg-surface-subtle/60 border border-border-subtle flex flex-col gap-4">
+      <div className="p-3 sm:p-4 rounded-2xl bg-surface-subtle/60 border border-border-subtle flex flex-col gap-4">
         {format === "svg" && (
           <p className="text-xs text-muted leading-relaxed">
             Vector SVG stays razor-sharp at any size—great for Canva, Figma,
@@ -274,7 +274,7 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({
       </div>
 
       {/* Step 3: Single Clear Download CTA + Secondary Copy */}
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
         <Button
           variant="primary"
           size="md"
@@ -285,7 +285,7 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
           }
-          className="flex-1 rounded-2xl"
+          className="w-full sm:w-auto sm:flex-1 rounded-2xl"
         >
           {downloadLabel}
         </Button>
@@ -295,7 +295,7 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({
           size="md"
           onClick={handleCopyClipboard}
           disabled={isDisabled}
-          className="rounded-2xl"
+          className="w-full sm:w-auto rounded-2xl"
         >
           {copied ? "✓ Copied" : "Copy image"}
         </Button>

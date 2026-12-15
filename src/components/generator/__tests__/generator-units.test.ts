@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { ALL_TYPES, PRIMARY_TYPES, SECONDARY_TYPES } from "../types-meta";
 import { PRESETS } from "../StylePresets";
 import { GENERATOR_LEVELS, normalizeGeneratorLevel } from "../ModeSwitch";
+import { shouldShowMobileDock } from "../MobilePreviewDock";
 import { COLOR_PAIR_PRESETS, STARTER_THEMES } from "../CustomizeWorkspace";
 import {
   getTypeAccent,
@@ -162,6 +163,11 @@ describe("generator-units", () => {
       "customize",
       "studio",
     ]);
+    expect(GENERATOR_LEVELS.map((l) => l.shortLabel)).toEqual([
+      "Quick",
+      "Style",
+      "Studio",
+    ]);
     expect(normalizeGeneratorLevel("quick")).toBe("simple");
     expect(normalizeGeneratorLevel("simple")).toBe("simple");
     expect(normalizeGeneratorLevel("customize")).toBe("customize");
@@ -171,15 +177,17 @@ describe("generator-units", () => {
     expect(normalizeGeneratorLevel(null, "simple")).toBe("simple");
   });
 
-  it("provides valid color pair presets and centralized studio/sponsor URLs", () => {
+  it("provides valid color pair presets and centralized studio/support URLs", () => {
     expect(COLOR_PAIR_PRESETS.length).toBeGreaterThanOrEqual(4);
     for (const pair of COLOR_PAIR_PRESETS) {
       expect(pair.fg).toMatch(/^#[0-9a-f]{6}$/i);
       expect(pair.bg).toMatch(/^#[0-9a-f]{6}$/i);
     }
+    expect(SITE.creator.name).toBe("Code Media Labs");
     expect(SITE.creator.workUrl).toBe("https://codemedialabs.in");
-    expect(SITE.creator.sponsorUrl).toBe(
-      "https://codemedialabs.in/contact?type=sponsor"
+    expect(SITE.creator.contactUrl).toBe("https://codemedialabs.in/contact");
+    expect(SITE.creator.supportUrl).toBe(
+      "https://buymeacoffee.com/jerrysatpathy"
     );
   });
 
@@ -207,5 +215,71 @@ describe("generator-units", () => {
     expect(darkSolids.has(featureTheme.dark.solid)).toBe(false);
     expect(QR_FOREGROUND_SWATCHES.length).toBe(5);
     expect(QR_BACKGROUND_SWATCHES.length).toBe(5);
+  });
+
+  it("shows the mobile preview dock only inside the generator section above the inline preview", () => {
+    // Hidden before IntersectionObserver finishes initial measurement
+    expect(
+      shouldShowMobileDock({
+        hasObserved: false,
+        isGeneratorInView: true,
+        hasReachedOrPassedInlinePreview: false,
+        isTinyKeyboardViewport: false,
+        isSheetOpen: false,
+      })
+    ).toBe(false);
+
+    // Visible while editing inside generator section above inline preview
+    expect(
+      shouldShowMobileDock({
+        hasObserved: true,
+        isGeneratorInView: true,
+        hasReachedOrPassedInlinePreview: false,
+        isTinyKeyboardViewport: false,
+        isSheetOpen: false,
+      })
+    ).toBe(true);
+
+    // Hidden once inline preview card enters view or has scrolled past
+    expect(
+      shouldShowMobileDock({
+        hasObserved: true,
+        isGeneratorInView: true,
+        hasReachedOrPassedInlinePreview: true,
+        isTinyKeyboardViewport: false,
+        isSheetOpen: false,
+      })
+    ).toBe(false);
+
+    // Hidden once scrolled away from the generator section
+    expect(
+      shouldShowMobileDock({
+        hasObserved: true,
+        isGeneratorInView: false,
+        hasReachedOrPassedInlinePreview: false,
+        isTinyKeyboardViewport: false,
+        isSheetOpen: false,
+      })
+    ).toBe(false);
+
+    // Hidden when preview sheet is open or landscape keyboard crushes viewport height
+    expect(
+      shouldShowMobileDock({
+        hasObserved: true,
+        isGeneratorInView: true,
+        hasReachedOrPassedInlinePreview: false,
+        isTinyKeyboardViewport: true,
+        isSheetOpen: false,
+      })
+    ).toBe(false);
+    expect(
+      shouldShowMobileDock({
+        hasObserved: true,
+        isGeneratorInView: true,
+        hasReachedOrPassedInlinePreview: false,
+        isTinyKeyboardViewport: false,
+        isSheetOpen: true,
+      })
+    ).toBe(false);
   });
 });

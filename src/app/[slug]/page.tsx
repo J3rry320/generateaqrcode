@@ -40,11 +40,12 @@ function resolveLandingGeneratorConfig(page: (typeof landingPages)[number]): {
   }
 
   const defaultLevel: GeneratorLevel =
-    page.kind === "feature"
+    page.defaultLevel ??
+    (page.kind === "feature"
       ? page.openPanel && CUSTOMIZE_PANELS.has(page.openPanel)
         ? "customize"
         : "studio"
-      : "simple";
+      : "simple");
 
   return { initialSection, defaultLevel };
 }
@@ -104,7 +105,7 @@ export default async function LandingRoutePage({
       {page.steps.length > 0 && (
         <JsonLd
           data={buildHowToJsonLd(
-            `How to create a ${page.navLabel} QR code`,
+            page.stepsHeading ?? `How to create a ${page.navLabel} QR code`,
             page.lede,
             page.steps
           )}
@@ -128,7 +129,6 @@ export default async function LandingRoutePage({
               ],
               title: page.h1,
               lede: page.lede,
-              showValueStrip: true,
               accentKind: page.kind,
             }}
           />

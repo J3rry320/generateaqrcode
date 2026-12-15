@@ -15,9 +15,9 @@ const GUARANTEES = [
     ),
   },
   {
-    title: "Never expires, zero limits",
+    title: "No expiration, zero limits",
     description:
-      "No 14-day trials, no scan caps, and no paywalls that break printed flyers after you hand them out.",
+      "No 14-day trials, no scan caps, and no paywalls that break printed flyers or packaging after you ship them.",
     iconClass: QR_COLOR_CONFIG.wifi.iconBg,
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -26,9 +26,9 @@ const GUARANTEES = [
     ),
   },
   {
-    title: "Private on your device",
+    title: "Private & offline-ready",
     description:
-      "Generated right in your browser. Passwords, links, and logos never leave your phone or laptop.",
+      "Runs directly inside your browser with zero uploads. Disconnect Wi-Fi or switch to Airplane Mode and it still works.",
     iconClass: QR_COLOR_CONFIG.vcard.iconBg,
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -51,23 +51,23 @@ const GUARANTEES = [
 
 const COMPARISON_ROWS = [
   {
-    feature: "Code expiry",
-    here: "Never — your data lives directly inside the QR",
+    feature: "Expiration",
+    here: "No expiration — your data lives directly inside the QR",
     typical: "Stops working when a 14-day trial ends",
   },
   {
-    feature: "Sign-up & ads",
+    feature: "Without sign-up",
     here: "No account, no email gate, no ads",
     typical: "Requires sign-up right before downloading",
   },
   {
-    feature: "Your privacy",
-    here: "Made on your device — nothing uploaded",
-    typical: "Links and every scan logged on their server",
+    feature: "Your privacy & offline use",
+    here: "Runs locally in your browser—zero trackers and works offline",
+    typical: "Logs every link and scan on their server; requires an account",
   },
   {
-    feature: "Print quality",
-    here: "Free SVG, 600 DPI PNG, and PDF with crop marks",
+    feature: "SVG & print quality",
+    here: "Free SVG vector, 600 DPI PNG, and PDF with crop marks",
     typical: "Vector and high-res exports locked behind paywalls",
   },
   {
@@ -89,12 +89,13 @@ export const ArchitectureDiagram: React.FC = () => {
             id="static-vs-dynamic-heading"
             className="text-2xl sm:text-3xl font-bold tracking-tight text-fg"
           >
-            Why codes made here never stop working
+            Why our free stays free, without paywalls or trackers
           </h2>
           <p className="text-sm sm:text-base text-muted max-w-2xl">
-            Many &ldquo;free&rdquo; QR sites wrap your link in a hidden redirect so
-            they can charge you after two weeks. Every code here is direct and
-            stays yours forever.
+            Most &ldquo;free&rdquo; QR sites quietly wrap your link in a tracking
+            redirect and hold printed flyers hostage behind a paywall once a
+            14-day trial expires. Every code here is static, built directly in
+            your browser, and works even when you are completely offline.
           </p>
         </div>
 
@@ -182,7 +183,7 @@ export const ArchitectureDiagram: React.FC = () => {
             </div>
 
             <div className="flex flex-col items-center gap-1.5">
-              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-dashed border-rose-300 dark:border-rose-700 flex items-center justify-center text-rose-600 dark:text-rose-400">
+              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-dashed border-rose-300 dark:border-rose-700 flex items-center justify-center text-rose-700 dark:text-rose-400">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
@@ -192,7 +193,7 @@ export const ArchitectureDiagram: React.FC = () => {
             </div>
 
             <div className="flex flex-col items-center gap-1.5">
-              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-border flex items-center justify-center text-rose-600 dark:text-rose-400">
+              <span className="w-9 h-9 rounded-xl bg-white dark:bg-surface border border-border flex items-center justify-center text-rose-700 dark:text-rose-400">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
                 </svg>
@@ -255,7 +256,7 @@ export const ArchitectureDiagram: React.FC = () => {
                     <span className="inline-flex items-start gap-2">
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 text-emerald-600 dark:text-emerald-400 font-bold"
+                        className="mt-0.5 text-emerald-700 dark:text-emerald-400 font-bold"
                       >
                         ✓
                       </span>
@@ -279,7 +280,7 @@ export const ArchitectureDiagram: React.FC = () => {
             href="/guides/static-vs-dynamic-qr-codes"
             className="font-semibold text-fg hover:underline underline-offset-4 shrink-0"
           >
-            Read full guide →
+            Static vs. dynamic QR codes guide →
           </Link>
         </div>
       </div>

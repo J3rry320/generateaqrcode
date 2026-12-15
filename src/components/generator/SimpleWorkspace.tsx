@@ -96,7 +96,7 @@ export const SimpleWorkspace: React.FC<SimpleWorkspaceProps> = ({
         <button
           type="button"
           onClick={onCustomizeClick}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-type-soft-border bg-type-soft hover:opacity-90 text-xs font-semibold text-fg transition-opacity cursor-pointer"
+          className="w-full sm:w-auto min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-type-soft-border bg-type-soft hover:opacity-90 text-xs font-semibold text-fg transition-opacity cursor-pointer"
         >
           <span>Style &amp; Logo</span>
           <span aria-hidden="true">→</span>

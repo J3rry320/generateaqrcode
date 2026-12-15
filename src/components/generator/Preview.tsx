@@ -1,13 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import type { Scene } from "@/lib/qr/scene";
-import { renderSvg } from "@/lib/qr/render-svg";
-import { renderSceneToCanvas } from "@/lib/qr/render-canvas";
-import { verifyCanvasScannability, type VerificationResult } from "@/lib/qr/verify";
-import { evaluateScanHealth, type ScanHealthReport } from "@/lib/qr/health";
 import type { QrStyle } from "@/lib/qr/types";
 import type { GeneratorLevel } from "./ModeSwitch";
+import { useQrVerification, type QrVerificationState } from "./useQrVerification";
 
 export interface PreviewProps {
   scene: Scene | null;
@@ -15,6 +12,7 @@ export interface PreviewProps {
   style: QrStyle;
   matrixSize?: number;
   level?: GeneratorLevel;
+  verificationState?: QrVerificationState;
   className?: string;
 }
 
@@ -31,7 +29,7 @@ const SKELETON_MODULES: ReadonlyArray<[number, number]> = [
   [9, 19], [13, 19], [15, 19], [18, 19], [19, 19],
 ];
 
-const QrSkeleton: React.FC<{ style: QrStyle }> = ({ style }) => {
+export const QrSkeleton: React.FC<{ style: QrStyle }> = ({ style }) => {
   const eyeRadius = style.eyeShape === "rounded" ? 1.5 : 0.25;
   const innerEyeRadius = style.eyeShape === "rounded" ? 0.8 : 0.15;
   const modRadius =
@@ -97,49 +95,31 @@ export const Preview: React.FC<PreviewProps> = ({
   style,
   matrixSize = 25,
   level = "simple",
+  verificationState,
   className = "",
 }) => {
-  const [verification, setVerification] = useState<VerificationResult | null>(null);
-  const [isVerifying, setIsVerifying] = useState(false);
+  const [showContrastInfo, setShowContrastInfo] = useState(false);
 
-  useEffect(() => {
-    if (!scene || !payload) {
-      return;
-    }
+  // Always invoke hook unconditionally; pass null when parent supplies shared state
+  const localVerification = useQrVerification(
+    verificationState ? null : scene,
+    verificationState ? null : payload,
+    style,
+    matrixSize
+  );
 
-    let isCancelled = false;
-    const timer = setTimeout(async () => {
-      try {
-        setIsVerifying(true);
-        const { canvas } = await renderSceneToCanvas(scene, { pixelSize: 512 });
-        if (isCancelled) return;
-        const res = await verifyCanvasScannability(canvas, payload);
-        if (!isCancelled) {
-          setVerification(res);
-        }
-      } catch (e) {
-        console.warn("Verification check failed:", e);
-      } finally {
-        if (!isCancelled) setIsVerifying(false);
-      }
-    }, 250);
+  const state = verificationState ?? localVerification;
 
-    return () => {
-      isCancelled = true;
-      clearTimeout(timer);
-    };
-  }, [scene, payload]);
-
-  if (!scene || !payload) {
+  if (!scene || !payload || !state.svgMarkup) {
     return (
       <div className={`flex flex-col gap-3.5 w-full ${className}`}>
-        <div className="relative w-full max-w-[260px] sm:max-w-[280px] mx-auto aspect-square rounded-2xl border border-dashed border-border bg-surface-subtle/75 p-5 flex items-center justify-center overflow-hidden">
+        <div className="relative w-full max-w-[220px] sm:max-w-[260px] lg:max-w-[280px] mx-auto aspect-square rounded-2xl border border-dashed border-border bg-surface-subtle/75 p-5 flex items-center justify-center overflow-hidden">
           <QrSkeleton style={style} />
         </div>
 
         <div className="flex items-center justify-between px-1 text-xs text-muted w-full">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-border" />
+            <span className="w-2 h-2 rounded-full bg-border shrink-0" />
             <span className="text-xs text-muted">
               Your QR code appears here as you type
             </span>
@@ -149,15 +129,18 @@ export const Preview: React.FC<PreviewProps> = ({
     );
   }
 
-  const activeVerification = verification;
-  const scanHealthReport: ScanHealthReport = evaluateScanHealth(matrixSize, style);
-  const svgMarkup = renderSvg(scene, { xmlDeclaration: false });
-  const isHealthy = activeVerification?.scannable !== false && scanHealthReport.isScannable;
+  const { isVerifying, isHealthy, verification, scanHealthReport, svgMarkup } =
+    state;
+  const showContrastReadout = level === "customize" || level === "studio";
+  const showWarningBadge = !isVerifying && !isHealthy;
+  const hasDecodeFailure =
+    !isVerifying && verification && !verification.scannable;
+  const showStatusRow = showWarningBadge || showContrastReadout;
 
   return (
     <div className={`flex flex-col gap-3.5 w-full ${className}`}>
       {/* Visual QR Container */}
-      <div className="relative w-full max-w-[260px] sm:max-w-[280px] mx-auto aspect-square rounded-2xl border border-border bg-surface p-4 shadow-xs flex items-center justify-center overflow-hidden">
+      <div className="relative w-full max-w-[220px] sm:max-w-[260px] lg:max-w-[280px] mx-auto aspect-square rounded-2xl border border-border bg-surface p-3.5 sm:p-4 shadow-xs flex items-center justify-center overflow-hidden">
         <div
           className="w-full h-full flex items-center justify-center transition-all duration-150"
           role="img"
@@ -166,49 +149,111 @@ export const Preview: React.FC<PreviewProps> = ({
         />
       </div>
 
-      {/* Consistent status readout across all 3 modes (zero layout shift) */}
-      <div className="flex items-center justify-between px-1 text-xs text-muted w-full">
-        <div className="flex items-center gap-2">
-          {isVerifying ? (
-            <>
-              <span className="w-2 h-2 rounded-full bg-muted/70" />
-              <span className="text-xs">Checking scannability…</span>
-            </>
-          ) : isHealthy ? (
-            <>
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="font-semibold text-fg text-xs">
-                Ready to scan
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="w-2 h-2 rounded-full bg-amber-500" />
-              <span className="font-semibold text-fg text-xs">
-                Check contrast for easy scanning
-              </span>
-            </>
+      {/* Conditional warning (only when needed) + contrast readout */}
+      {showStatusRow && (
+        <div className="flex flex-col gap-2 w-full">
+          <div className="flex items-center justify-between gap-2 px-1 text-xs text-muted w-full">
+            <div className="flex items-center gap-2 min-w-0">
+              {showWarningBadge && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0"
+                  />
+                  <span className="font-semibold text-amber-800 dark:text-amber-300 text-xs truncate">
+                    {hasDecodeFailure && scanHealthReport.issues.length === 0
+                      ? "Scan check failed: adjust colors or logo"
+                      : "Check contrast for easy scanning"}
+                  </span>
+                </>
+              )}
+            </div>
+
+            {showContrastReadout && (
+              <div className="inline-flex items-center gap-1.5 shrink-0 ml-auto">
+                <span className="font-mono text-[11px] text-muted">
+                  {scanHealthReport.contrastRatio}:1 contrast
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowContrastInfo((prev) => !prev)}
+                  aria-expanded={showContrastInfo}
+                  aria-label="Explain QR contrast ratio"
+                  title="What does contrast ratio mean?"
+                  className="inline-flex items-center justify-center w-5 h-5 rounded-full text-subtle hover:text-fg hover:bg-surface-subtle transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <svg
+                    className="w-3.5 h-3.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {showContrastReadout && showContrastInfo && (
+            <div className="p-3 rounded-2xl bg-surface-subtle border border-border text-xs text-muted leading-relaxed flex flex-col gap-1 animate-panel-in">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-fg">
+                  Why contrast matters ({scanHealthReport.contrastRatio}:1)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowContrastInfo(false)}
+                  aria-label="Close contrast explanation"
+                  className="text-[11px] font-medium text-subtle hover:text-fg transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+              <p>
+                Contrast measures how clearly your dark QR dots stand out from
+                the background, from <span className="font-mono text-fg">1:1</span>{" "}
+                up to <span className="font-mono text-fg">21:1</span>. Aim for{" "}
+                <strong className="text-fg">4.0:1 or higher</strong> with dark
+                dots on a light background so phone cameras scan reliably in dim
+                lighting or glare.
+              </p>
+            </div>
           )}
         </div>
+      )}
 
-        {(level === "customize" || level === "studio") && (
-          <span className="font-mono text-[11px] text-muted">
-            {scanHealthReport.contrastRatio}:1 contrast
-          </span>
-        )}
-      </div>
-
-      {scanHealthReport.issues.length > 0 && (
-        <div className="p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-fg flex flex-col gap-1">
+      {(scanHealthReport.issues.length > 0 ||
+        (hasDecodeFailure && verification?.message)) && (
+        <div className="p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-fg flex flex-col gap-1.5">
           {scanHealthReport.issues.map((issue, idx) => (
             <p key={idx} className="leading-snug flex items-start gap-2">
-              <span className="text-amber-600 dark:text-amber-400 shrink-0 font-bold">!</span>
+              <span className="text-amber-700 dark:text-amber-400 shrink-0 font-bold">
+                !
+              </span>
               <span>
                 <strong className="font-semibold">{issue.title}:</strong>{" "}
                 <span className="text-muted">{issue.description}</span>
               </span>
             </p>
           ))}
+          {hasDecodeFailure && verification?.message && (
+            <p className="leading-snug flex items-start gap-2">
+              <span className="text-amber-700 dark:text-amber-400 shrink-0 font-bold">
+                !
+              </span>
+              <span>
+                <strong className="font-semibold">Scan check warning:</strong>{" "}
+                <span className="text-muted">{verification.message}</span>
+              </span>
+            </p>
+          )}
         </div>
       )}
     </div>

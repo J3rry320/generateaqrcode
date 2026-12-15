@@ -1,24 +1,57 @@
-Choosing the wrong file format is the most common reason QR codes look blurry on flyers, packaging, or posters. Here is a plain-English guide to **SVG**, **PNG**, **PDF**, and **WebP** so you pick the right download on the first try.
+Choosing the wrong file format is the single most common reason QR codes look fuzzy on flyers, packaging, or posters—or balloon in file size on websites. This plain-English guide compares **SVG**, **PDF**, **PNG**, and **WebP** so you pick the right QR code export on the first try.
 
-## Quick comparison
+## Format comparison at a glance
 
-| Format | Best for | Scales infinitely? | Opens in |
-| :--- | :--- | :--- | :--- |
-| **PNG** | Social media, docs, Canva, slides | No (pick 1024px–2048px or 300/600 DPI) | Every app & browser |
-| **SVG** | Designers, Figma, Illustrator, large signs | **Yes (vector)** | Design tools & web |
-| **PDF** | Print shops, flyers, business cards | **Yes (vector)** | Print shops & Acrobat |
-| **WebP** | Fast websites & landing pages | No (pick 512px–1024px) | Modern browsers |
+| Format | Type | Scales infinitely? | Best used for |
+|---|---|---|---|
+| **SVG** | Vector | **Yes** | Figma, Adobe Illustrator, Inkscape, Canva, websites, laser engraving, large signage |
+| **PDF** | Vector | **Yes** | Sending directly to print shops, flyers, business cards, trim crop marks |
+| **PNG (300/600 DPI)** | Raster | No (fixed print size) | Word, Google Docs, label printers, Canva uploads, presentations |
+| **WebP** | Raster | No (pixel-sized) | Fast web pages, landing pages, lightweight digital assets |
 
 ## When to choose SVG (Vector)
 
-An **SVG** file stores mathematical shapes instead of pixels. You can stretch it from a 2 cm sticker to a 3-meter trade show banner and every corner stays razor-sharp. Choose SVG whenever you are placing a QR code into Figma, Adobe Illustrator, Inkscape, Canva, or a website.
+An **SVG (Scalable Vector Graphics)** file stores mathematical path coordinates instead of a grid of pixels. You can shrink it to a 2 cm business card or stretch it onto a 4-meter trade show backdrop and every edge stays razor-sharp.
 
-Try the [SVG QR code generator](/svg-qr-code-generator) for clean, lightweight vector downloads.
+Choose SVG from our [free SVG QR code generator](/svg-qr-code-generator) whenever you are:
 
-## When to choose Print PDF
+- **Designing in Figma, Sketch, or Adobe Illustrator**: Drag the `.svg` directly onto your artboard—every module, rounded corner, and quiet zone stays editable vector geometry.
+- **Preparing commercial CMYK print layouts**: In Illustrator or InDesign, you can convert black RGB modules (`#000000`) to `100% K` black (or a Pantone spot ink) so text and QR edges print crisply without CMYK plate misregistration.
+- **Uploading to Canva**: Canva accepts clean SVG uploads so you can resize freely across flyers, posters, and slides without pixelation.
+- **Embedding on websites or React apps**: Clean single-path SVG files weigh only a few kilobytes and stay retina-sharp on every screen density.
+- **Laser engraving or vinyl cutting**: Standard square SVG modules give plotters and laser cutters exact right-angle paths.
 
-If you are sending artwork straight to a local print shop, **Print PDF** is the safest choice. In GenerateAQRCode's Print Studio, you can pick the exact physical width (`2 cm`, `3 cm`, `5 cm`, `10 cm`) and optionally add hairline **printer cut marks** around the trim edge.
+## When to choose Vector Print PDF
 
-## When to choose PNG or WebP
+If you are sending artwork straight to a local print shop or office printer—rather than placing it inside another design tool—**Vector PDF** is the safest choice.
 
-Use **PNG** when you need a universal image file for Word, Google Docs, email signatures, or social posts. If you need a PNG for print layout software, use the **Exact print size** option (`300 DPI` or `600 DPI`)—it embeds physical `pHYs` dimension metadata so your design app imports it at the exact centimeter width you chose.
+In our [QR code generator for print](/print-qr-code-generator), Vector PDF export lets you:
+
+- Lock in exact physical print dimensions (`2 cm`, `3 cm`, `5 cm`, `10 cm`, or custom cm/inches).
+- Toggle **0.15 mm hairline printer crop marks** outside the quiet zone so paper cutters never slice into the white border.
+- Preserve infinite vector sharpness across any commercial RIP or PDF workflow.
+
+Read [print-ready QR codes, DPI & PDF crop marks](/guides/print-ready-qr-code-pdf-crop-marks) for full press-check guidance.
+
+## When to choose PNG (and why DPI matters)
+
+**PNG** is the universal raster format that opens everywhere—Microsoft Word, Google Docs, email signatures, PowerPoint, and thermal label printers. The catch is resolution:
+
+- **For screens & social media**: A standard `1024px` or `2048px` PNG is crisp and fast.
+- **For paper print**: Never stretch a 72 DPI screenshot. Instead, use the **Exact print size** option (`300 DPI` for standard flyers/menus, or `600 DPI` for small 2 cm business cards and fine packaging labels). GenerateAQRCode embeds standard PNG **`pHYs` physical dimension metadata** inside the file so desktop layout apps place it at the exact centimeter width you selected.
+
+## When to choose WebP
+
+Choose **WebP** strictly for modern websites, blogs, or apps where you need a raster image that loads faster than PNG. Avoid WebP for print shops, Microsoft Word, or older design apps that don't support it.
+
+## 3 common export mistakes to avoid
+
+1. **Screenshots instead of exports**: Taking a screenshot of a QR preview drops resolution and often crops the quiet zone. Always use the real download button.
+2. **Trimming the quiet zone in Figma or Canva**: Keep the full 4-module white margin around the code; removing it makes phones fail to detect the finder squares.
+3. **Stretching a small PNG onto a poster**: If you need anything wider than 10 cm, switch to **SVG** or **Vector PDF** so module edges never blur.
+
+## Download free SVG, PNG, WebP, or Print PDF without sign-up
+
+Many QR generators offer PNG for free and lock vector SVG and PDF behind monthly subscriptions. On GenerateAQRCode.online, every format is free without sign-up, watermarks, or expiration—and generated 100% inside your browser.
+
+Open the [free SVG QR code generator](/svg-qr-code-generator) for crisp vectors, or switch to the [QR code generator for print](/print-qr-code-generator) for exact physical sizing and PDF crop marks.

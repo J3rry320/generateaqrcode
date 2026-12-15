@@ -29,12 +29,12 @@ describe("SEO, metadata, and media integrity", () => {
     expect(canonicalUrl("guides")).toBe(`${SITE.url}/guides`);
   });
 
-  it("strips inline markdown links and bold markers for JSON-LD answers", () => {
+  it("strips inline markdown links, bold, code backticks, and italics for JSON-LD answers", () => {
     expect(
       stripInlineMarkdown(
-        "Use **SVG** or read [our guide](/guides/qr-code-size-for-print)."
+        "Use **SVG** (`.svg`), *italic*, or read [our guide](/guides/qr-code-size-for-print)."
       )
-    ).toBe("Use SVG or read our guide.");
+    ).toBe("Use SVG (.svg), italic, or read our guide.");
   });
 
   it("builds complete Open Graph and Twitter metadata with 1200x630 images", () => {
@@ -71,13 +71,14 @@ describe("SEO, metadata, and media integrity", () => {
     expect(meta.robots).toEqual({ index: false, follow: true });
   });
 
-  it("has generated Open Graph PNG assets for all static routes, 14 landing pages, and 8 guides", () => {
+  it("has generated Open Graph PNG assets for all static routes, landing pages, and guides", () => {
     const expectedFiles = [
       "og/home.png",
       "og/guides.png",
       "og/how-it-works.png",
       "og/about.png",
       "og/privacy.png",
+      "og/terms.png",
       ...landingPages.map((p) => `og/${p.slug}.png`),
       ...guides.map((g) => `og/guides/${g.slug}.png`),
     ];
@@ -106,6 +107,37 @@ describe("SEO, metadata, and media integrity", () => {
     expect(new Set(allTitles).size).toBe(allTitles.length);
     for (const title of allTitles) {
       expect(title).not.toContain("GenerateAQRCode");
+      expect(title.length).toBeLessThanOrEqual(65);
+    }
+  });
+
+  it("has valid cross-links across all landing pages and guides", () => {
+    const landingSlugs = new Set(landingPages.map((p) => p.slug));
+    const guideSlugs = new Set(guides.map((g) => g.slug));
+
+    for (const page of landingPages) {
+      for (const slug of page.relatedGuides) {
+        expect(
+          guideSlugs.has(slug),
+          `Landing page "${page.slug}" references unknown guide "${slug}"`
+        ).toBe(true);
+      }
+    }
+
+    for (const guide of guides) {
+      for (const slug of guide.relatedTools) {
+        expect(
+          landingSlugs.has(slug),
+          `Guide "${guide.slug}" references unknown tool "${slug}"`
+        ).toBe(true);
+      }
+      for (const slug of guide.relatedGuides ?? []) {
+        expect(
+          guideSlugs.has(slug),
+          `Guide "${guide.slug}" references unknown related guide "${slug}"`
+        ).toBe(true);
+        expect(slug).not.toBe(guide.slug);
+      }
     }
   });
 
@@ -152,5 +184,15 @@ describe("SEO, metadata, and media integrity", () => {
 
     const collection = asObj(buildGuidesCollectionJsonLd(guides));
     expect(collection["@type"]).toBe("CollectionPage");
+
+    // Ensure no raw markdown tokens leak into FAQPage or HowTo JSON-LD across all pages
+    const allFaqs = [
+      ...homeFaqs,
+      ...landingPages.flatMap((p) => p.faqs),
+    ];
+    const faqJson = JSON.stringify(buildFaqJsonLd(allFaqs));
+    expect(faqJson).not.toMatch(/`[^`]+`/);
+    expect(faqJson).not.toMatch(/\*\*[^*]+\*\*/);
+    expect(faqJson).not.toMatch(/\[[^\]]+\]\([^)]+\)/);
   });
 });

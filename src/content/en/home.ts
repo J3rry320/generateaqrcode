@@ -2,35 +2,35 @@ import type { Faq } from "../types";
 
 export const homeFaqs: Faq[] = [
   {
-    q: "Is this QR code generator really free?",
-    a: "Yes. Every QR type, every design option and every download format is free. There is no sign-up, no watermark, no trial period and no premium tier. We don't show ads either. The site is a public service from [CodeMediaLabs](https://codemedialabs.in).",
+    q: "Is this free QR code generator actually free without hidden paywalls?",
+    a: "Yes. Unlike generators that advertise free codes and then gate downloads behind sign-up or kill your link after a 14-day trial, every format, logo option, and vector export here is genuinely free without accounts, watermarks, trackers, or ads. Maintained as a public tool by [Code Media Labs](https://codemedialabs.in).",
   },
   {
-    q: "Do the QR codes expire?",
-    a: "No. Every code made here is static, which means your data is stored inside the pattern itself, not on a server. Nobody can switch it off and there is no scan limit. A code only stops being useful if what it points to changes, for example a website that goes offline or a Wi-Fi password you later change. Learn more in [Do QR codes expire?](/guides/do-qr-codes-expire)",
+    q: "Do QR codes made here have an expiration date?",
+    a: "No—there is **no expiration** and no scan limit. Every code made here is static, so your data lives directly inside the pattern rather than on a subscription redirect server. A code only stops being useful if the destination itself changes, such as a website going offline or a Wi-Fi password changing. Read [Do QR codes expire?](/guides/do-qr-codes-expire).",
+  },
+  {
+    q: "What is the difference between a static and dynamic QR code?",
+    a: "A **static QR code** stores your real link, Wi-Fi login, or contact card directly inside the squares—so it never expires and never tracks scans. A **dynamic QR code** stores a provider's short link that redirects through their server, which lets you edit it later but usually requires a paid subscription. See our [static vs. dynamic QR code guide](/guides/static-vs-dynamic-qr-codes).",
+  },
+  {
+    q: "Can I use this QR code generator for business or commercial use?",
+    a: "Yes. All generated codes are free for commercial print, packaging, restaurant menus, business cards, storefronts, and client work—with zero watermarks or attribution required. Explore our [QR code generator for business](/qr-code-generator-for-business).",
+  },
+  {
+    q: "Can I make a QR code with a logo for free?",
+    a: "Yes. Upload a PNG, JPG, SVG, or WebP logo and adjust its size, spacing, and backing plate right in your browser. Adding a logo automatically enables Maximum (Level H) error correction so the code still scans reliably. Try the [QR code generator with logo](/qr-code-with-logo).",
+  },
+  {
+    q: "Can I download free SVG and print-ready QR codes?",
+    a: "Yes. Export crisp vector **SVG** files for Figma, Illustrator, and web with our [free SVG QR code generator](/svg-qr-code-generator), or use the [QR code generator for print](/print-qr-code-generator) for 300/600 DPI PNGs and vector PDFs with exact physical sizing and printer crop marks.",
   },
   {
     q: "Is my data uploaded anywhere?",
-    a: "No. The QR code is created by your own browser. Your links, passwords, contact details and logos never leave your device. We use no analytics scripts and no cookies. Read the details on our [privacy page](/privacy) and [how it works](/how-it-works).",
+    a: "No. Everything runs 100% in your browser. Your links, Wi-Fi passwords, contact details, and logos never leave your device, and we use zero analytics scripts or cookies. Verify it on our [how it works](/how-it-works) and [privacy](/privacy) pages.",
   },
   {
-    q: "Can I use the QR codes for business or commercial use?",
-    a: "Yes. You can use the codes on products, packaging, menus, business cards, ads and anything else, free of charge. No attribution is required.",
-  },
-  {
-    q: "Can I add my logo to a QR code?",
-    a: "Yes. Upload a PNG, JPG, SVG or WebP logo and adjust its size. The logo stays in your browser. When you add one, damage resistance switches to Maximum so the code still scans with part of it covered. See [QR code with logo](/qr-code-with-logo).",
-  },
-  {
-    q: "What is the best format for printing a QR code?",
-    a: "Use **SVG** or **PDF**. Both are vector formats, so they stay perfectly sharp at any size. If your printer needs an image file, use the print-ready export to make a 300 or 600 DPI PNG at the exact size you need. Our [print-ready QR code generator](/print-qr-code-generator) walks you through it.",
-  },
-  {
-    q: "Does it work offline?",
-    a: "Yes. After your first visit the site is saved by your browser, so you can make QR codes without an internet connection. You can also install it as an app on your phone or computer from your browser's menu.",
-  },
-  {
-    q: "Who made GenerateAQRCode.online?",
-    a: "It was built by [CodeMediaLabs](https://codemedialabs.in), a digital product studio, as a forever-free client-side tool for everyone. You can view our work or inquire about sponsoring the site on [codemedialabs.in](https://codemedialabs.in/contact?type=sponsor).",
+    q: "Can I run GenerateAQRCode completely offline?",
+    a: "Yes. Once the page loads, your browser caches the static app locally. Disconnect Wi-Fi or turn on Airplane Mode and you can still create, verify, and download SVG, PNG, and PDF QR codes completely offline.",
   },
 ];
